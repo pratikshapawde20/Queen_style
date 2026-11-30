@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Account | QUEEN NOVA STYLE</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #faf8f5;
+    color: #35121f;
+    font-family: Georgia, serif;
+}
+
+/* HEADER */
+
+header {
+    height: 75px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 25px;
+    border-bottom: 1px solid #eee5dc;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-crown {
+    font-size: 30px;
+    color: #b78b4a;
+}
+
+.brand-name {
+    color: #35121f;
+    font-size: 18px;
+    letter-spacing: 3px;
+}
+
+.menu-button {
+    width: 42px;
+    height: 42px;
+    background: transparent;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.menu-button span {
+    width: 25px;
+    height: 2px;
+    background: #35121f;
+}
+
+/* ACCOUNT HERO */
+
+.hero {
+    text-align: center;
+    padding: 65px 20px 35px;
+}
+
+.hero-crown {
+    font-size: 45px;
+    color: #b78b4a;
+}
+
+.hero h1 {
+    font-size: 35px;
+    letter-spacing: 5px;
+    margin-top: 15px;
+}
+
+.hero p {
+    color: #777;
+    font-size: 14px;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+/* ACCOUNT BOX */
+
+.account-container {
+    max-width: 480px;
+    margin: 0 auto 80px;
+    padding: 20px;
+}
+
+.account-box {
+    background: white;
+    padding: 40px 30px;
+    border: 1px solid #eadfd3;
+    box-shadow: 0 10px 35px rgba(53,18,31,0.06);
+}
+
+/* TABS */
+
+.tabs {
+    display: flex;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 30px;
+}
+
+.tab {
+    flex: 1;
+    text-align: center;
+    padding: 15px;
+    cursor: pointer;
+    color: #999;
+    font-size: 13px;
+    letter-spacing: 2px;
+    border-bottom: 2px solid transparent;
+}
+
+.tab.active {
+    color: #35121f;
+    border-bottom: 2px solid #b78b4a;
+}
+
+/* FORM */
+
+.form-title {
+    text-align: center;
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.form-description {
+    text-align: center;
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin-bottom: 9px;
+    color: #555;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    background: #fff;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-group input:focus {
+    border-color: #b78b4a;
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 65px;
+}
+
+.show-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #8b6b43;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+/* BUTTON */
+
+.submit-button {
+    width: 100%;
+    padding: 17px;
+    background: #35121f;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.submit-button:hover {
+    background: #b78b4a;
+}
+
+.forgot-password {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 12px;
+    color: #8b6b43;
+    text-decoration: none;
+}
+
+.forgot-password:hover {
+    color: #35121f;
+}
+
+/* MESSAGE */
+
+.message {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* BENEFITS */
+
+.account-benefits {
+    margin-top: 35px;
+    text-align: center;
+}
+
+.account-benefits h3 {
+    font-size: 15px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.benefit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 15px 0;
+    font-size: 12px;
+    color: #777;
+}
+
+.benefit span {
+    color: #b78b4a;
+    font-size: 18px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #080808;
+    color: white;
+    text-align: center;
+    padding: 45px 20px 20px;
+}
+
+.footer-crown {
+    font-size: 27px;
+    color: #c5a267;
+    margin-bottom: 10px;
+}
+
+.footer-brand {
+    font-size: 22px;
+    letter-spacing: 5px;
+    color: #d5b77e;
+}
+
+.footer-promises {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin: 35px 0;
+}
+
+.promise {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: white;
+}
+
+.promise-icon {
+    font-size: 22px;
+}
+
+.footer-links {
+    margin: 25px 0;
+}
+
+.footer-links a {
+    color: #ddd;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+    display: inline-block;
+    margin: 9px 12px;
+}
+
+.footer-links a:hover {
+    color: #d5b77e;
+}
+
+.footer-socials {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.social-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: white;
+    transition: .3s;
+}
+
+.social-icon:hover {
+    transform: scale(1.12);
+}
+
+.social-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.instagram {
+    color: #E1306C;
+}
+
+.youtube {
+    color: #FF0000;
+}
+
+.facebook {
+    color: #1877F2;
+}
+
+.copyright {
+    margin-top: 35px;
+    padding-top: 20px;
+}
+
+.copyright-line {
+    width: 80%;
+    max-width: 400px;
+    height: 1px;
+    background: #403329;
+    margin: 0 auto 22px;
+}
+
+.copyright p {
+    color: #999;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.made-with {
+    color: #c5a267 !important;
+    margin-top: 12px;
+}
+
+/* MOBILE */
+
+@media(max-width:650px) {
+
+    header {
+        height: 68px;
+        padding: 0 15px;
+    }
+
+    .brand-name {
+        font-size: 15px;
+        letter-spacing: 2px;
+    }
+
+    .brand-crown {
+        font-size: 25px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+        letter-spacing: 3px;
+    }
+
+    .account-box {
+        padding: 30px 20px;
+    }
+
+    .footer-promises {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .footer-brand {
+        font-size: 18px;
+        letter-spacing: 3px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="brand">
+        <span class="brand-crown">♛</span>
+        <span class="brand-name">QUEEN NOVA STYLE</span>
+    </div>
+
+    <button class="menu-button" onclick="window.location.href='index.html'">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-crown">♛</div>
+
+    <h1>MY ACCOUNT</h1>
+
+    <p>
+        Welcome to the world of QUEEN NOVA STYLE.<br>
+        Your luxury shopping experience begins here.
+    </p>
+
+</section>
+
+
+<!-- ACCOUNT -->
+
+<div class="account-container">
+
+    <div class="account-box">
+
+        <!-- TABS -->
+
+        <div class="tabs">
+
+            <div class="tab active" id="loginTab" onclick="showLogin()">
+                LOGIN
+            </div>
+
+            <div class="tab" id="registerTab" onclick="showRegister()">
+                CREATE ACCOUNT
+            </div>
+
+        </div>
+
+
+        <!-- LOGIN FORM -->
+
+        <div id="loginForm">
+
+            <h2 class="form-title">Welcome Back</h2>
+
+            <p class="form-description">
+                Sign in to access your personal account and orders.
+            </p>
+
+            <form onsubmit="loginUser(event)">
+
+                <div class="form-group">
+
+                    <label>EMAIL ADDRESS</label>
+
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>PASSWORD</label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            onclick="togglePassword('loginPassword')"
+                        >
+                            SHOW
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <button class="submit-button" type="submit">
+                    SIGN IN
+                </button>
+
+            </form>
+
+
+            <a href="#" class="forgot-password" onclick="forgotPassword()">
+                Forgot your password?
+            </a>
+
+            <div class="message" id="loginMessage"></div>
+
+        </div>
+
+
+        <!-- REGISTER FORM -->
+
+        <div id="registerForm" style="display:none;">
+
+            <h2 class="form-title">Create Your Account</h2>
+
+            <p class="form-description">
+                Join QUEEN NOVA STYLE and manage your luxury orders.
+            </p>
+
+            <form onsubmit="registerUser(event)">
+
+                <div class="form-group">
+
+                    <label>FULL NAME</label>
+
+                    <input
+                        type="text"
+                        id="registerName"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>EMAIL ADDRESS</label>
+
+                    <input
+                        type="email"
+                        id="registerEmail"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>MOBILE NUMBER</label>
+
+                    <input
+                        type="tel"
+                        id="registerPhone"
+                        placeholder="Enter your mobile number"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>PASSWORD</label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="registerPassword"
+                            placeholder="Create a password"
+                            minlength="8"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            onclick="togglePassword('registerPassword')"
+                        >
+                            SHOW
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <button class="submit-button" type="submit">
+                    CREATE ACCOUNT
+                </button>
+
+            </form>
+
+            <div class="message" id="registerMessage"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- BENEFITS -->
+
+    <div class="account-benefits">
+
+        <h3>YOUR QUEEN ACCOUNT BENEFITS</h3>
+
+        <div class="benefit">
+            <span>♛</span>
+            Track your luxury orders
+        </div>
+
+        <div class="benefit">
+            <span>◇</span>
+            View your purchase history
+        </div>
+
+        <div class="benefit">
+            <span>♡</span>
+            Save your favourite designs
+        </div>
+
+        <div class="benefit">
+            <span>♧</span>
+            Manage your personal information
+        </div>
+
+        <div class="benefit">
+            <span>✧</span>
+            Receive exclusive updates
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-crown">♛</div>
+
+    <div class="footer-brand">QUEEN NOVA STYLE</div>
+
+
+    <div class="footer-promises">
+
+        <div class="promise">
+            <span class="promise-icon">🚚</span>
+            TRACKED DELIVERY
+        </div>
+
+        <div class="promise">
+            <span class="promise-icon">🇮🇳</span>
+            PROUDLY MADE IN INDIA
+        </div>
+
+        <div class="promise">
+            <span class="promise-icon">🔒</span>
+            SECURE PAYMENTS
+        </div>
+
+    </div>
+
+
+    <div class="footer-links">
+
+        <a href="privacy_policy.html">PRIVACY POLICY</a>
+
+        <a href="return_exchange.html">EXCHANGE & RETURNS</a>
+
+        <a href="terms.html">TERMS & SERVICES</a>
+
+        <a href="contact.html">CONTACT</a>
+
+        <a href="social_media.html">SOCIAL MEDIA</a>
+
+    </div>
+
+
+    <div class="footer-socials">
+
+        <a href="https://www.instagram.com/" class="social-icon instagram">
+
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5-3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/>
+            </svg>
+
+        </a>
+
+
+        <a href="https://www.youtube.com/" class="social-icon youtube">
+
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23 7a3 3 0 0 0-2-2C19 4 12 4 12 4S5 4 3 5a3 3 0 0 0-2 2 24 24 0 0 0-1 5v5a24 24 0 0 0 1 5 3 3 0 0 0 2 2c2 1 9 1 9 1s7 0 9-1a3 3 0 0 0 2-2 24 24 0 0 0 1-5V7zM10 15V9l6 3-6 3z"/>
+            </svg>
+
+        </a>
+
+
+        <a href="https://www.facebook.com/" class="social-icon facebook">
+
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M13 22V12h3l1-4h-4V6c0-1 1-2 2-2h2V1h-3c-4 0-5 2-5 5v2H6v4h3v10h4z"/>
+            </svg>
+
+        </a>
+
+    </div>
+
+
+    <div class="copyright">
+
+        <div class="copyright-line"></div>
+
+        <p>© 2026 QUEEN NOVA STYLE. ALL RIGHTS RESERVED.</p>
+
+        <p class="made-with">MADE WITH ♛ FOR QUEENS</p>
+
+    </div>
+
+</footer>
+
+
+<script>
+
+/* SWITCH LOGIN */
+
+function showLogin() {
+
+    document.getElementById("loginForm").style.display = "block";
+
+    document.getElementById("registerForm").style.display = "none";
+
+    document.getElementById("loginTab").classList.add("active");
+
+    document.getElementById("registerTab").classList.remove("active");
+
+}
+
+
+/* SWITCH REGISTER */
+
+function showRegister() {
+
+    document.getElementById("loginForm").style.display = "none";
+
+    document.getElementById("registerForm").style.display = "block";
+
+    document.getElementById("registerTab").classList.add("active");
+
+    document.getElementById("loginTab").classList.remove("active");
+
+}
+
+
+/* SHOW PASSWORD */
+
+function togglePassword(id) {
+
+    const input = document.getElementById(id);
+
+    if (input.type === "password") {
+
+        input.type = "text";
+
+    } else {
+
+        input.type = "password";
+
+    }
+
+}
+
+
+/* LOGIN */
+
+function loginUser(event) {
+
+    event.preventDefault();
+
+    document.getElementById("loginMessage").style.color = "#b78b4a";
+
+    document.getElementById("loginMessage").innerText =
+        "Account login will be activated after secure account system setup.";
+
+}
+
+
+/* REGISTER */
+
+function registerUser(event) {
+
+    event.preventDefault();
+
+    document.getElementById("registerMessage").style.color = "#b78b4a";
+
+    document.getElementById("registerMessage").innerText =
+        "Account registration will be activated after secure account system setup.";
+
+}
+
+
+/* FORGOT PASSWORD */
+
+function forgotPassword() {
+
+    alert("Password recovery will be activated after account system setup.");
+
+}
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="js/supabase.js"></script>
+
+<script src="js/account.js"></script>
+</body>
+</html>

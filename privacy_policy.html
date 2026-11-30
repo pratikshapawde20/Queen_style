@@ -1,0 +1,1191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Privacy Policy | QUEEN NOVA STYLE</title>
+
+<meta name="description" content="Privacy Policy of QUEEN NOVA STYLE. Learn how we protect customer information, payment details, personal data and privacy.">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #c49a52;
+    --dark-gold: #a77b35;
+    --wine: #54182d;
+    --black: #080808;
+    --white: #ffffff;
+    --cream: #faf8f4;
+    --text: #333333;
+    --muted: #777777;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ================= HEADER ================= */
+
+header {
+    background: #ffffff;
+    height: 78px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.crown {
+    color: var(--gold);
+    font-size: 27px;
+}
+
+.brand-name {
+    font-family: Georgia, serif;
+    color: var(--wine);
+    font-size: 20px;
+    letter-spacing: 5px;
+}
+
+.menu-button {
+    width: 43px;
+    height: 43px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+
+.menu-button span {
+    width: 25px;
+    height: 2px;
+    background: #171717;
+    transition: .3s;
+}
+
+.menu-button:hover span {
+    background: var(--gold);
+}
+
+/* ================= MENU OVERLAY ================= */
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+.menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.menu-panel {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 420px;
+    max-width: 92%;
+    height: 100%;
+    background: #fff;
+    overflow-y: auto;
+    padding: 35px 30px;
+    transform: translateX(100%);
+    transition: .35s ease;
+}
+
+.menu-overlay.active .menu-panel {
+    transform: translateX(0);
+}
+
+.menu-close {
+    position: absolute;
+    right: 25px;
+    top: 20px;
+    background: none;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.menu-brand {
+    text-align: center;
+    padding: 20px 0 28px;
+    border-bottom: 1px solid #eadcc2;
+}
+
+.menu-brand .crown {
+    font-size: 30px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.menu-brand h2 {
+    font-family: Georgia, serif;
+    color: var(--wine);
+    font-weight: normal;
+    letter-spacing: 5px;
+    font-size: 21px;
+}
+
+.menu-brand p {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-top: 8px;
+}
+
+.menu-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin: 30px 0 15px;
+}
+
+.menu-links a {
+    display: block;
+    padding: 17px 0;
+    border-bottom: 1px solid #eee5d9;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    color: var(--wine);
+    transition: .2s;
+}
+
+.menu-links a:hover {
+    padding-left: 8px;
+    color: var(--gold);
+}
+
+.menu-links small {
+    float: right;
+    color: var(--gold);
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+}
+
+.menu-dropdown {
+    margin-top: 22px;
+}
+
+.dropdown-title {
+    width: 100%;
+    background: none;
+    border: none;
+    border-bottom: 1px solid #eadcc2;
+    padding: 17px 0;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    text-align: left;
+    color: var(--wine);
+    cursor: pointer;
+}
+
+.dropdown-title span {
+    float: right;
+    color: var(--gold);
+}
+
+.dropdown-content {
+    display: none;
+    padding: 8px 15px;
+}
+
+.dropdown-content.open {
+    display: block;
+}
+
+.dropdown-content a {
+    display: block;
+    padding: 13px 0;
+    font-size: 14px;
+    color: #777;
+}
+
+.dropdown-content a:hover {
+    color: var(--gold);
+}
+
+/* ================= HERO ================= */
+
+.hero {
+    background: linear-gradient(135deg, #54182d, #210914);
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero .eyebrow {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 11px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 5vw, 55px);
+    font-weight: normal;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    color: #eee;
+    font-size: 15px;
+}
+
+.hero-line {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 25px auto 0;
+}
+
+/* ================= MAIN CONTENT ================= */
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 65px 25px;
+}
+
+.intro-box {
+    background: white;
+    padding: 30px;
+    border-left: 3px solid var(--gold);
+    margin-bottom: 40px;
+    box-shadow: 0 5px 25px rgba(0,0,0,.03);
+}
+
+.intro-box p {
+    color: #666;
+}
+
+.policy-section {
+    background: white;
+    padding: 30px;
+    margin-bottom: 20px;
+    border: 1px solid #eee8df;
+}
+
+.policy-section h2 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: normal;
+    color: var(--wine);
+    margin-bottom: 15px;
+}
+
+.policy-section h2 span {
+    color: var(--gold);
+    margin-right: 10px;
+}
+
+.policy-section p {
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.policy-section ul {
+    padding-left: 22px;
+    color: #666;
+}
+
+.policy-section li {
+    margin-bottom: 9px;
+}
+
+.policy-section strong {
+    color: #444;
+}
+
+.contact-box {
+    text-align: center;
+    background: #f0e8dc;
+    padding: 35px;
+    margin-top: 35px;
+}
+
+.contact-box h2 {
+    color: var(--wine);
+    font-family: Georgia, serif;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.contact-box p {
+    color: #666;
+}
+
+.contact-box a {
+    color: var(--dark-gold);
+    font-weight: bold;
+}
+
+/* ================= FOOTER ================= */
+
+footer {
+    background: #080808;
+    color: white;
+    text-align: center;
+    padding: 55px 20px 25px;
+}
+
+.footer-crown {
+    color: var(--gold);
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.footer-brand {
+    font-family: Georgia, serif;
+    color: var(--gold);
+    font-size: 23px;
+    letter-spacing: 6px;
+    margin-bottom: 25px;
+}
+
+.footer-services {
+    margin: 20px 0 30px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    color: #eeeeee;
+    font-size: 14px;
+}
+
+.footer-services i {
+    color: var(--gold);
+    margin-right: 7px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.footer-links a {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: white;
+    transition: .3s;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.social-icons a {
+    font-size: 25px;
+    transition: .3s;
+}
+
+.social-icons a:hover {
+    transform: translateY(-4px);
+}
+
+/* Actual social brand colors */
+
+.instagram {
+    color: #E1306C;
+}
+
+.youtube {
+    color: #FF0000;
+}
+
+.facebook {
+    color: #1877F2;
+}
+
+.footer-made {
+    color: #bbbbbb;
+    font-size: 12px;
+    margin-top: 20px;
+    letter-spacing: 1px;
+}
+
+.footer-made i {
+    color: #e74c3c;
+}
+
+.footer-bottom {
+    border-top: 1px solid #292929;
+    margin-top: 30px;
+    padding-top: 20px;
+    color: #888;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.footer-bottom strong {
+    color: var(--gold);
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width: 600px) {
+
+    header {
+        padding: 0 5%;
+        height: 70px;
+    }
+
+    .brand-name {
+        font-size: 16px;
+        letter-spacing: 3px;
+    }
+
+    .hero {
+        padding: 60px 20px;
+    }
+
+    .container {
+        padding: 40px 15px;
+    }
+
+    .policy-section {
+        padding: 22px;
+    }
+
+    .policy-section h2 {
+        font-size: 21px;
+    }
+
+    .footer-services {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .footer-links {
+        gap: 15px;
+    }
+
+    .footer-brand {
+        font-size: 18px;
+        letter-spacing: 4px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <a href="index.html" class="brand">
+        <span class="crown">♛</span>
+        <span class="brand-name">QUEEN NOVA STYLE</span>
+    </a>
+
+    <button class="menu-button" onclick="openMenu()" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+</header>
+
+<!-- MENU -->
+
+<div class="menu-overlay" id="menuOverlay" onclick="outsideMenu(event)">
+
+    <div class="menu-panel">
+
+        <button class="menu-close" onclick="closeMenu()">×</button>
+
+        <div class="menu-brand">
+            <span class="crown">♛</span>
+            <h2>QUEEN NOVA STYLE</h2>
+            <p>OWN THE ROOM</p>
+        </div>
+
+        <p class="menu-label">EXPLORE THE WORLD OF QUEEN</p>
+
+        <div class="menu-links">
+
+            <a href="index.html">Home <small>01</small></a>
+            <a href="collection.html">Collection <small>02</small></a>
+            <a href="social_media.html">Follow Us <small>03</small></a>
+            <a href="customer_dashboard.html">Customer Orders <small>04</small></a>
+            <a href="influencer_platfrom.html">Influencer Program <small>05</small></a>
+
+        </div>
+
+        <div class="menu-dropdown">
+
+            <button class="dropdown-title" onclick="toggleDropdown()">
+                ABOUT US
+                <span>＋</span>
+            </button>
+
+            <div class="dropdown-content" id="dropdownContent">
+
+                <a href="about.html">About Us</a>
+                <a href="company_information.html">Company Information</a>
+                <!-- <a href="">Content Account Creation</a> -->
+                <a href="track_order.html">Track Order</a>
+                <a href="contact.html">Contact Us</a>
+                <!-- <a href="terms_and_conditions.html">Terms & Services</a> -->
+                <!-- <a href="product_details.html">Product Details</a> -->
+                <a href="join.html">Join Us</a>
+                <!-- <a href="return_policy.html">Returns & Exchange</a> -->
+                <!-- <a href="privacy_policy.html">Privacy Policy</a> -->
+                <!-- <a href="legal.html">Legal Information</a> -->
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="eyebrow">QUEEN NOVA STYLE</div>
+
+    <h1>Privacy Policy</h1>
+
+    <p>
+        Your privacy matters to us. This policy explains how
+        QUEEN NOVA STYLE handles information when you visit
+        our website, shop with us or contact our team.
+    </p>
+
+    <div class="hero-line"></div>
+
+</section>
+
+<!-- MAIN CONTENT -->
+
+<main class="container">
+
+    <div class="intro-box">
+
+        <p>
+            <strong>Last Updated: 28 November 2026</strong>
+        </p>
+
+        <p>
+            This Privacy Policy applies to the website, products,
+            services and customer interactions operated under
+            the QUEEN NOVA STYLE brand.
+        </p>
+
+        <p>
+            By using our website or placing an order, you acknowledge
+            that you have read this Privacy Policy.
+        </p>
+
+    </div>
+
+    <!-- 01 -->
+
+    <section class="policy-section">
+
+        <h2><span>01.</span> Information We Collect</h2>
+
+        <p>When you interact with QUEEN NOVA STYLE, we may collect information such as:</p>
+
+        <ul>
+            <li>Your name and contact details.</li>
+            <li>Email address and mobile number.</li>
+            <li>Shipping and billing address.</li>
+            <li>Order details, products purchased and size preferences.</li>
+            <li>Payment status and transaction reference.</li>
+            <li>Messages, customer support requests and feedback.</li>
+            <li>Website usage information, device information and browser information.</li>
+        </ul>
+
+        <p>
+            We only seek to collect information reasonably needed
+            to provide our services, fulfil orders, communicate
+            with customers and improve our website.
+        </p>
+
+    </section>
+
+    <!-- 02 -->
+
+    <section class="policy-section">
+
+        <h2><span>02.</span> How We Use Your Information</h2>
+
+        <p>Your information may be used for the following purposes:</p>
+
+        <ul>
+            <li>Processing and confirming your orders.</li>
+            <li>Arranging delivery and shipping.</li>
+            <li>Providing order tracking information.</li>
+            <li>Contacting you about your purchase.</li>
+            <li>Responding to customer questions and complaints.</li>
+            <li>Processing eligible returns or exchanges.</li>
+            <li>Preventing fraud and unauthorised transactions.</li>
+            <li>Improving our website, products and customer experience.</li>
+            <li>Sending promotional updates where permitted and appropriate.</li>
+            <li>Complying with applicable legal and regulatory requirements.</li>
+        </ul>
+
+    </section>
+
+    <!-- 03 -->
+
+    <section class="policy-section">
+
+        <h2><span>03.</span> Payment Information</h2>
+
+        <p>
+            QUEEN NOVA STYLE may offer payment options through
+            third-party payment service providers.
+        </p>
+
+        <p>
+            Payments may be processed through payment gateways
+            such as Razorpay or other authorised payment providers,
+            depending on the payment options available at checkout.
+        </p>
+
+        <ul>
+            <li>Payment processing may be handled by the payment provider.</li>
+            <li>We may receive payment confirmation, transaction IDs and payment status.</li>
+            <li>Your card, UPI or banking credentials should be entered only through the official payment interface.</li>
+            <li>We do not intend to store full card numbers, CVV numbers, UPI PINs or banking passwords on our website.</li>
+        </ul>
+
+        <p>
+            Payment providers may have their own privacy policies
+            and security practices. Customers should review those
+            policies when using their services.
+        </p>
+
+    </section>
+
+    <!-- 04 -->
+
+    <section class="policy-section">
+
+        <h2><span>04.</span> Orders & Delivery Information</h2>
+
+        <p>
+            We use the necessary customer information to prepare,
+            process and deliver orders.
+        </p>
+
+        <p>This may include sharing limited information with:</p>
+
+        <ul>
+            <li>Courier and shipping companies.</li>
+            <li>Delivery partners.</li>
+            <li>Payment service providers.</li>
+            <li>Customer service and order-management providers.</li>
+        </ul>
+
+        <p>
+            Information shared with delivery partners may include
+            the recipient's name, address, phone number and
+            order or delivery reference.
+        </p>
+
+        <p>
+            Such information is shared only to the extent reasonably
+            required for order fulfilment and related services.
+        </p>
+
+    </section>
+
+    <!-- 05 -->
+
+    <section class="policy-section">
+
+        <h2><span>05.</span> Cookies & Website Technology</h2>
+
+        <p>
+            Our website may use cookies or similar technologies
+            to improve your browsing experience.
+        </p>
+
+        <p>These technologies may help us:</p>
+
+        <ul>
+            <li>Remember shopping or website preferences.</li>
+            <li>Understand website performance.</li>
+            <li>Improve navigation and functionality.</li>
+            <li>Measure website traffic and performance.</li>
+        </ul>
+
+        <p>
+            You may be able to manage or disable cookies through
+            your browser settings. Certain website functions may
+            not work properly if cookies are disabled.
+        </p>
+
+    </section>
+
+    <!-- 06 -->
+
+    <section class="policy-section">
+
+        <h2><span>06.</span> Data Security</h2>
+
+        <p>
+            We take reasonable measures intended to protect
+            customer information from unauthorised access,
+            misuse, alteration, disclosure or loss.
+        </p>
+
+        <p>
+            However, no website, internet transmission, storage
+            system or electronic communication can be guaranteed
+            to be completely secure.
+        </p>
+
+        <p>
+            Customers should avoid sharing passwords, OTPs,
+            banking credentials or other sensitive payment
+            information with anyone claiming to represent us.
+        </p>
+
+    </section>
+
+    <!-- 07 -->
+
+    <section class="policy-section">
+
+        <h2><span>07.</span> Sharing of Information</h2>
+
+        <p>
+            We do not intend to sell customers' personal
+            information as a business.
+        </p>
+
+        <p>
+            Information may be shared where reasonably necessary
+            with service providers assisting us with:
+        </p>
+
+        <ul>
+            <li>Payment processing.</li>
+            <li>Shipping and delivery.</li>
+            <li>Website hosting and maintenance.</li>
+            <li>Customer support.</li>
+            <li>Website analytics.</li>
+            <li>Legal, regulatory or compliance matters.</li>
+        </ul>
+
+        <p>
+            We may also disclose information when required by
+            applicable law, a valid legal request or to protect
+            our rights, customers, website or business.
+        </p>
+
+    </section>
+
+    <!-- 08 -->
+
+    <section class="policy-section">
+
+        <h2><span>08.</span> Marketing & Communication</h2>
+
+        <p>
+            We may communicate with customers regarding order
+            confirmations, payment updates, delivery notifications,
+            customer support and important service announcements.
+        </p>
+
+        <p>
+            Promotional messages may be sent where permitted
+            by law and where applicable consent or preferences
+            have been respected.
+        </p>
+
+        <p>
+            Customers may request to stop promotional messages
+            by contacting us or using an unsubscribe option
+            where available.
+        </p>
+
+    </section>
+
+    <!-- 09 -->
+
+    <section class="policy-section">
+
+        <h2><span>09.</span> Data Retention</h2>
+
+        <p>
+            We retain information for as long as reasonably
+            necessary to fulfil the purposes described in this
+            policy, provide customer services, maintain records,
+            resolve disputes and comply with applicable laws.
+        </p>
+
+        <p>
+            When information is no longer required, we may
+            delete it or securely dispose of it, subject to
+            applicable legal obligations.
+        </p>
+
+    </section>
+
+    <!-- 10 -->
+
+    <section class="policy-section">
+
+        <h2><span>10.</span> Your Privacy Rights</h2>
+
+        <p>
+            Depending on applicable law, customers may have
+            rights regarding their personal information,
+            including the ability to:
+        </p>
+
+        <ul>
+            <li>Request information about personal data we hold.</li>
+            <li>Request correction of inaccurate information.</li>
+            <li>Request deletion of information where legally permitted.</li>
+            <li>Withdraw consent where processing is based on consent.</li>
+            <li>Raise concerns or privacy-related complaints.</li>
+            <li>Request assistance regarding their personal information.</li>
+        </ul>
+
+        <p>
+            Requests may be subject to identity verification
+            and legal or record-retention requirements.
+        </p>
+
+    </section>
+
+    <!-- 11 -->
+
+    <section class="policy-section">
+
+        <h2><span>11.</span> Third-Party Websites</h2>
+
+        <p>
+            Our website may contain links to third-party websites,
+            social media platforms, payment services or other
+            external services.
+        </p>
+
+        <p>
+            These websites operate independently and may have
+            their own privacy policies, terms and practices.
+            QUEEN NOVA STYLE is not responsible for the privacy
+            practices or content of external websites.
+        </p>
+
+    </section>
+
+    <!-- 12 -->
+
+    <section class="policy-section">
+
+        <h2><span>12.</span> Children's Privacy</h2>
+
+        <p>
+            Our website and products are intended for general
+            customers and are not specifically directed towards
+            children.
+        </p>
+
+        <p>
+            We do not knowingly seek to collect children's
+            personal information without the legally required
+            permission or safeguards.
+        </p>
+
+    </section>
+
+    <!-- 13 -->
+
+    <section class="policy-section">
+
+        <h2><span>13.</span> Intellectual Property & Copyright</h2>
+
+        <p>
+            Unless otherwise stated, all original content
+            published or presented by QUEEN NOVA STYLE on its
+            website and official platforms is owned by,
+            created for, or lawfully used by QUEEN NOVA STYLE.
+        </p>
+
+        <p>Such content may include:</p>
+
+        <ul>
+            <li>Brand name and logos.</li>
+            <li>Original product designs and design presentations.</li>
+            <li>Website text, descriptions and written content.</li>
+            <li>Photography, images and promotional materials.</li>
+            <li>Videos, advertisements and social media content.</li>
+            <li>Graphics, layouts and brand materials.</li>
+            <li>Marketing campaigns and creative materials.</li>
+        </ul>
+
+        <p>
+            Content may be protected by applicable copyright,
+            trademark, design and other intellectual property laws.
+        </p>
+
+        <p>
+            No person may copy, reproduce, distribute, modify,
+            publish, commercially use or present our protected
+            content as their own without prior written permission,
+            except where permitted by applicable law.
+        </p>
+
+        <p>
+            Unauthorised use may result in legal action where
+            permitted by law.
+        </p>
+
+    </section>
+
+    <!-- 14 -->
+
+    <section class="policy-section">
+
+        <h2><span>14.</span> Changes to This Privacy Policy</h2>
+
+        <p>
+            QUEEN NOVA STYLE may update this Privacy Policy
+            from time to time to reflect changes in our
+            services, website, business practices or
+            applicable legal requirements.
+        </p>
+
+        <p>
+            The revised policy will be published on this page
+            with an updated date.
+        </p>
+
+        <p>
+            Customers are encouraged to review this page
+            periodically.
+        </p>
+
+    </section>
+
+    <!-- 15 -->
+
+    <section class="policy-section">
+
+        <h2><span>15.</span> Applicable Law</h2>
+
+        <p>
+            This Privacy Policy is intended to be interpreted
+            in accordance with applicable laws of India,
+            including applicable data protection and privacy
+            legislation.
+        </p>
+
+        <p>
+            Nothing in this policy is intended to remove
+            or restrict any rights that customers may have
+            under applicable law.
+        </p>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <div class="contact-box">
+
+        <h2>Privacy Questions?</h2>
+
+        <p>
+            If you have a question, request or concern about
+            your personal information, please contact QUEEN NOVA STYLE.
+        </p>
+
+        <p style="margin-top:15px;">
+            Email:
+            <a href="mailto:YOUR-EMAIL@example.com">
+                YOUR-EMAIL@example.com
+            </a>
+        </p>
+
+        <p style="margin-top:8px;">
+            Please replace the email address above with
+            your official business email address.
+        </p>
+
+    </div>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-crown">♛</div>
+
+    <div class="footer-brand">
+        QUEEN NOVA STYLE
+    </div>
+
+    <div class="footer-services">
+
+        <div>
+            <i class="fa-solid fa-truck-fast"></i>
+            Fast Delivery
+        </div>
+
+        <div>
+            <i class="fa-solid fa-flag"></i>
+            Made in India
+        </div>
+
+        <div>
+            <i class="fa-solid fa-lock"></i>
+            Secure Payment
+        </div>
+
+    </div>
+
+    <div class="footer-links">
+
+        <a href="terms.html">TERMS</a>
+        <a href="return_exchange.html">EXCHANGE & RETURNS</a>
+        <a href="contact.html">CONTACT</a>
+        <a href="legal.html">LEGAL</a>
+
+    </div>
+
+    <div class="social-icons">
+
+        <a href="https://instagram.com/YOUR_USERNAME"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="instagram"
+           aria-label="Instagram">
+
+            <i class="fa-brands fa-instagram"></i>
+
+        </a>
+
+        <a href="https://youtube.com/@YOUR_CHANNEL"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="youtube"
+           aria-label="YouTube">
+
+            <i class="fa-brands fa-youtube"></i>
+
+        </a>
+
+        <a href="https://facebook.com/YOUR_PAGE"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="facebook"
+           aria-label="Facebook">
+
+            <i class="fa-brands fa-facebook"></i>
+
+        </a>
+
+    </div>
+
+    <div class="footer-made">
+        Proudly Made in India <i class="fa-solid fa-heart"></i>
+    </div>
+
+    <div class="footer-bottom">
+
+        © 2026 <strong>QUEEN NOVA STYLE</strong>.
+        ALL RIGHTS RESERVED.
+
+    </div>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function openMenu() {
+    document.getElementById("menuOverlay").classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+function closeMenu() {
+    document.getElementById("menuOverlay").classList.remove("active");
+    document.body.style.overflow = "auto";
+}
+
+function outsideMenu(event) {
+    if (event.target.id === "menuOverlay") {
+        closeMenu();
+    }
+}
+
+function toggleDropdown() {
+    const content = document.getElementById("dropdownContent");
+    content.classList.toggle("open");
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeMenu();
+    }
+});
+
+</script>
+
+</body>
+</html>

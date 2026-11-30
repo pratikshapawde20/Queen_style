@@ -1,0 +1,1386 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Product Details | QUEEN NOVA STYLE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#faf8f5;
+    color:#35121f;
+    font-family:Georgia,serif;
+    padding-top:82px;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    height:82px;
+    background:#fff;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 35px;
+    border-bottom:1px solid #eee5dc;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:999;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-decoration:none;
+}
+
+.brand-crown{
+    font-size:35px;
+    color:#b78b4a;
+}
+
+.brand-name{
+    font-family:'Cormorant Garamond',Georgia,serif;
+    font-size:29px;
+    font-weight:600;
+    letter-spacing:3px;
+    color:#35121f;
+}
+
+.queen-header-icons{
+    display:flex;
+    align-items:center;
+    gap:25px;
+}
+
+.queen-icon{
+    width:38px;
+    height:40px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#35121f;
+    text-decoration:none;
+    font-size:27px;
+    position:relative;
+    transition:.3s;
+}
+
+.queen-icon:hover{
+    color:#b78b4a;
+    transform:translateY(-2px);
+}
+
+#queen-cart-count{
+    position:absolute;
+    top:-3px;
+    right:-7px;
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:#641b32;
+    color:white;
+    font-family:Arial,sans-serif;
+    font-size:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* ================= PAGE INTRODUCTION ================= */
+
+.page-intro{
+    text-align:center;
+    padding:55px 20px 35px;
+}
+
+.small-heading{
+    color:#b78b4a;
+    font-family:Arial,sans-serif;
+    font-size:10px;
+    letter-spacing:5px;
+    margin-bottom:14px;
+}
+
+.page-intro h1{
+    font-family:'Playfair Display',Georgia,serif;
+    font-size:34px;
+    font-weight:500;
+    letter-spacing:3px;
+}
+
+.page-intro p{
+    max-width:650px;
+    margin:15px auto 0;
+    color:#806d72;
+    font-size:15px;
+    line-height:1.8;
+}
+
+/* ================= PRODUCT DETAILS ================= */
+
+.container{
+    max-width:1150px;
+    margin:25px auto 75px;
+    padding:0 25px;
+}
+
+.product-layout{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:55px;
+    align-items:start;
+}
+
+.image-area{
+    background:#f3efeb;
+    padding:20px;
+    border:1px solid #eee5dc;
+}
+
+.product-image{
+    width:100%;
+    height:560px;
+    object-fit:contain;
+    display:block;
+}
+
+.image-caption{
+    text-align:center;
+    font-family:Arial,sans-serif;
+    font-size:10px;
+    letter-spacing:3px;
+    color:#a58b83;
+    padding:15px 0 5px;
+}
+
+.product-info{
+    padding-top:10px;
+}
+
+.product-label{
+    color:#b78b4a;
+    font-family:Arial,sans-serif;
+    font-size:10px;
+    letter-spacing:4px;
+    margin-bottom:15px;
+}
+
+.product-info h2{
+    font-family:'Playfair Display',Georgia,serif;
+    font-size:31px;
+    font-weight:500;
+    letter-spacing:1px;
+    line-height:1.35;
+}
+
+.product-code{
+    color:#9a858a;
+    font-family:Arial,sans-serif;
+    font-size:11px;
+    letter-spacing:2px;
+    margin-top:10px;
+}
+
+.price{
+    font-family:'Cormorant Garamond',Georgia,serif;
+    font-size:34px;
+    font-weight:700;
+    color:#641b32;
+    margin:22px 0 10px;
+}
+
+.price-note{
+    color:#8d7c80;
+    font-size:12px;
+    line-height:1.7;
+    padding-bottom:22px;
+    border-bottom:1px solid #e8dcd8;
+}
+
+.product-description{
+    font-size:14px;
+    line-height:1.9;
+    color:#756268;
+    margin:23px 0;
+}
+
+/* ================= COLOURS ================= */
+
+.section-label{
+    font-family:Arial,sans-serif;
+    font-size:11px;
+    font-weight:bold;
+    letter-spacing:2px;
+    margin:26px 0 15px;
+}
+
+.colors{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:10px;
+}
+
+.color-option{
+    border:1px solid #e5d5d9;
+    border-radius:5px;
+    padding:10px 3px;
+    background:#fff;
+    cursor:pointer;
+    text-align:center;
+    font-family:Arial,sans-serif;
+    font-size:10px;
+    color:#5e4650;
+    min-width:0;
+    transition:.2s;
+}
+
+.color-dot{
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    display:block;
+    margin:0 auto 8px;
+    border:1px solid #ddd;
+}
+
+.color-option:hover,
+.color-option.active{
+    border:2px solid #641b32;
+    background:#fff6f5;
+}
+
+.selection{
+    font-family:Arial,sans-serif;
+    font-size:12px;
+    color:#806d72;
+    margin-top:13px;
+}
+
+/* ================= SIZES ================= */
+
+.sizes{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.size-option{
+    width:45px;
+    height:45px;
+    border:1px solid #d8c5ca;
+    background:#fff;
+    color:#35121f;
+    cursor:pointer;
+    font-size:13px;
+    transition:.2s;
+}
+
+.size-option:hover,
+.size-option.active{
+    background:#641b32;
+    color:white;
+    border-color:#641b32;
+}
+
+.size-guide-note{
+    font-size:12px;
+    color:#8d7c80;
+    margin-top:13px;
+    line-height:1.7;
+}
+
+/* ================= QUANTITY ================= */
+
+.quantity-row{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-top:27px;
+}
+
+.quantity-row label{
+    font-size:12px;
+    letter-spacing:1px;
+}
+
+.quantity-control{
+    display:flex;
+    align-items:center;
+    border:1px solid #d8c5ca;
+    background:white;
+}
+
+.quantity-control button{
+    width:35px;
+    height:35px;
+    background:white;
+    border:0;
+    cursor:pointer;
+    color:#641b32;
+    font-size:18px;
+}
+
+.quantity-control span{
+    min-width:30px;
+    text-align:center;
+    font-family:Arial,sans-serif;
+    font-size:13px;
+}
+
+/* ================= BUTTONS ================= */
+
+.actions{
+    display:flex;
+    gap:12px;
+    margin-top:28px;
+}
+
+.action-button{
+    padding:16px 12px;
+    flex:1;
+    border:1px solid #641b32;
+    background:white;
+    color:#641b32;
+    font-family:Arial,sans-serif;
+    font-size:11px;
+    font-weight:bold;
+    letter-spacing:1.5px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.action-button:hover{
+    background:#f5e9e9;
+}
+
+.buy-button{
+    background:#641b32;
+    color:white;
+}
+
+.buy-button:hover{
+    background:#35121f;
+}
+
+.trust-note{
+    margin-top:22px;
+    padding:16px;
+    background:#f4eee8;
+    color:#765f5d;
+    font-size:12px;
+    line-height:1.8;
+    text-align:center;
+}
+
+/* ================= PRODUCT INFORMATION ================= */
+
+.information-heading{
+    text-align:center;
+    margin:85px 0 35px;
+}
+
+.information-heading span{
+    font-family:Arial,sans-serif;
+    color:#b78b4a;
+    font-size:10px;
+    letter-spacing:4px;
+}
+
+.information-heading h2{
+    font-family:'Playfair Display',Georgia,serif;
+    font-size:29px;
+    font-weight:500;
+    margin-top:12px;
+}
+
+.information-heading p{
+    max-width:650px;
+    margin:12px auto 0;
+    color:#806d72;
+    font-size:14px;
+    line-height:1.8;
+}
+
+.accordion{
+    max-width:900px;
+    margin:0 auto;
+    border-top:1px solid #e5d5d9;
+}
+
+details{
+    border-bottom:1px solid #e5d5d9;
+    padding:22px 5px;
+}
+
+summary{
+    cursor:pointer;
+    list-style:none;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:13px;
+    font-weight:bold;
+    letter-spacing:1.5px;
+}
+
+summary::-webkit-details-marker{
+    display:none;
+}
+
+summary::after{
+    content:"+";
+    font-size:22px;
+    color:#b78b4a;
+}
+
+details[open] summary::after{
+    content:"−";
+}
+
+details p{
+    color:#78666b;
+    font-size:14px;
+    line-height:2;
+    padding:18px 25px 0 0;
+}
+
+/* ================= BRAND PROMISE ================= */
+
+.brand-promise{
+    max-width:1000px;
+    margin:75px auto;
+    padding:45px 30px;
+    text-align:center;
+    background:#f2eae4;
+}
+
+.brand-promise .crown{
+    font-size:30px;
+    color:#b78b4a;
+}
+
+.brand-promise h2{
+    font-family:'Playfair Display',Georgia,serif;
+    font-size:27px;
+    font-weight:500;
+    margin:15px 0;
+}
+
+.brand-promise p{
+    max-width:720px;
+    margin:0 auto;
+    color:#78666b;
+    font-size:14px;
+    line-height:2;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#080808;
+    color:white;
+    text-align:center;
+    padding:45px 20px 20px;
+}
+
+.footer-crown{
+    font-size:27px;
+    color:#c5a267;
+    margin-bottom:10px;
+}
+
+.footer-brand{
+    font-family:'Cormorant Garamond',Georgia,serif;
+    font-size:27px;
+    letter-spacing:5px;
+    color:#d5b77e;
+}
+
+.footer-promises{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+    margin:35px 0;
+}
+
+.promise{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    font-family:Arial,sans-serif;
+    font-size:11px;
+    letter-spacing:1.5px;
+    color:white;
+}
+
+.promise-icon{
+    font-size:22px;
+}
+
+.footer-links{
+    margin:25px 0;
+}
+
+.footer-links a{
+    color:#ddd;
+    text-decoration:none;
+    font-family:Arial,sans-serif;
+    font-size:10px;
+    letter-spacing:1px;
+    display:inline-block;
+    margin:9px 12px;
+}
+
+.footer-links a:hover{
+    color:#d5b77e;
+}
+
+/* SOCIAL ICONS */
+
+.footer-socials{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin:30px 0;
+}
+
+.social-icon{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:white;
+    transition:.3s;
+}
+
+.social-icon:hover{
+    transform:scale(1.12);
+}
+
+.social-icon svg{
+    width:25px;
+    height:25px;
+}
+
+.instagram{color:#E1306C}
+.youtube{color:#FF0000}
+.facebook{color:#1877F2}
+
+/* COPYRIGHT */
+
+.copyright{
+    margin-top:35px;
+    padding-top:20px;
+}
+
+.copyright-line{
+    width:80%;
+    max-width:400px;
+    height:1px;
+    background:#403329;
+    margin:0 auto 22px;
+}
+
+.copyright p{
+    color:#999;
+    font-family:Arial,sans-serif;
+    font-size:10px;
+    letter-spacing:2px;
+}
+
+.made-with{
+    color:#c5a267!important;
+    margin-top:12px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:800px){
+    .product-layout{
+        grid-template-columns:1fr;
+        gap:30px;
+    }
+
+    .product-image{
+        height:450px;
+    }
+
+    .product-info{
+        padding-top:0;
+    }
+}
+
+@media(max-width:700px){
+    body{
+        padding-top:70px;
+    }
+
+    header{
+        height:70px;
+        padding:0 12px;
+    }
+
+    .brand{
+        gap:5px;
+    }
+
+    .brand-crown{
+        font-size:23px;
+    }
+
+    .brand-name{
+        font-size:17px;
+        letter-spacing:1px;
+    }
+
+    .queen-header-icons{
+        gap:7px;
+    }
+
+    .queen-icon{
+        width:27px;
+        font-size:20px;
+    }
+
+    #queen-cart-count{
+        width:15px;
+        height:15px;
+        font-size:9px;
+        right:-3px;
+    }
+
+    .page-intro{
+        padding:40px 15px 25px;
+    }
+
+    .page-intro h1{
+        font-size:26px;
+    }
+
+    .container{
+        padding:0 15px;
+        margin-top:15px;
+    }
+
+    .product-image{
+        height:350px;
+    }
+
+    .product-info h2{
+        font-size:26px;
+    }
+
+    .colors{
+        gap:7px;
+    }
+
+    .color-option{
+        font-size:9px;
+    }
+
+    .actions{
+        flex-direction:column;
+    }
+
+    .information-heading{
+        margin-top:60px;
+    }
+
+    .footer-promises{
+        flex-direction:column;
+        gap:18px;
+        align-items:center;
+    }
+
+    .footer-brand{
+        font-size:21px;
+        letter-spacing:3px;
+    }
+}
+
+@media(max-width:380px){
+    .brand-name{
+        font-size:14px;
+    }
+
+    .queen-header-icons{
+        gap:3px;
+    }
+
+    .queen-icon{
+        width:24px;
+        font-size:18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <a href="index.html" class="brand">
+        <span class="brand-crown">♛</span>
+        <span class="brand-name">QUEEN NOVA STYLE</span>
+    </a>
+
+    <div class="queen-header-icons">
+
+        <a href="collection.html" class="queen-icon" title="Collection">
+            ♢
+        </a>
+
+        <a href="wishlist.html" class="queen-icon" title="Wishlist">
+            ♡
+        </a>
+
+        <a href="card.html" class="queen-icon" title="Shopping Bag">
+            🛍
+            <span id="queen-cart-count">0</span>
+        </a>
+
+        <a href="account.html" class="queen-icon" title="Account">
+            ♙
+        </a>
+
+    </div>
+
+</header>
+
+<!-- ================= INTRODUCTION ================= -->
+
+<section class="page-intro">
+
+    <div class="small-heading">THE ART OF ELEGANCE</div>
+
+    <h1>DISCOVER YOUR QUEEN</h1>
+
+    <p>
+        Every Queen deserves a design that reflects her confidence,
+        individuality and beauty. Explore the details of your chosen
+        heel and discover a style created to make every occasion special.
+    </p>
+
+</section>
+
+<!-- ================= PRODUCT ================= -->
+
+<main class="container">
+
+    <div class="product-layout">
+
+        <div class="image-area">
+
+            <img id="productImage"
+                 class="product-image"
+                 alt="QUEEN NOVA STYLE luxury heel">
+
+            <div class="image-caption">
+                QUEEN NOVA STYLE • SIGNATURE COLLECTION
+            </div>
+
+        </div>
+
+        <div class="product-info">
+
+            <div class="product-label">
+                THE QUEEN SIGNATURE COLLECTION
+            </div>
+
+            <h2 id="productName">QUEEN LUXURY</h2>
+
+            <div class="product-code" id="productCode"></div>
+
+            <div class="price">₹25,000</div>
+
+            <div class="price-note">
+                A signature design for women who appreciate elegance,
+                thoughtful details and timeless style.
+            </div>
+
+            <p class="product-description">
+                Discover a beautiful addition to your footwear collection.
+                This Queen design is created to complement your personal
+                style and bring an elegant finishing touch to your look.
+                Whether you are preparing for a celebration, a special
+                gathering or an unforgettable evening, choose the colour
+                and size that express your individuality.
+            </p>
+
+            <div class="section-label">SELECT YOUR PREFERRED COLOUR</div>
+
+            <div class="colors" id="colorOptions"></div>
+
+            <div class="selection" id="selectedColor">
+                Selected colour: Please choose a colour
+            </div>
+
+            <div class="section-label">CHOOSE YOUR SIZE</div>
+
+            <div class="sizes" id="sizeOptions"></div>
+
+            <div class="selection" id="selectedSize">
+                Selected size: Please choose a size
+            </div>
+
+            <p class="size-guide-note">
+                Available size options are displayed above. Please select
+                your preferred size before adding the product to your bag.
+            </p>
+
+            <div class="quantity-row">
+                <label>QUANTITY</label>
+
+                <div class="quantity-control">
+                    <button type="button" onclick="changeQuantity(-1)">−</button>
+                    <span id="quantity">1</span>
+                    <button type="button" onclick="changeQuantity(1)">+</button>
+                </div>
+            </div>
+
+            <div class="actions">
+
+                <button class="action-button" onclick="addToBag(false)">
+                    ADD TO BAG
+                </button>
+
+                <button class="action-button buy-button" onclick="addToBag(true)">
+                    BUY NOW
+                </button>
+
+            </div>
+
+            <div class="trust-note">
+                ♛ A little elegance in every detail.<br>
+                Your satisfaction is at the heart of QUEEN NOVA STYLE.
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= PRODUCT INFORMATION ================= -->
+
+    <section class="information-heading">
+
+        <span>KNOW YOUR DESIGN</span>
+
+        <h2>THE DETAILS THAT MATTER</h2>
+
+        <p>
+            We believe that choosing a beautiful product should also be
+            a wonderful experience. Discover more about our designs,
+            craftsmanship, fit and customer care.
+        </p>
+
+    </section>
+
+    <section class="accordion">
+
+        <details>
+            <summary>01. PRODUCT DESCRIPTION</summary>
+            <p>
+                Every QUEEN NOVA STYLE design is selected to bring
+                sophistication and personality to your wardrobe. Our
+                collection celebrates feminine elegance, graceful
+                styling and designs that help you express your own
+                sense of fashion. Your chosen heel is a statement
+                piece for occasions when you want your look to feel
+                polished, confident and memorable.
+            </p>
+        </details>
+
+        <details>
+            <summary>02. MATERIAL & CRAFTSMANSHIP</summary>
+            <p>
+                We believe that the beauty of a heel lies not only in
+                its appearance but also in the attention given to its
+                details. Our design approach values finishing,
+                presentation and thoughtful craftsmanship. We aim
+                to offer footwear that looks elegant and feels special
+                as part of your personal collection. Product material
+                and construction details should be confirmed against
+                the specifications of the individual design.
+            </p>
+        </details>
+
+        <details>
+            <summary>03. COLOUR COLLECTION</summary>
+            <p>
+                Explore the available colour choices and select the
+                shade that best reflects your personality. From soft
+                and delicate tones to deeper and more dramatic colours,
+                your selection allows you to make the design your own.
+                Please note that the photograph currently represents
+                the original product image; additional colour-specific
+                photographs can be added when they are available.
+            </p>
+        </details>
+
+        <details>
+            <summary>04. SIZE & FIT GUIDE</summary>
+            <p>
+                Select your preferred size from the available options
+                before placing your order. We recommend checking your
+                foot measurements and comparing them with your actual
+                product size chart before purchasing. A comfortable
+                fit is an important part of enjoying your footwear.
+                If you are unsure about your size, please contact our
+                customer support team before ordering.
+            </p>
+        </details>
+
+        <details>
+            <summary>05. DELIVERY & ORDER INFORMATION</summary>
+            <p>
+                Once you select your colour and size, add the product
+                to your shopping bag to review your selection. You can
+                check your chosen product and quantity before moving
+                forward with checkout. Delivery timelines, shipping
+                charges and service availability should be checked
+                during checkout or through our customer support team.
+            </p>
+        </details>
+
+        <details>
+            <summary>06. RETURNS & CUSTOMER SUPPORT</summary>
+            <p>
+                We want every customer to feel confident when shopping
+                with QUEEN NOVA STYLE. If you have a question about
+                your order, product selection, size or delivery,
+                please contact our customer support team. Return and
+                exchange requests are subject to the applicable
+                policies published on our website.
+            </p>
+        </details>
+
+        <details>
+            <summary>07. ABOUT QUEEN NOVA STYLE</summary>
+            <p>
+                QUEEN NOVA STYLE is a footwear brand built around
+                elegance, individuality and a love for beautiful
+                designs. Our vision is to create a shopping experience
+                where every customer feels valued. We believe that
+                customer satisfaction comes first. From discovering
+                a design to completing an order, we want every step
+                of the experience to feel clear, welcoming and special.
+                Our aim is to build lasting trust with our customers
+                through thoughtful service and a commitment to quality.
+            </p>
+        </details>
+
+    </section>
+
+    <!-- ================= BRAND PROMISE ================= -->
+
+    <section class="brand-promise">
+
+        <div class="crown">♛</div>
+
+        <h2>MORE THAN A DESIGN. A QUEEN EXPERIENCE.</h2>
+
+        <p>
+            At QUEEN NOVA STYLE, we believe that every customer deserves
+            attention, respect and a satisfying shopping experience.
+            We are building a brand where elegance meets personal
+            expression, and where our customers always remain at the
+            centre of what we do. Your confidence inspires our journey.
+        </p>
+
+    </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-crown">
+        ♛
+    </div>
+
+    <div class="footer-brand">
+        QUEEN NOVA STYLE
+    </div>
+
+    <div class="footer-promises">
+
+        <div class="promise">
+            <span class="promise-icon">🚚</span>
+            <span>FAST DELIVERY</span>
+        </div>
+
+        <div class="promise">
+            <span class="promise-icon">🇮🇳</span>
+            <span>PROUDLY MADE IN INDIA</span>
+        </div>
+
+        <div class="promise">
+            <span class="promise-icon">🔒</span>
+            <span>SECURE PAYMENTS</span>
+        </div>
+
+    </div>
+
+    <div class="footer-links">
+
+        <a href="privacy_policy.html">PRIVACY POLICY</a>
+        <a href="influencer_platfrom.html">INFLUENCER</a>
+        <a href="terms.html">TERMS & SERVICES</a>
+        <a href="contact.html">CONTACT</a>
+        <a href="social_media.html">SOCIAL MEDIA</a>
+        <a href="return_exchange.html">RETURN & EXCHANGE</a>
+
+    </div>
+
+    <div class="footer-socials">
+
+        <a href="https://www.instagram.com/"
+           target="_blank"
+           rel="noopener"
+           class="social-icon instagram"
+           aria-label="Instagram">
+
+            <svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18"
+                      rx="5" fill="none" stroke="currentColor"
+                      stroke-width="2.5"/>
+                <circle cx="12" cy="12" r="4"
+                        fill="none" stroke="currentColor"
+                        stroke-width="2.5"/>
+                <circle cx="17.5" cy="6.5" r="1.4"
+                        fill="currentColor"/>
+            </svg>
+
+        </a>
+
+        <a href="https://www.youtube.com/"
+           target="_blank"
+           rel="noopener"
+           class="social-icon youtube"
+           aria-label="YouTube">
+
+            <svg viewBox="0 0 24 24">
+                <path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12a31 31 0 0 0-.5-4.8z"
+                      fill="currentColor"/>
+                <path d="M9.5 8.5v7l6-3.5z" fill="#ffffff"/>
+            </svg>
+
+        </a>
+
+        <a href="https://www.facebook.com/"
+           target="_blank"
+           rel="noopener"
+           class="social-icon facebook"
+           aria-label="Facebook">
+
+            <svg viewBox="0 0 24 24">
+                <path fill="currentColor"
+                      d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.5-1.5h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.7v8z"/>
+            </svg>
+
+        </a>
+
+    </div>
+
+    <div class="copyright">
+
+        <div class="copyright-line"></div>
+
+        <p>
+            © 2026 QUEEN NOVA STYLE.
+            ALL RIGHTS RESERVED.
+        </p>
+
+        <p class="made-with">
+            MADE WITH ♛ FOR QUEENS
+        </p>
+
+    </div>
+
+</footer>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+/* PRODUCT DETAILS */
+
+const params = new URLSearchParams(window.location.search);
+const productId = Number(params.get("product"));
+
+if (!Number.isInteger(productId) || productId < 1 || productId > 106) {
+    alert("Product not found. Please select a heel from the collection.");
+    window.location.href = "collection.html";
+}
+
+const productName =
+    "QUEEN LUXURY " + String(productId).padStart(3,"0");
+
+document.title = productName + " | QUEEN NOVA STYLE";
+
+document.getElementById("productName").textContent = productName;
+
+document.getElementById("productCode").textContent =
+    "DESIGN CODE: QNS-" + String(productId).padStart(3,"0");
+
+/* PRODUCT IMAGE */
+
+const productImage = document.getElementById("productImage");
+
+productImage.src = "assets/" + productId + ".png";
+
+productImage.onerror = function(){
+    this.onerror = null;
+    this.src = "assets/" + productId + ".jpg";
+
+    this.onerror = function(){
+        this.style.display = "none";
+    };
+};
+
+/* COLOUR OPTIONS */
+
+const allColors = [
+    ["Blush Pink","#e9a9b8"],
+    ["Rose Gold","#b76e79"],
+    ["Champagne","#f1dfb8"],
+    ["Ivory","#fff0d5"],
+    ["Mauve","#b7849b"],
+    ["Lavender","#b7a1d8"],
+    ["Peach","#ffc5a1"],
+    ["Dusty Rose","#c98291"],
+    ["Pearl White","#f5f0e8"],
+    ["Burgundy","#800020"],
+    ["Jet Black","#171717"],
+    ["Wine","#722f37"],
+    ["Emerald","#08764b"],
+    ["Navy Blue","#142b50"],
+    ["Gold","#d4af37"],
+    ["Silver","#c0c0c0"],
+    ["Ruby Red","#b00020"],
+    ["Chocolate","#65350f"],
+    ["Plum","#673147"],
+    ["Midnight Blue","#191970"],
+    ["Sky Blue","#87ceeb"],
+    ["Ice Blue","#d9f1f8"],
+    ["Mint","#a8e6cf"],
+    ["Lilac","#c8a2c8"],
+    ["Coral","#ff7f73"],
+    ["Butter Yellow","#f5df83"],
+    ["Aqua","#7fdbd4"],
+    ["Turquoise","#40e0d0"],
+    ["Cream","#fffdd0"],
+    ["Copper","#b87333"]
+];
+
+/* Make a different shuffled colour selection for each heel */
+
+function seededRandom(seed){
+    let value = seed;
+    return function(){
+        value = (value * 9301 + 49297) % 233280;
+        return value / 233280;
+    };
+}
+
+const random = seededRandom(productId * 7919);
+const shuffledColors = [...allColors];
+
+for(let i = shuffledColors.length - 1; i > 0; i--){
+    const j = Math.floor(random() * (i + 1));
+    [shuffledColors[i],shuffledColors[j]] =
+    [shuffledColors[j],shuffledColors[i]];
+}
+
+const colourList = shuffledColors.slice(0,10);
+
+let selectedColor = "";
+let selectedSize = "";
+let quantity = 1;
+
+const colorContainer = document.getElementById("colorOptions");
+
+colourList.forEach(([name,hex]) => {
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "color-option";
+
+    const dot = document.createElement("span");
+    dot.className = "color-dot";
+    dot.style.backgroundColor = hex;
+
+    const text = document.createElement("span");
+    text.textContent = name;
+
+    button.appendChild(dot);
+    button.appendChild(text);
+
+    button.addEventListener("click",function(){
+
+        document.querySelectorAll(".color-option")
+            .forEach(b => b.classList.remove("active"));
+
+        button.classList.add("active");
+        selectedColor = name;
+
+        document.getElementById("selectedColor").textContent =
+            "Selected colour: " + name;
+
+    });
+
+    colorContainer.appendChild(button);
+
+});
+
+/* SIZE OPTIONS */
+
+const sizeContainer = document.getElementById("sizeOptions");
+
+[35,36,37,38,39,40,41].forEach(size => {
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "size-option";
+    button.textContent = size;
+
+    button.addEventListener("click",function(){
+
+        document.querySelectorAll(".size-option")
+            .forEach(b => b.classList.remove("active"));
+
+        button.classList.add("active");
+        selectedSize = String(size);
+
+        document.getElementById("selectedSize").textContent =
+            "Selected size: " + size;
+
+    });
+
+    sizeContainer.appendChild(button);
+
+});
+
+/* QUANTITY */
+
+function changeQuantity(amount){
+
+    quantity += amount;
+
+    if(quantity < 1){
+        quantity = 1;
+    }
+
+    if(quantity > 10){
+        quantity = 10;
+    }
+
+    document.getElementById("quantity").textContent = quantity;
+}
+
+/* CART COUNT */
+
+function updateQueenCartCount(){
+
+    const cart = JSON.parse(
+        localStorage.getItem("queen_nova_cart") || "[]"
+    );
+
+    const count = cart.reduce(
+        (sum,item) => sum + (Number(item.quantity) || 1),
+        0
+    );
+
+    const badge = document.getElementById("queen-cart-count");
+
+    if(badge){
+        badge.textContent = count;
+    }
+}
+
+/* ADD TO BAG AND BUY NOW */
+
+function addToBag(buyNow){
+
+    if(!selectedColor){
+        alert("Please select a colour first.");
+        return;
+    }
+
+    if(!selectedSize){
+        alert("Please select your size first.");
+        return;
+    }
+
+    let cart = JSON.parse(
+        localStorage.getItem("queen_nova_cart") || "[]"
+    );
+
+    const product = {
+        id: productId,
+        name: productName,
+        price: 25000,
+        image: "assets/" + productId + ".png",
+        color: selectedColor,
+        size: selectedSize,
+        quantity: quantity
+    };
+
+    const existing = cart.find(item =>
+        Number(item.id) === productId &&
+        item.color === selectedColor &&
+        String(item.size) === selectedSize
+    );
+
+    if(existing){
+        existing.quantity =
+            (Number(existing.quantity) || 1) + quantity;
+    }else{
+        cart.push(product);
+    }
+
+    localStorage.setItem(
+        "queen_nova_cart",
+        JSON.stringify(cart)
+    );
+
+    updateQueenCartCount();
+
+    if(buyNow){
+        window.location.href = "card.html";
+    }else{
+        alert("Your selected heel has been added to your shopping bag!");
+    }
+}
+
+/* INITIALISE */
+
+updateQueenCartCount();
+
+</script>
+
+</body>
+</html>

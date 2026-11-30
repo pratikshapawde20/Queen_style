@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Account Settings | QUEEN NOVA STYLE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --wine: #641b32;
+    --dark: #35121f;
+    --cream: #faf8f5;
+    --gold: #c5a267;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+}
+
+/* HEADER */
+
+header {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+}
+
+.logo {
+    color: var(--wine);
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+/* MAIN */
+
+.container {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 0 25px;
+}
+
+.heading {
+    margin-bottom: 35px;
+}
+
+.heading h1 {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.heading p {
+    color: #777;
+    line-height: 1.7;
+}
+
+/* SETTINGS CARD */
+
+.settings-card {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    margin-bottom: 25px;
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 25px;
+    border-bottom: 1px solid #eee;
+}
+
+.card-header h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.card-header p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.card-body {
+    padding: 30px;
+}
+
+/* EMAIL */
+
+.email-box {
+    background: #faf8f5;
+    padding: 18px;
+    border: 1px solid #eee;
+    word-break: break-word;
+}
+
+.email-box p {
+    font-size: 14px;
+}
+
+.email-box small {
+    display: block;
+    margin-top: 10px;
+    color: #888;
+}
+
+/* PASSWORD */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 1px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+input[type="password"],
+input[type="text"] {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    background: #fafafa;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: var(--gold);
+    background: white;
+}
+
+.show-btn {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: var(--wine);
+    font-size: 12px;
+}
+
+.save-btn {
+    padding: 15px 25px;
+    background: var(--wine);
+    color: white;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+.save-btn:hover {
+    background: var(--dark);
+}
+
+.save-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.message {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    font-size: 13px;
+}
+
+.message.success {
+    display: block;
+    background: #e8f5e9;
+    color: #28723b;
+}
+
+.message.error {
+    display: block;
+    background: #fce8e8;
+    color: #a12d2d;
+}
+
+/* NOTIFICATIONS */
+
+.notification-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.notification-row:last-child {
+    border-bottom: none;
+}
+
+.notification-row h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.notification-row p {
+    color: #777;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* SWITCH */
+
+.switch {
+    position: relative;
+    width: 48px;
+    height: 26px;
+    flex-shrink: 0;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: #ccc;
+    border-radius: 30px;
+    transition: .3s;
+}
+
+.slider:before {
+    content: "";
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: .3s;
+}
+
+.switch input:checked + .slider {
+    background: var(--wine);
+}
+
+.switch input:checked + .slider:before {
+    transform: translateX(22px);
+}
+
+/* DANGER ZONE */
+
+.danger-card {
+    border: 1px solid #e8caca;
+}
+
+.danger-card .card-header {
+    background: #fff8f8;
+}
+
+.danger-card h2 {
+    color: #a12d2d;
+}
+
+.danger-btn {
+    background: white;
+    color: #a12d2d;
+    border: 1px solid #a12d2d;
+    padding: 14px 22px;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+.danger-btn:hover {
+    background: #a12d2d;
+    color: white;
+}
+
+/* LOGOUT */
+
+.logout-btn {
+    background: white;
+    color: var(--wine);
+    border: 1px solid var(--wine);
+    padding: 15px 25px;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+.logout-btn:hover {
+    background: var(--wine);
+    color: white;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 45px 7%;
+    margin-top: 70px;
+}
+
+footer h2 {
+    color: var(--gold);
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #ccc;
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+}
+
+/* MOBILE */
+
+@media(max-width: 700px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .heading h1 {
+        font-size: 28px;
+    }
+
+    .card-body {
+        padding: 22px;
+    }
+
+    .notification-row {
+        align-items: flex-start;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <a href="index.html" class="logo"><i>♛QUEEN♛</i></a>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <!-- <a href="collection.html">COLLECTION</a> -->
+        <a href="card.html">MY ORDERS</a>
+        <a href="customer_dashboard.html">MY ACCOUNT</a>
+    </nav>
+
+</header>
+
+
+<main class="container">
+
+    <div class="heading">
+
+        <h1>Account Settings</h1>
+
+        <p>
+            Manage your security, preferences and account access.
+        </p>
+
+    </div>
+
+
+    <!-- EMAIL -->
+
+    <section class="settings-card">
+
+        <div class="card-header">
+
+            <h2>Email Address</h2>
+
+            <p>Your registered account email.</p>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="email-box">
+
+                <p id="customerEmail">Loading email...</p>
+
+                <small>
+                    For security, changing your email requires email verification.
+                </small>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PASSWORD -->
+
+    <section class="settings-card">
+
+        <div class="card-header">
+
+            <h2>Change Password</h2>
+
+            <p>
+                Choose a strong password to protect your account.
+            </p>
+
+        </div>
+
+
+        <div class="card-body">
+
+            <form id="passwordForm">
+
+                <div class="form-group">
+
+                    <label for="newPassword">NEW PASSWORD</label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="newPassword"
+                            minlength="8"
+                            required
+                            placeholder="Enter new password"
+                        >
+
+                        <button
+                            type="button"
+                            class="show-btn"
+                            onclick="togglePassword('newPassword', this)">
+                            SHOW
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="confirmPassword">CONFIRM NEW PASSWORD</label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            minlength="8"
+                            required
+                            placeholder="Confirm new password"
+                        >
+
+                        <button
+                            type="button"
+                            class="show-btn"
+                            onclick="togglePassword('confirmPassword', this)">
+                            SHOW
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <button class="save-btn" id="passwordButton">
+                    UPDATE PASSWORD
+                </button>
+
+
+                <div id="passwordMessage" class="message"></div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- NOTIFICATIONS -->
+
+    <section class="settings-card">
+
+        <div class="card-header">
+
+            <h2>Notification Preferences</h2>
+
+            <p>
+                Choose which updates you want to receive.
+            </p>
+
+        </div>
+
+
+        <div class="card-body">
+
+            <div class="notification-row">
+
+                <div>
+                    <h3>Order Updates</h3>
+                    <p>Updates about purchases, shipping and delivery.</p>
+                </div>
+
+                <label class="switch">
+
+                    <input type="checkbox" id="orderNotifications">
+
+                    <span class="slider"></span>
+
+                </label>
+
+            </div>
+
+
+            <div class="notification-row">
+
+                <div>
+                    <h3>Promotional Emails</h3>
+                    <p>New collections, exclusive offers and promotions.</p>
+                </div>
+
+                <label class="switch">
+
+                    <input type="checkbox" id="promoNotifications">
+
+                    <span class="slider"></span>
+
+                </label>
+
+            </div>
+
+
+            <button
+                class="save-btn"
+                style="margin-top:25px"
+                onclick="saveNotifications()">
+
+                SAVE PREFERENCES
+
+            </button>
+
+
+            <div id="notificationMessage" class="message"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LOGOUT -->
+
+    <section class="settings-card">
+
+        <div class="card-header">
+
+            <h2>Sign Out</h2>
+
+            <p>
+                Sign out of your QUEEN NOVA STYLE account on this device.
+            </p>
+
+        </div>
+
+        <div class="card-body">
+
+            <button class="logout-btn" onclick="logoutUser()">
+                LOG OUT
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- DELETE ACCOUNT -->
+
+    <section class="settings-card danger-card">
+
+        <div class="card-header">
+
+            <h2>Account Deletion</h2>
+
+            <p>
+                If you wish to close your account, contact our support team.
+                Account deletion may affect access to your order history
+                and other account information.
+            </p>
+
+        </div>
+
+        <div class="card-body">
+
+            <button class="danger-btn" onclick="requestDeletion()">
+                REQUEST ACCOUNT DELETION
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <h2>QUEEN NOVA STYLE</h2>
+
+    <p>Luxury is an attitude.</p>
+
+    <p>© 2026 QUEEN NOVA STYLE. All rights reserved.</p>
+
+    <p>
+        <a href="privacy_policy.html">PRIVACY POLICY</a> <br>
+        <br>
+
+        <a href="terms.html">TERMS</a> <br>
+        
+<br>
+        <a href="contact.html">CONTACT US</a>
+    </p>
+
+</footer>
+
+
+<!-- SUPABASE -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+
+
+<script>
+
+// LOAD ACCOUNT
+
+async function loadSettings() {
+
+    const supabase = window.supabaseClient;
+
+    if (!supabase) return;
+
+
+    const { data, error } = await supabase.auth.getUser();
+
+
+    if (error || !data.user) {
+
+        window.location.href = "account.html";
+
+        return;
+    }
+
+
+    const user = data.user;
+
+
+    document.getElementById("customerEmail").textContent =
+        user.email || "Email unavailable";
+
+
+    // LOAD SAVED PREFERENCES
+
+    const saved = JSON.parse(
+        localStorage.getItem("queenNotificationSettings_" + user.id) || "{}"
+    );
+
+
+    document.getElementById("orderNotifications").checked =
+        saved.orders !== false;
+
+    document.getElementById("promoNotifications").checked =
+        saved.promotions === true;
+
+}
+
+
+// CHANGE PASSWORD
+
+document.getElementById("passwordForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+
+    const supabase = window.supabaseClient;
+
+
+    const password =
+        document.getElementById("newPassword").value;
+
+    const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+
+    if (password.length < 8) {
+
+        showMessage(
+            "Password must contain at least 8 characters.",
+            "passwordMessage",
+            "error"
+        );
+
+        return;
+    }
+
+
+    if (password !== confirmPassword) {
+
+        showMessage(
+            "Passwords do not match.",
+            "passwordMessage",
+            "error"
+        );
+
+        return;
+    }
+
+
+    const button = document.getElementById("passwordButton");
+
+    button.disabled = true;
+
+    button.textContent = "UPDATING...";
+
+
+    const { error } = await supabase.auth.updateUser({
+        password: password
+    });
+
+
+    button.disabled = false;
+
+    button.textContent = "UPDATE PASSWORD";
+
+
+    if (error) {
+
+        showMessage(
+            error.message,
+            "passwordMessage",
+            "error"
+        );
+
+        return;
+    }
+
+
+    document.getElementById("passwordForm").reset();
+
+
+    showMessage(
+        "Your password has been updated successfully.",
+        "passwordMessage",
+        "success"
+    );
+
+});
+
+
+// SHOW/HIDE PASSWORD
+
+function togglePassword(id, button) {
+
+    const input = document.getElementById(id);
+
+
+    if (input.type === "password") {
+
+        input.type = "text";
+
+        button.textContent = "HIDE";
+
+    } else {
+
+        input.type = "password";
+
+        button.textContent = "SHOW";
+
+    }
+
+}
+
+
+// SAVE NOTIFICATIONS
+
+function saveNotifications() {
+
+    const settings = {
+
+        orders:
+            document.getElementById("orderNotifications").checked,
+
+        promotions:
+            document.getElementById("promoNotifications").checked
+
+    };
+
+
+    const supabase = window.supabaseClient;
+
+
+    supabase.auth.getUser().then(({ data }) => {
+
+        if (!data.user) return;
+
+
+        localStorage.setItem(
+            "queenNotificationSettings_" + data.user.id,
+            JSON.stringify(settings)
+        );
+
+
+        showMessage(
+            "Your notification preferences have been saved.",
+            "notificationMessage",
+            "success"
+        );
+
+    });
+
+}
+
+
+// LOGOUT
+
+async function logoutUser() {
+
+    const supabase = window.supabaseClient;
+
+
+    if (!confirm("Are you sure you want to log out?")) {
+        return;
+    }
+
+
+    const { error } = await supabase.auth.signOut();
+
+
+    if (error) {
+
+        alert("Unable to log out.");
+
+        return;
+    }
+
+
+    window.location.href = "account.html";
+
+}
+
+
+// ACCOUNT DELETION REQUEST
+
+function requestDeletion() {
+
+    const email =
+        document.getElementById("customerEmail").textContent;
+
+
+    const confirmed = confirm(
+        "Are you sure you want to request account deletion? " +
+        "Your account will not be deleted immediately."
+    );
+
+
+    if (!confirmed) return;
+
+
+    const subject = encodeURIComponent(
+        "Account Deletion Request - QUEEN NOVA STYLE"
+    );
+
+
+    const body = encodeURIComponent(
+        "Hello QUEEN NOVA STYLE Support,\n\n" +
+        "I would like to request deletion of my customer account.\n\n" +
+        "Registered email: " + email + "\n\n" +
+        "Please guide me through the account deletion process.\n\n" +
+        "Thank you."
+    );
+
+
+    window.location.href =
+        "mailto:support@queenstylewithme.com" +
+        "?subject=" + subject +
+        "&body=" + body;
+
+}
+
+
+// MESSAGE
+
+function showMessage(text, elementId, type) {
+
+    const message = document.getElementById(elementId);
+
+    message.textContent = text;
+
+    message.className = "message " + type;
+
+}
+
+
+// START
+
+loadSettings();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact Us | QUEEN NOVA STYLE</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --gold:#c49a52;
+    --wine:#641b32;
+    --black:#080808;
+    --cream:#faf7f2;
+    --white:#ffffff;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#faf7f2;
+    color:#21151b;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    background:#fff;
+    height:100px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    border-bottom:1px solid #eee5d9;
+}
+
+.brand{
+    text-align:center;
+}
+
+.crown{
+    color:var(--gold);
+    font-size:30px;
+    display:block;
+    margin-bottom:3px;
+}
+
+.brand-name{
+    font-family:Georgia,serif;
+    font-size:23px;
+    letter-spacing:6px;
+    color:#291322;
+}
+
+.brand-tagline{
+    font-size:9px;
+    letter-spacing:4px;
+    color:var(--gold);
+    margin-top:7px;
+}
+
+/* MENU BUTTON */
+
+.menu-button{
+    position:absolute;
+    right:25px;
+    top:35px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    width:35px;
+    height:30px;
+    z-index:1001;
+}
+
+.menu-button span{
+    display:block;
+    height:2px;
+    width:27px;
+    background:#21151b;
+    margin:6px auto;
+    transition:.3s;
+}
+
+.menu-button:hover span{
+    background:var(--gold);
+}
+
+/* ================= SIDE MENU ================= */
+
+.menu-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    z-index:1000;
+    opacity:0;
+    visibility:hidden;
+    transition:.3s;
+}
+
+.menu-overlay.active{
+    opacity:1;
+    visibility:visible;
+}
+
+.side-menu{
+    position:fixed;
+    top:0;
+    right:-420px;
+    width:390px;
+    max-width:90%;
+    height:100vh;
+    overflow-y:auto;
+    background:#fffdfa;
+    z-index:1002;
+    padding:30px 25px;
+    transition:.4s;
+}
+
+.side-menu.active{
+    right:0;
+}
+
+.menu-close{
+    position:absolute;
+    top:20px;
+    right:25px;
+    background:none;
+    border:none;
+    font-size:30px;
+    cursor:pointer;
+    color:#21151b;
+}
+
+.menu-brand{
+    text-align:center;
+    padding:20px 0 25px;
+    border-bottom:1px solid #eadcc5;
+}
+
+.menu-brand .crown{
+    font-size:27px;
+}
+
+.menu-brand h2{
+    font-family:Georgia,serif;
+    font-weight:normal;
+    letter-spacing:5px;
+    font-size:21px;
+}
+
+.menu-brand p{
+    font-size:9px;
+    color:var(--gold);
+    letter-spacing:4px;
+    margin-top:8px;
+}
+
+.menu-heading{
+    font-size:10px;
+    letter-spacing:4px;
+    color:var(--gold);
+    margin:30px 0 15px;
+}
+
+.menu-links a{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    text-decoration:none;
+    color:#301527;
+    font-family:Georgia,serif;
+    font-size:20px;
+    padding:17px 0;
+    border-bottom:1px solid #eee3d7;
+    transition:.3s;
+}
+
+.menu-links a:hover{
+    color:var(--gold);
+    padding-left:8px;
+}
+
+.menu-links a small{
+    font-family:Arial,sans-serif;
+    font-size:11px;
+    color:var(--gold);
+}
+
+.menu-dropdown{
+    border-bottom:1px solid #eee3d7;
+}
+
+.dropdown-button{
+    display:flex;
+    justify-content:space-between;
+    width:100%;
+    padding:17px 0;
+    background:none;
+    border:none;
+    color:#301527;
+    font-family:Georgia,serif;
+    font-size:20px;
+    cursor:pointer;
+    text-align:left;
+}
+
+.dropdown-button span{
+    color:var(--gold);
+}
+
+.dropdown-content{
+    display:none;
+    padding:0 0 12px 15px;
+}
+
+.dropdown-content.show{
+    display:block;
+}
+
+.dropdown-content a{
+    display:block;
+    text-decoration:none;
+    color:#777;
+    font-size:14px;
+    padding:12px 0;
+}
+
+.dropdown-content a:hover{
+    color:var(--gold);
+}
+
+/* ================= CONTACT HERO ================= */
+
+.hero{
+    background:linear-gradient(135deg,#641b32,#32101e);
+    color:#fff;
+    text-align:center;
+    padding:85px 20px;
+}
+
+.hero small{
+    color:#d8b46e;
+    letter-spacing:5px;
+    font-size:11px;
+}
+
+.hero h1{
+    font-family:Georgia,serif;
+    font-size:52px;
+    font-weight:normal;
+    letter-spacing:3px;
+    margin:22px 0;
+}
+
+.hero p{
+    font-family:Georgia,serif;
+    font-size:18px;
+    line-height:1.8;
+    max-width:650px;
+    margin:auto;
+    color:#f1e5e8;
+}
+
+/* ================= MAIN CONTACT ================= */
+
+.container{
+    max-width:1150px;
+    margin:auto;
+    padding:75px 25px;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-title small{
+    color:var(--gold);
+    letter-spacing:4px;
+    font-size:11px;
+}
+
+.section-title h2{
+    font-family:Georgia,serif;
+    font-size:36px;
+    font-weight:normal;
+    color:var(--wine);
+    margin-top:12px;
+}
+
+.gold-line{
+    height:2px;
+    width:55px;
+    background:var(--gold);
+    margin:20px auto;
+}
+
+.section-title p{
+    color:#777;
+    font-size:14px;
+    line-height:1.8;
+}
+
+/* CONTACT GRID */
+
+.contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1.3fr;
+    gap:35px;
+}
+
+/* CONTACT INFORMATION */
+
+.contact-info{
+    background:#fff;
+    padding:40px;
+    border:1px solid #eee4d8;
+}
+
+.contact-info h2{
+    font-family:Georgia,serif;
+    font-weight:normal;
+    font-size:28px;
+    color:var(--wine);
+    margin-bottom:15px;
+}
+
+.contact-info>p{
+    color:#777;
+    font-size:14px;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+.info-item{
+    display:flex;
+    gap:17px;
+    padding:22px 0;
+    border-bottom:1px solid #eee5dc;
+}
+
+.info-icon{
+    font-size:22px;
+    color:var(--gold);
+    width:35px;
+}
+
+.info-item h3{
+    color:var(--wine);
+    font-size:14px;
+    margin-bottom:8px;
+}
+
+.info-item p{
+    color:#777;
+    font-size:13px;
+    line-height:1.8;
+    word-break:break-word;
+}
+
+.info-item a{
+    color:#777;
+    text-decoration:none;
+}
+
+.info-item a:hover{
+    color:var(--gold);
+}
+
+/* CONTACT FORM */
+
+.contact-form{
+    background:#fff;
+    padding:40px;
+    border:1px solid #eee4d8;
+}
+
+.contact-form h2{
+    font-family:Georgia,serif;
+    font-weight:normal;
+    font-size:28px;
+    color:var(--wine);
+    margin-bottom:12px;
+}
+
+.contact-form>p{
+    font-size:14px;
+    color:#777;
+    margin-bottom:30px;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group label{
+    display:block;
+    font-size:12px;
+    letter-spacing:1px;
+    margin-bottom:9px;
+    color:#38222e;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+    width:100%;
+    padding:14px;
+    border:1px solid #e3d9cf;
+    background:#fdfbf9;
+    outline:none;
+    font-size:14px;
+    font-family:Arial,sans-serif;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+    border-color:var(--gold);
+}
+
+.form-group textarea{
+    height:140px;
+    resize:vertical;
+}
+
+.submit-button{
+    width:100%;
+    background:var(--wine);
+    color:white;
+    padding:16px;
+    border:none;
+    letter-spacing:2px;
+    cursor:pointer;
+    font-size:12px;
+    transition:.3s;
+}
+
+.submit-button:hover{
+    background:#35101d;
+}
+
+/* ================= HELP SECTION ================= */
+
+.help-section{
+    background:#f0e8df;
+    padding:70px 25px;
+}
+
+.help-container{
+    max-width:1100px;
+    margin:auto;
+}
+
+.help-title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.help-title h2{
+    font-family:Georgia,serif;
+    font-weight:normal;
+    font-size:35px;
+    color:var(--wine);
+}
+
+.help-title p{
+    margin-top:15px;
+    color:#777;
+    font-size:14px;
+}
+
+.help-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.help-card{
+    background:white;
+    padding:35px 25px;
+    text-align:center;
+    transition:.3s;
+    border-bottom:2px solid var(--gold);
+}
+
+.help-card:hover{
+    transform:translateY(-5px);
+}
+
+.help-card .icon{
+    font-size:32px;
+    margin-bottom:15px;
+}
+
+.help-card h3{
+    font-family:Georgia,serif;
+    font-weight:normal;
+    font-size:21px;
+    color:var(--wine);
+    margin-bottom:12px;
+}
+
+.help-card p{
+    font-size:13px;
+    color:#777;
+    line-height:1.8;
+}
+
+.help-card a{
+    display:inline-block;
+    margin-top:15px;
+    text-decoration:none;
+    color:var(--gold);
+    font-size:12px;
+    letter-spacing:1px;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#080808;
+    color:white;
+    text-align:center;
+    padding:55px 20px 25px;
+}
+
+.footer-crown{
+    color:var(--gold);
+    font-size:27px;
+    margin-bottom:15px;
+}
+
+.footer-brand{
+    color:var(--gold);
+    font-family:Georgia,serif;
+    font-size:24px;
+    letter-spacing:6px;
+}
+
+.footer-tagline{
+    font-size:9px;
+    letter-spacing:4px;
+    margin-top:12px;
+    color:#c8c8c8;
+}
+
+.footer-services{
+    margin:30px 0;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:30px;
+}
+
+.service{
+    font-family:Georgia,serif;
+    font-size:14px;
+    color:#eee;
+}
+
+.service span{
+    color:var(--gold);
+    margin-right:7px;
+}
+
+.footer-links{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:28px;
+    margin:35px 0;
+}
+
+.footer-links a{
+    color:#fff;
+    text-decoration:none;
+    font-size:11px;
+    letter-spacing:1px;
+    transition:.3s;
+}
+
+.footer-links a:hover{
+    color:var(--gold);
+}
+
+/* SOCIAL ICONS */
+
+.social-icons{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:25px;
+    margin:30px 0;
+}
+
+.social-icons a{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.social-icons a:hover{
+    transform:translateY(-5px);
+}
+
+.social-icons svg{
+    width:23px;
+    height:23px;
+}
+
+/* Actual social brand colors */
+
+.instagram{
+    color:#E1306C;
+}
+
+.youtube{
+    color:#FF0000;
+}
+
+.facebook{
+    color:#1877F2;
+}
+
+.footer-bottom{
+    border-top:1px solid #292929;
+    padding-top:20px;
+    margin-top:35px;
+}
+
+.footer-bottom p{
+    font-size:10px;
+    color:#aaa;
+    letter-spacing:1px;
+    line-height:1.8;
+}
+
+.footer-bottom .copyright{
+    margin-top:10px;
+    color:#d1b16e;
+    letter-spacing:1px;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:850px){
+
+    .contact-grid{
+        grid-template-columns:1fr;
+    }
+
+    .help-grid{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .hero{
+        padding:65px 20px;
+    }
+
+    .contact-info,
+    .contact-form{
+        padding:28px 22px;
+    }
+
+    .container{
+        padding:55px 18px;
+    }
+
+    .brand-name{
+        font-size:18px;
+        letter-spacing:4px;
+    }
+
+    header{
+        height:90px;
+    }
+
+    .menu-button{
+        right:15px;
+        top:30px;
+    }
+
+    .footer-services{
+        gap:15px;
+    }
+
+    .service{
+        font-size:12px;
+    }
+
+    .footer-links{
+        gap:18px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="brand">
+        <span class="crown">♛</span>
+        <div class="brand-name">QUEEN NOVA STYLE</div>
+        <div class="brand-tagline">OWN THE ROOM</div>
+    </div>
+
+    <button class="menu-button" onclick="openMenu()" aria-label="Open menu">
+        <span></span>
+        <span></span>
+    </button>
+
+</header>
+
+<!-- MENU OVERLAY -->
+
+<div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+
+<!-- SIDE MENU -->
+
+<div class="side-menu" id="sideMenu">
+
+    <button class="menu-close" onclick="closeMenu()">×</button>
+
+    <div class="menu-brand">
+        <span class="crown">♛</span>
+        <h2>QUEEN NOVA STYLE</h2>
+        <p>OWN THE ROOM</p>
+    </div>
+
+    <p class="menu-heading">EXPLORE THE WORLD OF QUEEN</p>
+
+    <div class="menu-links">
+
+        <a href="index.html">Home <small>01</small></a>
+
+        <a href="collection.html">Collection <small>02</small></a>
+
+        <a href="influencer_platfrom.html">Influencer Programme<small>03</small></a>
+
+        <a href="customer_order.html">Customer Orders <small>04</small></a>
+
+        <a href="social_media.html">Follow Us <small>05</small></a>
+
+        <div class="menu-dropdown">
+
+            <button class="dropdown-button" onclick="toggleDropdown()">
+                About Us<span>＋</span>
+            </button>
+
+            <div class="dropdown-content" id="dropdownContent">
+
+                <a href="about.html">About Us</a>
+
+                <a href="company_information.html">Company Information</a>
+
+                <a href="content_account_creation.html">Content Account Creation</a>
+
+                <!-- <a href="track_order.html">Track Order</a> -->
+
+                <!-- <a href="contact.html">Contact Us</a> -->
+
+                <a href="terms_and_services.html">Terms & Services</a>
+
+                <!-- <a href="order_details.html">Order Details</a> -->
+
+                <a href="wishlist.html">Wishlist</a>
+
+                <!-- <a href="return_policy.html">Return & Exchange</a> -->
+
+                <!-- <a href="privacy_policy.html">Privacy Policy</a> -->
+
+                <!-- <a href="legal.html">Legal Information</a> -->
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <small>WE ARE HERE FOR YOU</small>
+
+    <h1>CONTACT QUEEN</h1>
+
+    <p>
+        Every queen deserves exceptional service.
+        Whether you have a question, need assistance
+        or simply want to connect with us, we are here.
+    </p>
+
+</section>
+
+<!-- CONTACT SECTION -->
+
+<section class="container">
+
+    <div class="section-title">
+
+        <small>LET'S CONNECT</small>
+
+        <h2>We Would Love To Hear From You</h2>
+
+        <div class="gold-line"></div>
+
+        <p>
+            Contact our team for product enquiries,
+            orders, collaborations or any assistance.
+        </p>
+
+    </div>
+
+    <div class="contact-grid">
+
+        <!-- CONTACT INFORMATION -->
+
+        <div class="contact-info">
+
+            <h2>Get In Touch</h2>
+
+            <p>
+                Our customer support team is here to help
+                make your QUEEN NOVA STYLE experience
+                simple and special.
+            </p>
+
+            <div class="info-item">
+
+                <div class="info-icon">✉</div>
+
+                <div>
+                    <h3>Email Us</h3>
+                    <p>
+                        <a href="mailto:YOUR-EMAIL-HERE">
+                            Add your business email here
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="info-item">
+
+                <div class="info-icon">☎</div>
+
+                <div>
+                    <h3>Customer Support</h3>
+                    <p>
+                        Add your customer support phone
+                        number here when available.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="info-item">
+
+                <div class="info-icon">♛</div>
+
+                <div>
+                    <h3>Brand & Collaborations</h3>
+                    <p>
+                        For influencer partnerships,
+                        collaborations and business enquiries.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="info-item">
+
+                <div class="info-icon">◷</div>
+
+                <div>
+                    <h3>Support Hours</h3>
+                    <p>
+                        Monday – Saturday<br>
+                        10:00 AM – 6:00 PM IST
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CONTACT FORM -->
+
+        <div class="contact-form">
+
+            <h2>Send Us A Message</h2>
+
+            <p>
+                Fill in the details below and let us know
+                how we can assist you.
+            </p>
+
+            <form id="contactForm">
+
+                <div class="form-group">
+
+                    <label>YOUR NAME</label>
+
+                    <input type="text"
+                           name="name"
+                           placeholder="Enter your full name"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>EMAIL ADDRESS</label>
+
+                    <input type="email"
+                           name="email"
+                           placeholder="Enter your email address"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>PHONE NUMBER</label>
+
+                    <input type="tel"
+                           name="phone"
+                           placeholder="Enter your phone number">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>WHAT CAN WE HELP YOU WITH?</label>
+
+                    <select name="subject" required>
+
+                        <option value="">Select an enquiry</option>
+
+                        <option>Product Enquiry</option>
+
+                        <option>Order Assistance</option>
+
+                        <option>Delivery Assistance</option>
+
+                        <option>Return or Exchange</option>
+
+                        <option>Influencer Collaboration</option>
+
+                        <option>Business Enquiry</option>
+
+                        <option>Other</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>YOUR MESSAGE</label>
+
+                    <textarea name="message"
+                              placeholder="Write your message here..."
+                              required></textarea>
+
+                </div>
+
+                <button type="submit" class="submit-button">
+                    SEND MESSAGE
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- HELP SECTION -->
+
+<section class="help-section">
+
+    <div class="help-container">
+
+        <div class="help-title">
+
+            <h2>How Can We Help You?</h2>
+
+            <p>
+                Find the right place for your enquiry.
+            </p>
+
+        </div>
+
+        <div class="help-grid">
+
+            <div class="help-card">
+
+                <div class="icon">♛</div>
+
+                <h3>Product Enquiries</h3>
+
+                <p>
+                    Discover our collection, product details,
+                    available sizes and more.
+                </p>
+
+                <a href="collection.html">EXPLORE COLLECTION →</a>
+
+            </div>
+
+            <div class="help-card">
+
+                <div class="icon">✦</div>
+
+                <h3>Order Assistance</h3>
+
+                <p>
+                    Need assistance with your order?
+                    Find information and order support.
+                </p>
+
+                <a href="customer_order.html">ORDER SUPPORT →</a>
+
+            </div>
+
+            <div class="help-card">
+
+                <div class="icon">♡</div>
+
+                <h3>Collaborations</h3>
+
+                <p>
+                    Interested in working with QUEEN NOVA STYLE?
+                    Let's create something beautiful together.
+                </p>
+
+                <a href="influencer_program.html">COLLABORATE →</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-crown">♛</div>
+
+    <div class="footer-brand">QUEEN NOVA STYLE</div>
+
+    <div class="footer-tagline">
+        EVERY STEP. EVERY DECISION. LIKE A QUEEN.
+    </div>
+
+    <!-- SERVICES -->
+
+    <div class="footer-services">
+
+        <div class="service">
+            <span>✦</span> Fast Delivery
+        </div>
+
+        <div class="service">
+            <span>✦</span> Made In India
+        </div>
+
+        <div class="service">
+            <span>✦</span> Secure Payment
+        </div>
+
+    </div>
+
+    <!-- FOOTER LINKS -->
+
+    <div class="footer-links">
+
+        <a href="privacy_policy.html">PRIVACY POLICY</a>
+
+        <a href="return_policy.html">EXCHANGE & RETURNS</a>
+
+        <a href="legal.html">LEGAL</a>
+
+        <a href="social_media.html">SOCIAL MEDIA</a>
+
+    </div>
+
+    <!-- SOCIAL MEDIA -->
+
+    <div class="social-icons">
+
+        <!-- INSTAGRAM -->
+
+        <a href="#"
+           class="instagram"
+           aria-label="Instagram">
+
+            <svg viewBox="0 0 24 24" fill="currentColor">
+
+                <path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9
+                a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1
+                2 17v-9A6 6 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0
+                4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0
+                0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9z"/>
+
+                <path d="M12 7a5 5 0 1 1 0 10
+                5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0
+                6 3 3 0 0 0 0-6z"/>
+
+                <circle cx="17.5" cy="6.5" r="1.3"/>
+
+            </svg>
+
+        </a>
+
+        <!-- YOUTUBE -->
+
+        <a href="#"
+           class="youtube"
+           aria-label="YouTube">
+
+            <svg viewBox="0 0 24 24" fill="currentColor">
+
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1
+                C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3
+                0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0
+                0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5
+                9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31
+                31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6
+                15V9l5.2 3-5.2 3z"/>
+
+            </svg>
+
+        </a>
+
+        <!-- FACEBOOK -->
+
+        <a href="#"
+           class="facebook"
+           aria-label="Facebook">
+
+            <svg viewBox="0 0 24 24" fill="currentColor">
+
+                <path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1
+                c0-.9.3-1.5 1.6-1.5h1.7V4c-.3 0-1.5-.1
+                -2.7-.1-2.7 0-4.5 1.7-4.5 4.7V10H7v3h2.6
+                v8h3.9z"/>
+
+            </svg>
+
+        </a>
+
+    </div>
+
+    <!-- COPYRIGHT -->
+
+    <div class="footer-bottom">
+
+        <p>
+            MADE WITH LOVE IN INDIA · DESIGNED FOR QUEENS
+        </p>
+
+        <p class="copyright">
+            © 2026 QUEEN NOVA STYLE. ALL RIGHTS RESERVED.
+        </p>
+
+    </div>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* OPEN MENU */
+
+function openMenu(){
+    document.getElementById("sideMenu").classList.add("active");
+    document.getElementById("menuOverlay").classList.add("active");
+}
+
+/* CLOSE MENU */
+
+function closeMenu(){
+    document.getElementById("sideMenu").classList.remove("active");
+    document.getElementById("menuOverlay").classList.remove("active");
+}
+
+/* DROPDOWN */
+
+function toggleDropdown(){
+
+    const dropdown = document.getElementById("dropdownContent");
+    const button = document.querySelector(".dropdown-button span");
+
+    dropdown.classList.toggle("show");
+
+    if(dropdown.classList.contains("show")){
+        button.textContent="－";
+    }else{
+        button.textContent="＋";
+    }
+
+}
+
+/* CONTACT FORM */
+
+document.getElementById("contactForm").addEventListener("submit",function(event){
+
+    event.preventDefault();
+
+    alert("Thank you for contacting QUEEN NOVA STYLE! Your message has been received.");
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+</html>

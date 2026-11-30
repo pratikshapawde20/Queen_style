@@ -1,0 +1,1424 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Social Media | QUEEN NOVA STYLE</title>
+
+<meta name="description" content="Connect with QUEEN NOVA STYLE on Instagram, YouTube, Facebook, TikTok and other social media platforms.">
+
+<!-- GOOGLE FONTS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- FONT AWESOME SOCIAL ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --gold:#ea3b72;
+    --wine:#641b32;
+    --black:#080808;
+    --cream:#faf7f2;
+    --white:#ffffff;
+}
+
+body{
+    font-family:"DM Sans",sans-serif;
+    background:var(--cream);
+    color:#21151b;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    height:100px;
+    background:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    border-bottom:1px solid #eee5da;
+}
+
+.brand{
+    text-align:center;
+}
+
+.crown{
+    display:block;
+    font-size:27px;
+    color:var(--gold);
+    margin-bottom:4px;
+}
+
+.brand-name{
+    font-family:"Playfair Display",serif;
+    font-size:22px;
+    letter-spacing:5px;
+    color:#30151a;
+}
+
+.brand-tagline{
+    font-size:9px;
+    letter-spacing:4px;
+    color:var(--gold);
+    margin-top:7px;
+}
+
+/* MENU BUTTON */
+
+.menu-button{
+    position:absolute;
+    right:25px;
+    top:35px;
+    width:35px;
+    height:30px;
+    background:none;
+    border:none;
+    cursor:pointer;
+}
+
+.menu-button span{
+    display:block;
+    width:27px;
+    height:2px;
+    background:#21151b;
+    margin:6px auto;
+}
+
+/* ================= SIDE MENU ================= */
+
+.menu-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    z-index:1000;
+    opacity:0;
+    visibility:hidden;
+    transition:.3s;
+}
+
+.menu-overlay.active{
+    opacity:1;
+    visibility:visible;
+}
+
+.side-menu{
+    position:fixed;
+    top:0;
+    right:-420px;
+    width:390px;
+    max-width:90%;
+    height:100vh;
+    overflow-y:auto;
+    background:#fffdfa;
+    z-index:1002;
+    padding:30px 25px;
+    transition:.4s;
+}
+
+.side-menu.active{
+    right:0;
+}
+
+.menu-close{
+    position:absolute;
+    top:15px;
+    right:22px;
+    background:none;
+    border:none;
+    font-size:30px;
+    cursor:pointer;
+}
+
+.menu-brand{
+    text-align:center;
+    padding:20px 0 25px;
+    border-bottom:1px solid #eadcc5;
+}
+
+.menu-brand .crown{
+    font-size:27px;
+}
+
+.menu-brand h2{
+    font-family:"Playfair Display",serif;
+    font-weight:normal;
+    letter-spacing:5px;
+    font-size:20px;
+}
+
+.menu-brand p{
+    font-size:9px;
+    color:var(--gold);
+    letter-spacing:4px;
+    margin-top:8px;
+}
+
+.menu-heading{
+    font-size:10px;
+    letter-spacing:4px;
+    color:var(--gold);
+    margin:30px 0 15px;
+}
+
+.menu-links a{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    text-decoration:none;
+    color:#301527;
+    font-family:"Playfair Display",serif;
+    font-size:20px;
+    padding:17px 0;
+    border-bottom:1px solid #eee3d7;
+    transition:.3s;
+}
+
+.menu-links a:hover{
+    color:var(--gold);
+    padding-left:8px;
+}
+
+.menu-links a small{
+    font-family:Arial,sans-serif;
+    font-size:11px;
+    color:var(--gold);
+}
+
+.menu-dropdown{
+    border-bottom:1px solid #eee3d7;
+}
+
+.dropdown-button{
+    display:flex;
+    justify-content:space-between;
+    width:100%;
+    padding:17px 0;
+    background:none;
+    border:none;
+    color:#301527;
+    font-family:"Playfair Display",serif;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.dropdown-button span{
+    color:var(--gold);
+}
+
+.dropdown-content{
+    display:none;
+    padding:0 0 12px 15px;
+}
+
+.dropdown-content.show{
+    display:block;
+}
+
+.dropdown-content a{
+    display:block;
+    text-decoration:none;
+    color:#777;
+    font-size:14px;
+    padding:12px 0;
+    font-family:"DM Sans",sans-serif;
+}
+
+.dropdown-content a:hover{
+    color:var(--gold);
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    text-align:center;
+    padding:100px 20px 65px;
+}
+
+.small-title{
+    display:inline-block;
+    background:var(--black);
+    color:white;
+    padding:9px 20px;
+    font-size:10px;
+    letter-spacing:4px;
+    margin-bottom:28px;
+}
+
+.hero h1{
+    font-family:"Playfair Display",serif;
+    font-weight:normal;
+    font-size:clamp(45px,7vw,80px);
+    line-height:1.1;
+    margin-bottom:25px;
+}
+
+.hero h1 span{
+    color:var(--gold);
+}
+
+.hero p{
+    max-width:650px;
+    margin:auto;
+    color:#777;
+    font-size:16px;
+    line-height:1.9;
+}
+
+/* ================= SOCIAL CARDS ================= */
+
+.social-container{
+    width:min(1100px,90%);
+    margin:20px auto 100px;
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.social-card{
+    position:relative;
+    padding:35px 30px;
+    min-height:260px;
+
+    background:white;
+    border:1px solid #eee5dc;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+
+    overflow:hidden;
+
+    transition:
+        transform .4s,
+        box-shadow .4s;
+}
+
+.social-card::before{
+    content:"";
+    position:absolute;
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    right:-70px;
+    top:-70px;
+    background:rgba(198,155,85,.08);
+    transition:.5s;
+}
+
+.social-card:hover{
+    transform:translateY(-9px);
+    box-shadow:0 20px 45px rgba(0,0,0,.08);
+}
+
+.social-card:hover::before{
+    transform:scale(2);
+}
+
+.social-icon{
+    width:65px;
+    height:65px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:18px;
+    font-size:30px;
+    color:white;
+    transition:.4s;
+}
+
+.social-card:hover .social-icon{
+    transform:rotate(-8deg) scale(1.08);
+}
+
+.social-card h2{
+    font-family:"Playfair Display",serif;
+    font-weight:normal;
+    font-size:25px;
+    margin-top:25px;
+    margin-bottom:10px;
+}
+
+.social-card p{
+    color:#777;
+    font-size:14px;
+    line-height:1.7;
+}
+
+.follow-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    margin-top:25px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+.follow-btn i{
+    transition:.3s;
+}
+
+.social-card:hover .follow-btn i{
+    transform:translateX(6px);
+}
+
+/* ================= SOCIAL BRAND COLORS ================= */
+
+.instagram .social-icon{
+    background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);
+}
+
+.youtube .social-icon{
+    background:#ff0000;
+}
+
+.facebook .social-icon{
+    background:#1877f2;
+}
+
+.telegram .social-icon{
+    background:#229ed9;
+}
+
+.linkedin .social-icon{
+    background:#0a66c2;
+}
+
+.tiktok .social-icon{
+    background:#111;
+}
+
+/* ================= CTA ================= */
+
+.cta{
+    width:min(1000px,90%);
+    margin:0 auto 90px;
+    padding:70px 30px;
+    text-align:center;
+    background:#641b32;
+    color:white;
+    position:relative;
+    overflow:hidden;
+}
+
+.cta::before{
+    content:"♛";
+    position:absolute;
+    font-size:250px;
+    color:rgba(255,255,255,.04);
+    left:-30px;
+    top:-100px;
+}
+
+.cta h2{
+    position:relative;
+    font-family:"Playfair Display",serif;
+    font-weight:normal;
+    font-size:clamp(30px,5vw,48px);
+    margin-bottom:20px;
+}
+
+.cta p{
+    position:relative;
+    max-width:600px;
+    margin:auto;
+    color:#eee;
+    line-height:1.9;
+    font-size:15px;
+}
+
+.cta .gold-text{
+    color:#d6b36d;
+    display:block;
+    margin-top:25px;
+    letter-spacing:4px;
+    font-size:11px;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#080808;
+    color:white;
+    text-align:center;
+    padding:55px 20px 25px;
+}
+
+.footer-crown{
+    font-size:28px;
+    color:var(--gold);
+    margin-bottom:15px;
+}
+
+.footer-brand{
+    font-family:"Playfair Display",serif;
+    color:var(--gold);
+    font-size:24px;
+    letter-spacing:6px;
+}
+
+.footer-tagline{
+    font-size:9px;
+    letter-spacing:4px;
+    color:#bbb;
+    margin-top:12px;
+}
+
+/* FOOTER SERVICES */
+
+.footer-services{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:30px;
+    margin:35px 0;
+}
+
+.service{
+    font-family:"Playfair Display",serif;
+    font-size:14px;
+    color:white;
+}
+
+.service span{
+    color:var(--gold);
+    margin-right:7px;
+}
+
+/* FOOTER LINKS */
+
+.footer-links{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:30px;
+    margin:35px 0;
+}
+
+.footer-links a{
+    color:white;
+    text-decoration:none;
+    font-size:11px;
+    letter-spacing:1px;
+    transition:.3s;
+}
+
+.footer-links a:hover{
+    color:var(--gold);
+}
+
+/* SOCIAL ICONS */
+
+.footer-socials{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    margin:30px 0;
+}
+
+.footer-socials a{
+    width:45px;
+    height:45px;
+    background:white;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:21px;
+    transition:.3s;
+}
+
+.footer-socials a:hover{
+    transform:translateY(-5px);
+}
+
+/* Real brand colors */
+
+.footer-instagram{
+    color:#E1306C;
+}
+
+.footer-youtube{
+    color:#FF0000;
+}
+
+.footer-facebook{
+    color:#1877F2;
+}
+
+/* COPYRIGHT */
+
+.footer-bottom{
+    border-top:1px solid #292929;
+    padding-top:22px;
+    margin-top:35px;
+}
+
+.footer-bottom p{
+    font-size:10px;
+    color:#aaa;
+    letter-spacing:1px;
+    line-height:1.8;
+}
+
+.copyright{
+    color:var(--gold)!important;
+    margin-top:10px;
+}
+
+/* ================= ANIMATION ================= */
+
+.social-card{
+    opacity:0;
+    transform:translateY(30px);
+    animation:reveal .7s ease forwards;
+}
+
+.social-card:nth-child(1){animation-delay:.1s;}
+.social-card:nth-child(2){animation-delay:.2s;}
+.social-card:nth-child(3){animation-delay:.3s;}
+.social-card:nth-child(4){animation-delay:.4s;}
+.social-card:nth-child(5){animation-delay:.5s;}
+.social-card:nth-child(6){animation-delay:.6s;}
+
+@keyframes reveal{
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:850px){
+
+    .social-container{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:600px){
+
+    header{
+        height:90px;
+    }
+
+    .brand-name{
+        font-size:18px;
+        letter-spacing:4px;
+    }
+
+    .menu-button{
+        right:15px;
+        top:30px;
+    }
+
+    .hero{
+        padding:70px 20px 45px;
+    }
+
+    .hero h1{
+        font-size:46px;
+    }
+
+    .hero p{
+        font-size:14px;
+    }
+
+    .social-container{
+        grid-template-columns:1fr;
+        width:90%;
+        gap:18px;
+    }
+
+    .social-card{
+        min-height:230px;
+    }
+
+    .cta{
+        padding:50px 25px;
+    }
+
+    .footer-services{
+        gap:15px;
+    }
+
+    .service{
+        font-size:12px;
+    }
+
+    .footer-links{
+        gap:18px;
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* HEADER RIGHT CORNER ICONS */
+
+.header-actions {
+    position: absolute;
+    right: 85px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.header-icon {
+    position: relative;
+    color: #30151a;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: .3s;
+}
+
+.header-icon:hover {
+    color: var(--gold);
+    transform: translateY(-3px);
+}
+
+.header-icon svg {
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cart-count {
+    position: absolute;
+    top: -10px;
+    right: -12px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 50%;
+    background: #641b32;
+    color: white;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media(max-width:600px){
+
+    header{
+        height:85px;
+        padding:0 8px;
+    }
+
+    .brand{
+        position:absolute;
+        left:8px;
+        top:50%;
+        transform:translateY(-50%);
+    }
+
+    .brand-name{
+        font-size:19px;
+        letter-spacing:1px;
+        white-space:nowrap;
+    }
+
+    .brand-tagline{
+        font-size:6px;
+        letter-spacing:2px;
+        margin-top:5px;
+    }
+
+    .crown{
+        font-size:20px;
+        margin-bottom:2px;
+    }
+
+    .header-actions{
+        position:absolute;
+        right:48px;
+        top:50%;
+        transform:translateY(-50%);
+        gap:9px;
+    }
+
+    .header-icon svg{
+        width:18px;
+        height:18px;
+    }
+
+    .cart-count{
+        min-width:15px;
+        height:15px;
+        font-size:9px;
+        top:-8px;
+        right:-8px;
+    }
+
+    .menu-button{
+        position:absolute;
+        right:5px;
+        top:50%;
+        transform:translateY(-50%);
+        width:27px;
+    }
+
+    .menu-button span{
+        width:20px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<!-- <header>
+
+    <a href="index.html" class="brand">
+
+        <span class="crown">♛</span>
+
+        <div class="brand-name">
+            QUEEN NOVA STYLE
+        </div>
+
+        <div class="brand-tagline">
+            OWN THE ROOM
+        </div>
+
+    </a>
+
+    <button class="menu-button" onclick="openMenu()" aria-label="Open Menu"> -->
+
+
+        <header>
+
+    <!-- BRAND LOGO -->
+
+    <a href="index.html" class="brand">
+
+        <span class="crown">♛</span>
+
+        <div class="brand-name">
+            QUEEN NOVA STYLE
+        </div>
+
+        <div class="brand-tagline">
+            OWN THE ROOM
+        </div>
+
+    </a>
+
+
+    <!-- WISHLIST, CART AND ACCOUNT -->
+
+    <div class="header-actions">
+
+        <!-- WISHLIST -->
+
+        <a href="wishlist.html"
+           class="header-icon"
+           aria-label="Wishlist">
+
+            <svg viewBox="0 0 24 24">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+            </svg>
+
+        </a>
+
+
+        <!-- SHOPPING BAG -->
+
+        <a href="card.html"
+           class="header-icon"
+           aria-label="Shopping Bag">
+
+            <svg viewBox="0 0 24 24">
+                <path d="M4 7h16l-1 14H5L4 7Z"/>
+                <path d="M9 9V6a3 3 0 0 1 6 0v3"/>
+            </svg>
+
+            <span class="cart-count" id="queenCartCount">0</span>
+
+        </a>
+
+
+        <!-- ACCOUNT -->
+
+        <a href="account.html"
+           class="header-icon"
+           aria-label="Account">
+
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 21a8 8 0 0 1 16 0"/>
+            </svg>
+
+        </a>
+
+    </div>
+
+
+    <!-- MENU BUTTON -->
+
+    <button class="menu-button" onclick="openMenu()" aria-label="Open Menu">
+
+        <span></span>
+        <span></span>
+
+    </button>
+
+</header>
+        <span></span>
+        <span></span>
+    </button>
+
+</header>
+
+
+<!-- ================= SIDE MENU ================= -->
+
+<div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+
+<div class="side-menu" id="sideMenu">
+
+    <button class="menu-close" onclick="closeMenu()">×</button>
+
+    <div class="menu-brand">
+
+        <span class="crown">♛</span>
+
+        <h2>QUEEN NOVA STYLE</h2>
+
+        <p>OWN THE ROOM</p>
+
+    </div>
+
+    <p class="menu-heading">EXPLORE THE WORLD OF QUEEN</p>
+
+    <div class="menu-links">
+
+        <a href="index.html">Home <small>01</small></a>
+
+        <a href="collection.html">Collection <small>02</small></a>
+
+        <a href="influencer_platfrom.html">Influencer Programme <small>03</small></a>
+
+        <a href="customer_dashboard.html">Customer Orders <small>04</small></a>
+
+        <a href="join.html">Join Us<small>05</small></a>
+
+        <div class="menu-dropdown">
+
+            <button class="dropdown-button" onclick="toggleDropdown()">
+                About Us
+                 <span id="dropdownIcon">＋</span>
+            </button>
+
+            <div class="dropdown-content" id="dropdownContent">
+
+                <a href="about.html">About Us</a>
+
+                <a href="company_information.html">Company Information</a>
+
+                <a href="content_account_creation.html">Content Account Creation</a>
+
+                <!-- <a href="track_order.html">Track Order</a> -->
+
+                <a href="contact.html">Contact Us</a>
+
+                <a href="terms_and_services.html">Terms & Services</a>
+
+                <!-- <a href="order_details.html">Order Details</a> -->
+
+                <!-- <a href="wishlist.html">Wishlist</a> -->
+
+                <!-- <a href="return_policy.html">Return & Exchange</a> -->
+
+                <a href="privacy_policy.html">Privacy Policy</a>
+
+                <a href="legal.html">Legal Information</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="small-title">
+        CONNECT WITH QUEEN
+    </div>
+
+    <h1>
+        Find Us <span>Everywhere.</span>
+    </h1>
+
+    <p>
+        Follow QUEEN NOVA STYLE across our social platforms.
+        Discover our latest collections, exclusive looks,
+        behind-the-scenes moments, new arrivals and the world
+        of luxury footwear.
+    </p>
+
+</section>
+
+
+<!-- ================= SOCIAL MEDIA CARDS ================= -->
+
+<main class="social-container">
+
+
+    <!-- INSTAGRAM -->
+
+    <a href="https://instagram.com/YOUR_USERNAME"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="social-card instagram">
+
+        <div>
+
+            <div class="social-icon">
+                <i class="fa-brands fa-instagram"></i>
+            </div>
+
+            <h2>Instagram</h2>
+
+            <p>
+                Discover our latest designs, luxury looks,
+                product launches and exclusive moments.
+            </p>
+
+        </div>
+
+        <div class="follow-btn">
+            FOLLOW ON INSTAGRAM
+            <i class="fa-solid fa-arrow-right"></i>
+        </div>
+
+    </a>
+
+
+    <!-- YOUTUBE -->
+
+    <a href="https://youtube.com/@YOUR_CHANNEL"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="social-card youtube">
+
+        <div>
+
+            <div class="social-icon">
+                <i class="fa-brands fa-youtube"></i>
+            </div>
+
+            <h2>YouTube</h2>
+
+            <p>
+                Explore fashion videos, product showcases,
+                brand stories and behind-the-scenes content.
+            </p>
+
+        </div>
+
+        <div class="follow-btn">
+            WATCH ON YOUTUBE
+            <i class="fa-solid fa-arrow-right"></i>
+        </div>
+
+    </a>
+
+
+    <!-- FACEBOOK -->
+
+    <a href="https://facebook.com/YOUR_PAGE"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="social-card facebook">
+
+        <div>
+
+            <div class="social-icon">
+                <i class="fa-brands fa-facebook-f"></i>
+            </div>
+
+            <h2>Facebook</h2>
+
+            <p>
+                Stay connected with QUEEN NOVA STYLE
+                and discover our newest updates.
+            </p>
+
+        </div>
+
+        <div class="follow-btn">
+            FOLLOW ON FACEBOOK
+            <i class="fa-solid fa-arrow-right"></i>
+        </div>
+
+    </a>
+
+
+    <!-- TIKTOK -->
+
+    <a href="https://tiktok.com/@YOUR_USERNAME"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="social-card tiktok">
+
+        <div>
+
+            <div class="social-icon">
+                <i class="fa-brands fa-tiktok"></i>
+            </div>
+
+            <h2>TikTok</h2>
+
+            <p>
+                Watch short fashion videos, new styles,
+                trends and luxury footwear inspiration.
+            </p>
+
+        </div>
+
+        <div class="follow-btn">
+            FOLLOW ON TIKTOK
+            <i class="fa-solid fa-arrow-right"></i>
+        </div>
+
+    </a>
+
+
+    <!-- PINTEREST -->
+
+    <a href="https://pinterest.com/YOUR_USERNAME"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="social-card pinterest">
+
+        <div>
+
+            <div class="social-icon" style="background:#BD081C;">
+                <i class="fa-brands fa-pinterest-p"></i>
+            </div>
+
+            <h2>Pinterest</h2>
+
+            <p>
+                Discover luxury footwear inspiration,
+                fashion ideas and elegant styles.
+            </p>
+
+        </div>
+
+        <div class="follow-btn">
+            EXPLORE PINTEREST
+            <i class="fa-solid fa-arrow-right"></i>
+        </div>
+
+    </a>
+
+
+    <!-- WHATSAPP -->
+
+    <!-- <a href="https://wa.me/YOUR_NUMBER"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="social-card whatsapp">
+
+        <div>
+
+            <div class="social-icon" style="background:#25D366;">
+                <i class="fa-brands fa-whatsapp"></i>
+            </div>
+
+            <h2>WhatsApp</h2>
+
+            <p>
+                Contact us for customer assistance,
+                product enquiries and updates.
+            </p>
+
+        </div>
+
+        <div class="follow-btn">
+            CHAT WITH US
+            <i class="fa-solid fa-arrow-right"></i>
+        </div>
+
+    </a> -->
+
+</main>
+
+
+<!-- ================= CTA ================= -->
+
+<section class="cta">
+
+    <h2>
+        Be Part of the QUEEN World
+    </h2>
+
+    <p>
+        Fashion is more than what you wear.
+        It is how you express yourself, how you walk,
+        and how you own every room you enter.
+        Join our community and experience QUEEN NOVA STYLE.
+    </p>
+
+    <span class="gold-text">
+        WALK BEAUTIFUL. WALK LIKE A QUEEN.
+    </span>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-crown">♛</div>
+
+    <div class="footer-brand">
+        QUEEN NOVA STYLE
+    </div>
+
+    <div class="footer-tagline">
+        EVERY STEP. EVERY DECISION. LIKE A QUEEN.
+    </div>
+
+
+    <!-- BRAND SERVICES -->
+
+    <div class="footer-services">
+
+        <div class="service">
+            <span>✦</span> Fast Delivery
+        </div>
+
+        <div class="service">
+            <span>✦</span> Made In India
+        </div>
+
+        <div class="service">
+            <span>✦</span> Secure Payment
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER LINKS -->
+
+    <div class="footer-links">
+
+        <a href="influencer_platfrom.html">
+            INFLUENCER
+        </a>
+
+        <a href="join.html">
+            JOIN US
+        </a>
+
+        <a href="contact.html">
+            CONTACT
+        </a>
+
+        <a href="about.html">
+            OUR STORY
+        </a>
+
+    </div>
+
+
+    <!-- SOCIAL ICONS -->
+
+    <div class="footer-socials">
+
+        <a href="https://instagram.com/YOUR_USERNAME"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="footer-instagram"
+           aria-label="Instagram">
+
+            <i class="fa-brands fa-instagram"></i>
+
+        </a>
+
+        <a href="https://youtube.com/@YOUR_CHANNEL"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="footer-youtube"
+           aria-label="YouTube">
+
+            <i class="fa-brands fa-youtube"></i>
+
+        </a>
+
+        <a href="https://facebook.com/YOUR_PAGE"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="footer-facebook"
+           aria-label="Facebook">
+
+            <i class="fa-brands fa-facebook-f"></i>
+
+        </a>
+
+    </div>
+
+
+    <!-- COPYRIGHT -->
+
+    <div class="footer-bottom">
+
+        <p>
+            MADE WITH LOVE IN INDIA · DESIGNED FOR QUEENS
+        </p>
+
+        <p class="copyright">
+            © 2026 QUEEN NOVA STYLE. ALL RIGHTS RESERVED.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+/* OPEN MENU */
+
+function openMenu(){
+
+    document.getElementById("sideMenu").classList.add("active");
+
+    document.getElementById("menuOverlay").classList.add("active");
+
+}
+
+/* CLOSE MENU */
+
+function closeMenu(){
+
+    document.getElementById("sideMenu").classList.remove("active");
+
+    document.getElementById("menuOverlay").classList.remove("active");
+
+}
+
+/* DROPDOWN */
+
+function toggleDropdown(){
+
+    const dropdown = document.getElementById("dropdownContent");
+
+    const icon = document.getElementById("dropdownIcon");
+
+    dropdown.classList.toggle("show");
+
+    if(dropdown.classList.contains("show")){
+
+        icon.textContent="－";
+
+    }else{
+
+        icon.textContent="＋";
+
+    }
+
+}
+
+/* CLOSE MENU WITH ESCAPE */
+
+document.addEventListener("keydown",function(event){
+
+    if(event.key==="Escape"){
+
+        closeMenu();
+
+    }
+
+});
+
+
+
+
+
+
+
+
+
+function updateQueenCartCount() {
+
+    const cart = JSON.parse(
+        localStorage.getItem("queen_nova_cart") || "[]"
+    );
+
+    const total = cart.reduce((sum, item) => {
+        return sum + (Number(item.quantity) || 1);
+    }, 0);
+
+    const count = document.getElementById("queenCartCount");
+
+    if (count) {
+        count.textContent = total;
+    }
+}
+
+updateQueenCartCount();
+
+</script>
+
+</body>
+</html>

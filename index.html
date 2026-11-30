@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QUEEN | Own The Room</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"> -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/index.css" type="text/css">
+</head>
+
+<body>
+<!-- QUEEN NAVIGATION MENU -->
+
+
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@400;500&display=swap');
+
+.queen-header {
+    height: 100px;
+    width: 100%;
+    background: #fffefa;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0 5%;
+    box-sizing: border-box;
+    border-bottom: 1px solid #e8dcc2;
+    position: relative;
+    z-index: 10000;
+}
+
+.queen-header * {
+    box-sizing: border-box;
+}
+
+.q-menu-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 5px 0;
+}
+
+.q-menu-btn span {
+    width: 24px;
+    height: 1.5px;
+    background: #30151a;
+}
+
+.q-menu-btn span:last-child {
+    width: 16px;
+}
+
+.q-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+}
+
+.q-crown {
+    width: 47px;
+    height: 29px;
+}
+
+.q-brand {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(16px, 2vw, 27px);
+    letter-spacing: .22em;
+    color: #29151a;
+    white-space: nowrap;
+}
+
+.q-tagline {
+    font-size: 8px;
+    letter-spacing: 5px;
+    color: #bd974e;
+    margin-top: 6px;
+}
+
+.q-bag {
+    justify-self: end;
+    color: #30151a;
+    text-decoration: none;
+}
+
+.q-bag svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+}
+
+
+/* MENU OVERLAY */
+
+.q-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(20,5,8,.65);
+    z-index: 10001;
+    opacity: 0;
+    visibility: hidden;
+    transition: .4s;
+}
+
+.q-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* SIDEBAR */
+
+.q-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 400px;
+    max-width: 88%;
+    height: 100vh;
+    height: 100dvh;
+    background: #fffefa;
+    z-index: 10002;
+    padding: 45px 32px;
+    overflow-y: auto;
+    box-sizing: border-box;
+    transform: translateX(-105%);
+    transition: transform .4s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.q-sidebar.open {
+    transform: translateX(0);
+}
+
+.q-close {
+    position: absolute;
+    top: 15px;
+    right: 22px;
+    background: none;
+    border: none;
+    font-size: 32px;
+    color: #30151a;
+    cursor: pointer;
+}
+
+.q-sidebar-brand {
+    text-align: center;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e8dcc2;
+}
+
+.q-sidebar-brand .crown {
+    font-size: 38px;
+    color: #bd974e;
+}
+
+.q-sidebar-brand h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    letter-spacing: 3px;
+    color: #30151a;
+    margin: 5px 0;
+}
+
+.q-sidebar-brand p {
+    color: #bd974e;
+    font-size: 8px;
+    letter-spacing: 4px;
+}
+
+.q-heading {
+    color: #bd974e;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin: 28px 0 12px;
+}
+
+.q-links a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee7dc;
+    text-decoration: none;
+    color: #30151a;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    transition: .3s;
+}
+
+.q-links a:hover {
+    color: #bd974e;
+    padding-left: 7px;
+}
+
+.q-links a span {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    color: #bd974e;
+}
+
+
+/* COMPANY DROPDOWN */
+
+.q-company {
+    margin-top: 20px;
+    border-bottom: 1px solid #e8dcc2;
+}
+
+.q-company summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    color: #30151a;
+}
+
+.q-company summary::-webkit-details-marker {
+    display: none;
+}
+
+.q-plus {
+    color: #bd974e;
+    font-size: 22px;
+}
+
+.q-company[open] .q-plus {
+    transform: rotate(45deg);
+}
+
+.q-company-links {
+    display: flex;
+    flex-direction: column;
+    padding: 0 0 15px 15px;
+}
+
+.q-company-links a {
+    text-decoration: none;
+    color: #82736e;
+    font-size: 13px;
+    padding: 11px 0;
+}
+
+.q-company-links a:hover {
+    color: #bd974e;
+}
+
+.q-footer {
+    margin-top: auto;
+    padding-top: 35px;
+    text-align: center;
+    color: #bd974e;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+
+/* MOBILE */
+
+@media(max-width:600px) {
+    .queen-header {
+        height: 85px;
+        padding: 0 5%;
+        position: fixed;
+    }
+
+    .q-crown {
+        width: 37px;
+        height: 24px;
+    }
+
+    .q-brand {
+        font-size: 14px;
+        letter-spacing: .12em;
+    }
+
+    .q-tagline {
+        font-size: 6px;
+        letter-spacing: 3px;
+    }
+
+    .q-sidebar {
+        padding: 40px 25px;
+    }
+}
+</style>
+
+
+<header class="queen-header">
+
+    <!-- MENU BUTTON -->
+    <button class="q-menu-btn" id="qMenuOpen">
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- BRAND LOGO -->
+    <a href="index.html" class="q-logo">
+
+        <svg class="q-crown" viewBox="0 0 100 55">
+            <path d="M10 12 L27 34 L50 5 L73 34 L90 12 L83 45 H17 Z"
+                  fill="none" stroke="#bd974e" stroke-width="2"/>
+
+            <path d="M17 38 H83"
+                  fill="none" stroke="#bd974e" stroke-width="1.5"/>
+
+            <circle cx="10" cy="10" r="3" fill="#bd974e"/>
+            <circle cx="50" cy="4" r="3" fill="#bd974e"/>
+            <circle cx="90" cy="10" r="3" fill="#bd974e"/>
+        </svg>
+
+        <span class="q-brand">QUEEN NOVA STYLE</span>
+        <span class="q-tagline">OWN THE ROOM</span>
+
+    </a>
+
+    <!-- SHOPPING BAG -->
+    
+
+</header>
+
+
+<!-- MENU BACKGROUND -->
+<div class="q-overlay" id="qOverlay"></div>
+
+
+<!-- NAVIGATION SIDEBAR -->
+<nav class="q-sidebar" id="qSidebar">
+
+    <button class="q-close" id="qMenuClose">×</button>
+
+    <div class="q-sidebar-brand">
+        <div class="crown">♕</div>
+        <h2>QUEEN NOVA STYLE</h2>
+        <p>OWN THE ROOM</p>
+    </div>
+
+    <p class="q-heading">EXPLORE THE WORLD OF QUEEN</p>
+
+    <div class="q-links">
+
+        <a href="index.html">Home <span>01</span></a>
+
+        <a href="collection.html">Collection <span>02</span></a>
+
+        <a href="social_media.html">Follow Us<span>03</span></a>
+
+        <a href="influencer_platfrom.html">Influencer Programme<span>04</span></a>
+
+        <a href="customer_dashboard.html">
+            Customer Order Details <span>05</span>
+        </a>
+
+    </div>
+
+    <details class="q-company">
+
+        <summary>
+            ABOUT US
+            <span class="q-plus">+</span>
+        </summary>
+
+        <div class="q-company-links">
+
+            <a href="about.html">About Us</a>
+
+            <a href="company_information.html">Company Information</a>
+
+            <a href="join.html">Join Us</a>
+
+            <a href="contact.html">Contact Us</a>
+
+            <!-- <a href="legal.html">Legal Information</a> -->
+
+            <!-- <a href="social_media.html">Social Media</a> -->
+
+        </div>
+
+    </details>
+
+    <div class="q-footer">
+        EVERY STEP. EVERY DECISION. LIKE A QUEEN.
+    </div>
+
+</nav>
+
+
+<script>
+(function () {
+
+    const openBtn = document.getElementById("qMenuOpen");
+    const closeBtn = document.getElementById("qMenuClose");
+    const sidebar = document.getElementById("qSidebar");
+    const overlay = document.getElementById("qOverlay");
+
+    function openMenu() {
+        sidebar.classList.add("open");
+        overlay.classList.add("open");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeMenu() {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("open");
+        document.body.style.overflow = "";
+    }
+
+    openBtn.addEventListener("click", openMenu);
+    closeBtn.addEventListener("click", closeMenu);
+    overlay.addEventListener("click", closeMenu);
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            closeMenu();
+        }
+    });
+
+    sidebar.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", closeMenu);
+    });
+
+})();
+</script>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="story">
+
+    <div class="hero-copy">
+
+        <p class="eyebrow">THE HOUSE OF QUEEN</p>
+
+        <h1>
+            Confidence,<br>
+            <em>crafted.</em>
+        </h1>
+
+        <p class="hero-description">
+            Queen began with one belief: what you wear should never
+            make you smaller. Since 2018, we have created pieces
+            that feel as commanding as they look.
+        </p>
+
+        <a href="collection.html" class="text-link">
+            DISCOVER THE COLLECTION ↗
+        </a>
+
+    </div>
+
+
+    <!-- HERO IMAGE SPACE -->
+
+    <div class="hero-image">
+
+        <!-- ADD YOUR HERO IMAGE HERE -->
+
+        <img src="assets/main logo.png" alt="Queen Brand">
+
+    </div>
+
+    <div class="hero-index">
+        01 <i></i> 05
+    </div>
+
+</section>
+
+
+<!-- PHILOSOPHY SECTION -->
+
+<!-- QUEEN BRAND PHILOSOPHY SECTION -->
+
+<section class="philosophy" id="philosophy">
+
+    <!-- IMAGE SPACE: ADD YOUR OWN IMAGE -->
+
+    <div class="queen-image-frame">
+
+        <!-- Replace queen-woman.jpg with your image filename -->
+
+        <img src="assets/12.png"
+             alt="QUEEN Luxury Heels">
+
+    </div>
+
+
+    <!-- QUEEN BRAND STORY -->
+
+    <div class="philosophy-copy">
+
+        <p class="eyebrow">THE QUEEN PHILOSOPHY</p>
+
+        <h2>
+            Every woman<br>
+            deserves to feel<br>
+            like a <em>Queen.</em>
+        </h2>
+
+        <p>
+            At QUEEN, we believe that a woman's confidence is her
+            greatest luxury. It is not simply about what she wears,
+            but about how she feels when she wears it.
+        </p>
+
+        <p>
+            Every pair of QUEEN heels is inspired by elegance,
+            strength and individuality. Designed for women who
+            embrace their uniqueness, walk with confidence and
+            never feel the need to follow someone else's footsteps.
+        </p>
+
+        <p>
+            We believe that every entrance deserves to be
+            unforgettable. Every occasion deserves elegance.
+            And every woman deserves footwear that makes her
+            feel powerful, beautiful and extraordinary.
+        </p>
+
+        <p class="queen-highlight">
+            Every step and every decision we make,
+            we make like a QUEEN.
+        </p>
+
+        <h3 class="queen-signature">
+            Don't just walk. Make an entrance.+
+        </h3>
+
+        <a href="collection.html" class="text-link">
+            DISCOVER THE WORLD OF QUEEN ↗
+        </a>
+
+    </div>
+
+</section>
+
+<!-- VIDEO SECTION -->
+
+<section class="campaign-video" id="campaign-video">
+
+    <div class="video-heading">
+
+        <p class="eyebrow">THE QUEEN CAMPAIGN</p>
+
+        <h2>
+            A presence<br>
+            <em>that speaks.</em>
+        </h2>
+
+        <p>Our world, our craft, our confidence.</p>
+
+    </div>
+
+
+    <!-- ADD YOUR VIDEO HERE -->
+
+    <div class="video-frame">
+
+       <video
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="auto">
+
+    <source src="video/create video for this heel i wan 531883 qq5.mp4" type="video/mp4">
+
+</video>
+
+    </div>
+
+    <p class="video-caption">
+        QUEEN — OWN THE ROOM
+    </p>
+
+</section>
+
+
+<!-- COLLECTION SECTION -->
+
+<section class="collection" id="collection">
+
+    <div class="section-heading">
+
+        <div>
+
+            <p class="eyebrow">CURATED FOR HER</p>
+
+            <h2>The Collection</h2>
+
+        </div>
+
+        <p>
+            Five expressions of<br>
+            quiet confidence.
+        </p>
+
+    </div>
+
+
+    <div class="product-grid">
+
+
+        <!-- IMAGE 1 -->
+
+        <article class="product-card product-card-large">
+
+            <div class="product-image">
+
+                <img src="assets/10.png" alt="The Duchess">
+
+            </div>
+
+            <div class="product-info">
+
+                <div>
+                    <h3>The Duchess</h3>
+                    <p>Signature Collection</p>
+                </div>
+
+                <span>01 / 05</span>
+
+            </div>
+
+        </article>
+
+
+        <!-- IMAGE 2 -->
+
+        <article class="product-card">
+
+            <div class="product-image">
+
+                <img src="assets/103.png" alt="Regal Hour">
+
+            </div>
+
+            <div class="product-info">
+
+                <div>
+                    <h3>Regal Hour</h3>
+                    <p>Everyday Elegance</p>
+                </div>
+
+                <span>02 / 05</span>
+
+            </div>
+
+        </article>
+
+
+        <!-- IMAGE 3 -->
+
+        <article class="product-card">
+
+            <div class="product-image">
+
+                <img src="assets/102.png" alt="Golden Muse">
+
+            </div>
+
+            <div class="product-info">
+
+                <div>
+                    <h3>Golden Muse</h3>
+                    <p>Made To Be Remembered</p>
+                </div>
+
+                <span>03 / 05</span>
+
+            </div>
+
+        </article>
+
+
+        <!-- IMAGE 4 -->
+
+        <article class="product-card">
+
+            <div class="product-image">
+
+                <img src="assets/38.png" alt="After Hours">
+
+            </div>
+
+            <div class="product-info">
+
+                <div>
+                    <h3>After Hours</h3>
+                    <p>Evening Statement</p>
+                </div>
+
+                <span>04 / 05</span>
+
+            </div>
+
+        </article>
+
+
+        <!-- IMAGE 5 -->
+
+        <article class="product-card">
+
+            <div class="product-image">
+
+                <img src="assets/16.png" alt="The Heirloom">
+
+            </div>
+
+            <div class="product-info">
+
+                <div>
+                    <h3>The Heirloom</h3>
+                    <p>Timeless By Design</p>
+                </div>
+
+                <span>05 / 05</span>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+<!-- QUEEN MODEL SHOWCASE -->
+
+<section class="queen-model-section" id="queen-model">
+
+    <div class="model-heading">
+        <p class="eyebrow">THE FACE OF QUEEN</p>
+
+        <h2>
+            Elegance is<br>
+            <em>an attitude.</em>
+        </h2>
+
+        <p>
+            Confidence in every step. Elegance in every detail.
+            Created for women who were born to stand out.
+        </p>
+    </div>
+
+
+    <!-- MODEL IMAGE SPACE -->
+
+    <div class="model-image-frame">
+
+        <img src="assets/logo3.png"
+             alt="QUEEN Fashion Model">
+
+        <div class="model-image-label">
+            QUEEN · OWN THE ROOM
+        </div>
+
+    </div>
+
+
+    <div class="model-bottom-text">
+        <h3>She doesn't follow the spotlight.</h3>
+        <h3><em>She becomes it.</em></h3>
+    </div>
+
+</section>
+
+<!-- FINAL BANNER -->
+
+<section class="statement">
+
+    <p class="eyebrow">A REMINDER FROM QUEEN</p>
+
+    <h2>
+        Walk in like<br>
+        <em>you own the room.</em>
+    </h2>
+
+    <a href="collection.html" class="text-link">
+        FIND YOUR SIGNATURE ↗
+    </a>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="site-footer" id="contact">
+
+    <a href="collection.html" class="footer-brand">
+        QUEEN
+        <span>OWN THE ROOM</span>
+    </a>
+
+    <p>Confidence, crafted. Always.</p>
+
+    <div class="footer-links">
+
+        <a href="influencer_platfrom.html">Our Story</a>
+        <a href="collection.html">Collection</a>
+        <a href="contact.html">Contact</a>
+        <a href="terms.html">Terms</a>
+
+    </div>
+
+    <small>
+        © <span id="year"></span> QUEEN. ALL RIGHTS RESERVED.
+    </small>
+
+</footer>
+
+
+<script src="css/js/index.js"></script>
+<script src="js/header-icons.js"></script>
+<script src="css/style.css"></script>
+</body>
+</html>

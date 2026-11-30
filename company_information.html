@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Company Information | QUEEN NOVA STYLE</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #faf8f5;
+    color: #222;
+    line-height: 1.7;
+}
+
+/* HEADER - SAME AS TERMS PAGE */
+
+header {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.crown {
+    font-size: 35px;
+    color: #987442;
+}
+
+.brand-name {
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.home-button {
+    text-decoration: none;
+    color: #111;
+    border: 1px solid #111;
+    padding: 10px 22px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.home-button:hover {
+    background: #111;
+    color: white;
+}
+
+/* HERO */
+
+.hero {
+    background: #501b2d;
+    color: white;
+    text-align: center;
+    padding: 85px 20px;
+}
+
+.hero small {
+    color: #d8b879;
+    letter-spacing: 5px;
+    font-size: 11px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: 48px;
+    font-weight: normal;
+    margin: 20px 0;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: auto;
+    color: #e6d8dc;
+}
+
+/* CONTENT */
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 70px 25px;
+}
+
+.info-card {
+    background: white;
+    padding: 35px;
+    margin-bottom: 25px;
+    border: 1px solid #eee;
+    border-left: 3px solid #a17d47;
+}
+
+.info-card h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 27px;
+    color: #501b2d;
+    margin-bottom: 18px;
+}
+
+.info-card p {
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.info-card ul {
+    padding-left: 22px;
+    color: #666;
+}
+
+.info-card li {
+    margin-bottom: 10px;
+}
+
+.info-card strong {
+    color: #333;
+}
+
+/* COMPANY DETAILS */
+
+.company-details {
+    background: #f1e9e3;
+    padding: 35px;
+    margin-bottom: 25px;
+}
+
+.company-details h2 {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: normal;
+    color: #501b2d;
+    margin-bottom: 25px;
+}
+
+.detail-row {
+    display: flex;
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd2ca;
+    gap: 20px;
+}
+
+.detail-label {
+    width: 180px;
+    font-weight: bold;
+    color: #501b2d;
+}
+
+.detail-value {
+    flex: 1;
+    color: #666;
+}
+
+/* CONTACT */
+
+.contact-box {
+    background: #501b2d;
+    color: white;
+    text-align: center;
+    padding: 45px 25px;
+    margin-top: 40px;
+}
+
+.contact-box h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.contact-box p {
+    color: #e4d4da;
+}
+
+.contact-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 28px;
+    background: #d4b276;
+    color: #32121e;
+    text-decoration: none;
+    letter-spacing: 2px;
+    font-size: 11px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #080808;
+    color: white;
+    padding: 60px 8% 25px;
+}
+
+.footer-top {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+}
+
+.footer-crown {
+    font-size: 35px;
+    color: #b99b65;
+    margin-bottom: 10px;
+}
+
+.footer-brand {
+    font-size: 22px;
+    letter-spacing: 4px;
+}
+
+.footer-description {
+    color: #999;
+    font-size: 13px;
+    margin-top: 15px;
+    max-width: 350px;
+}
+
+.footer-column h4 {
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.footer-column a {
+    display: block;
+    color: #999;
+    text-decoration: none;
+    font-size: 13px;
+    margin-bottom: 12px;
+    transition: 0.3s;
+}
+
+.footer-column a:hover {
+    color: #b99b65;
+}
+
+.footer-promises {
+    max-width: 1200px;
+    margin: 50px auto 30px;
+    border-top: 1px solid #222;
+    border-bottom: 1px solid #222;
+    padding: 25px 0;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.promise {
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.promise span {
+    color: #b99b65;
+    margin-right: 8px;
+}
+
+.footer-social {
+    text-align: center;
+    margin: 35px 0;
+}
+
+.footer-social a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 42px;
+    height: 42px;
+    margin: 0 8px;
+    border: 1px solid #333;
+    border-radius: 50%;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-social a:hover {
+    background: #b99b65;
+    border-color: #b99b65;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: auto;
+    border-top: 1px solid #222;
+    padding-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.footer-bottom .made {
+    color: #b99b65;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    header {
+        padding: 18px 5%;
+    }
+
+    .brand-name {
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
+    .crown {
+        font-size: 27px;
+    }
+
+    .home-button {
+        padding: 8px 12px;
+        font-size: 10px;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .container {
+        padding: 45px 15px;
+    }
+
+    .info-card {
+        padding: 25px;
+    }
+
+    .company-details {
+        padding: 25px;
+    }
+
+    .detail-row {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .detail-label {
+        width: 100%;
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="brand">
+        <div class="crown">♛</div>
+        <div class="brand-name">QUEEN NOVA STYLE</div>
+    </div>
+
+    <a href="index.html" class="home-button">⌂ HOME</a>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <small>ABOUT OUR COMPANY</small>
+
+    <h1>Company Information</h1>
+
+    <p>
+        Discover our brand, business, vision, products,
+        services and the world of QUEEN NOVA STYLE.
+    </p>
+
+</section>
+
+
+<!-- CONTENT -->
+
+<div class="container">
+
+
+    <!-- COMPANY -->
+
+    <section class="info-card">
+
+        <h2>About QUEEN NOVA STYLE</h2>
+
+        <p>
+            QUEEN NOVA STYLE is a fashion and lifestyle brand
+            focused on luxury footwear, fashion, creative content
+            and digital experiences.
+        </p>
+
+        <p>
+            Our brand is built around elegance, confidence,
+            individuality, creativity and a vision of creating
+            a distinctive fashion experience for our customers
+            and community.
+        </p>
+
+    </section>
+
+
+    <!-- BUSINESS -->
+
+    <section class="info-card">
+
+        <h2>Our Business</h2>
+
+        <p>
+            QUEEN NOVA STYLE aims to provide products,
+            digital content and creative opportunities
+            through our online platforms.
+        </p>
+
+        <ul>
+
+            <li>Luxury footwear and fashion products</li>
+
+            <li>Online shopping and product ordering</li>
+
+            <li>Fashion photography and digital content</li>
+
+            <li>Social media and brand communication</li>
+
+            <li>Influencer and creator collaborations</li>
+
+            <li>Community and creative engagement</li>
+
+        </ul>
+
+    </section>
+
+
+    <!-- PRODUCTS -->
+
+    <section class="info-card">
+
+        <h2>Products & Collections</h2>
+
+        <p>
+            Our products and collections are designed
+            around style, elegance, creativity and
+            individuality.
+        </p>
+
+        <p>
+            Product information, prices, availability,
+            sizes, materials, delivery details and other
+            applicable information will be displayed
+            on the relevant product pages.
+        </p>
+
+    </section>
+
+
+    <!-- PLATFORMS -->
+
+    <section class="info-card">
+
+        <h2>Our Digital Platforms</h2>
+
+        <p>
+            Customers and visitors can connect with
+            QUEEN NOVA STYLE through our website
+            and social media platforms.
+        </p>
+
+        <ul>
+
+            <li>Official Website</li>
+
+            <li>Instagram</li>
+
+            <li>YouTube</li>
+
+            <li>Facebook</li>
+
+            <li>Other official digital platforms</li>
+
+        </ul>
+
+        <p>
+            Official platform links can be found
+            on our Social Media page.
+        </p>
+
+    </section>
+
+
+    <!-- CREATOR -->
+
+    <section class="info-card">
+
+        <h2>Content & Collaborations</h2>
+
+        <p>
+            We welcome creative opportunities involving
+            influencers, content creators, photographers,
+            models, videographers and other creative
+            individuals.
+        </p>
+
+        <p>
+            Collaboration opportunities may be offered
+            based on campaign requirements, brand suitability,
+            content quality, audience and other relevant factors.
+        </p>
+
+        <p>
+            Influencer collaboration submissions are
+            intended for creators with a minimum of
+            5,000 followers, subject to verification
+            and our requirements.
+        </p>
+
+    </section>
+
+
+    <!-- COMPANY DETAILS -->
+
+    <section class="company-details">
+
+        <h2>Company Details</h2>
+
+        <div class="detail-row">
+
+            <div class="detail-label">Brand Name</div>
+
+            <div class="detail-value">
+                QUEEN NOVA STYLE
+            </div>
+
+        </div>
+
+
+        <div class="detail-row">
+
+            <div class="detail-label">Business Category</div>
+
+            <div class="detail-value">
+                Fashion, Luxury Footwear & Lifestyle
+            </div>
+
+        </div>
+
+
+        <div class="detail-row">
+
+            <div class="detail-label">Business Model</div>
+
+            <div class="detail-value">
+                Online / E-Commerce
+            </div>
+
+        </div>
+
+
+        <div class="detail-row">
+
+            <div class="detail-label">Market</div>
+
+            <div class="detail-value">
+                India and potential international markets
+            </div>
+
+        </div>
+
+
+        <div class="detail-row">
+
+            <div class="detail-label">Website</div>
+
+            <div class="detail-value">
+                QUEEN NOVA STYLE Official Website
+            </div>
+
+        </div>
+
+
+        <div class="detail-row">
+
+            <div class="detail-label">Customer Support</div>
+
+            <div class="detail-value">
+                Contact us through our official Contact page.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CUSTOMER -->
+
+    <section class="info-card">
+
+        <h2>Customer Service</h2>
+
+        <p>
+            We aim to provide a transparent and reliable
+            customer experience. Customers can contact us
+            regarding orders, products, payments,
+            delivery, returns, exchanges and other inquiries.
+        </p>
+
+        <p>
+            For customer support, please visit
+            our Contact page or use our official
+            customer communication channels.
+        </p>
+
+    </section>
+
+
+    <!-- POLICIES -->
+
+    <section class="info-card">
+
+        <h2>Policies & Customer Information</h2>
+
+        <p>
+            Customers are encouraged to review our
+            website policies before placing an order.
+        </p>
+
+        <ul>
+
+            <li>Terms & Services</li>
+
+            <li>Privacy Policy</li>
+
+            <li>Return & Exchange Policy</li>
+
+            <li>Legal Information</li>
+
+        </ul>
+
+        <p>
+            These policies explain applicable terms,
+            customer responsibilities, privacy practices
+            and procedures.
+        </p>
+
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section class="contact-box">
+
+        <h2>Have a Question?</h2>
+
+        <p>
+            For business inquiries, customer support,
+            collaborations or other questions,
+            contact QUEEN NOVA STYLE.
+        </p>
+
+        <a href="contact.html" class="contact-button">
+            CONTACT US
+        </a>
+
+    </section>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-top">
+
+        <div>
+
+            <div class="footer-crown">♛</div>
+
+            <div class="footer-brand">
+                QUEEN NOVA STYLE
+            </div>
+
+            <p class="footer-description">
+                A luxury footwear and creative lifestyle brand
+                built around elegance, confidence,
+                creativity and individuality.
+            </p>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>EXPLORE</h4>
+
+            <a href="index.html">Home</a>
+
+            <a href="collection.html">Collection</a>
+
+            <a href="about.html">About Us</a>
+
+            <a href="social_media.html">Social Media</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>COMMUNITY</h4>
+
+            <a href="join.html">Join Community</a>
+
+            <a href="influencer_platfrom.html">Influencer Program</a>
+
+            <!-- <a href="social_media.html">Content</a> -->
+
+            <a href="contact.html">Contact Us</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>INFORMATION</h4>
+
+            <a href="privacy_policy.html">Privacy Policy</a>
+
+            <a href="return_exchange.html">Return Policy</a>
+
+            <a href="legal.html">Legal Information</a>
+
+            <a href="terms.html">Terms & Services</a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-promises">
+
+        <div class="promise">
+            <span>♧</span> TRACKED DELIVERY
+        </div>
+
+        <div class="promise">
+            <span>♛</span> MADE IN INDIA
+        </div>
+
+        <div class="promise">
+            <span>◇</span> SECURE PAYMENTS
+        </div>
+
+    </div>
+
+
+    <div class="footer-social">
+
+        <a href="https://instagram.com/" target="_blank" aria-label="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24"
+            fill="none" stroke="#E4405F" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="18" cy="6" r="1" fill="#E4405F"/>
+            </svg>
+        </a>
+
+        <a href="https://youtube.com/" target="_blank" aria-label="YouTube">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#FF0000">
+                <path d="M23 7.1a3 3 0 0 0-2.1-2.1
+                C19 4.5 12 4.5 12 4.5s-7 0-8.9.5A3 3
+                0 0 0 1 7.1C.5 9 .5 12 .5 12s0 3 .5
+                4.9a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5
+                8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1
+                C23.5 15 23.5 12 23.5 12s0-3-.5-4.9z"/>
+                <path d="M9.5 8.5v7l6-3.5z" fill="white"/>
+            </svg>
+        </a>
+
+        <a href="https://facebook.com/" target="_blank" aria-label="Facebook">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#1877F2">
+                <path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.2V12h2.9V9.4
+                c0-2.9 1.7-4.5 4.4-4.5 1.3 0 2.6.2 2.6.2v2.8h-1.5
+                c-1.4 0-1.8.9-1.8 1.8V12h3.2l-.5 3.5h-2.7v8.4A12 12
+                0 0 0 24 12"/>
+            </svg>
+        </a>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <div>
+            © 2026 QUEEN NOVA STYLE. ALL RIGHTS RESERVED.
+        </div>
+
+        <div class="made">
+            MADE WITH ♛ FOR QUEENS
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

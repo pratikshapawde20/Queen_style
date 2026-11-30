@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Addresses | QUEEN NOVA STYLE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --wine: #641b32;
+    --dark: #35121f;
+    --cream: #faf8f5;
+    --gold: #c5a267;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+}
+
+header {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+}
+
+.logo {
+    color: var(--wine);
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 25px;
+}
+
+.heading {
+    margin-bottom: 35px;
+}
+
+.heading h1 {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.heading p {
+    color: #777;
+    line-height: 1.7;
+}
+
+/* ADD ADDRESS BUTTON */
+
+.add-btn {
+    background: var(--wine);
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+}
+
+.add-btn:hover {
+    background: var(--dark);
+}
+
+/* ADDRESS LIST */
+
+.address-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.address-card {
+    background: white;
+    border: 1px solid #eee;
+    padding: 28px;
+    border-radius: 6px;
+}
+
+.address-card.default {
+    border: 1px solid var(--gold);
+}
+
+.address-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.address-label {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.default-badge {
+    color: #8c682c;
+    background: #f5eee2;
+    padding: 7px 12px;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.address-card p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #666;
+}
+
+.address-card .recipient {
+    color: var(--dark);
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.address-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.address-actions button {
+    padding: 10px 15px;
+    background: white;
+    border: 1px solid #ddd;
+    cursor: pointer;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.address-actions button:hover {
+    background: var(--wine);
+    color: white;
+    border-color: var(--wine);
+}
+
+.empty {
+    background: white;
+    text-align: center;
+    padding: 70px 25px;
+    border: 1px solid #eee;
+    grid-column: 1 / -1;
+}
+
+.empty h2 {
+    margin-bottom: 15px;
+}
+
+.empty p {
+    color: #777;
+}
+
+/* FORM */
+
+.form-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 1000;
+    overflow-y: auto;
+    padding: 30px 15px;
+}
+
+.form-overlay.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-box {
+    width: 100%;
+    max-width: 650px;
+    background: white;
+    padding: 35px;
+    border-radius: 6px;
+}
+
+.form-box h2 {
+    margin-bottom: 25px;
+    font-size: 24px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+input,
+select,
+textarea {
+    padding: 13px;
+    width: 100%;
+    border: 1px solid #ddd;
+    background: #fafafa;
+    outline: none;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--gold);
+    background: white;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.checkbox-group input {
+    width: auto;
+}
+
+.checkbox-group label {
+    margin: 0;
+    font-weight: normal;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.save-btn {
+    padding: 14px 25px;
+    background: var(--wine);
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.cancel-btn {
+    padding: 14px 25px;
+    background: white;
+    color: var(--wine);
+    border: 1px solid var(--wine);
+    cursor: pointer;
+}
+
+.message {
+    display: none;
+    margin-top: 18px;
+    padding: 13px;
+    font-size: 13px;
+}
+
+.message.success {
+    display: block;
+    background: #e8f5e9;
+    color: #28723b;
+}
+
+.message.error {
+    display: block;
+    background: #fce8e8;
+    color: #a12d2d;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 45px 7%;
+    margin-top: 70px;
+}
+
+footer h2 {
+    color: var(--gold);
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #ccc;
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+}
+
+/* MOBILE */
+
+@media(max-width: 750px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .address-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+
+    .form-box {
+        padding: 22px;
+    }
+
+    .heading h1 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <a href="index.html" class="logo">♛QUEEN♛</a>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <!-- <a href="collection.html">COLLECTION</a> -->
+        <a href="wishlist.html">WISHLIST</a>
+        <!-- <a href="my_orders.html">MY ORDERS</a> -->
+        <a href="customer_dashboard.html">MY ACCOUNT</a>
+    </nav>
+
+</header>
+
+
+<main class="container">
+
+    <div class="heading">
+
+        <h1>My Addresses</h1>
+
+        <p>
+            Manage your delivery addresses for a seamless luxury shopping experience.
+        </p>
+
+    </div>
+
+
+    <button class="add-btn" onclick="openForm()">
+        + ADD NEW ADDRESS
+    </button>
+
+
+    <div class="address-grid" id="addressContainer">
+
+        <div class="empty">
+            <h2>Loading Addresses...</h2>
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- ADDRESS FORM -->
+
+<div class="form-overlay" id="formOverlay">
+
+    <div class="form-box">
+
+        <h2 id="formTitle">Add New Address</h2>
+
+        <form id="addressForm">
+
+            <input type="hidden" id="addressId">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>ADDRESS LABEL</label>
+
+                    <select id="label" required>
+                        <option value="Home">Home</option>
+                        <option value="Office">Office</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>FULL NAME</label>
+
+                    <input id="fullName" required placeholder="Recipient's name">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>PHONE NUMBER</label>
+
+                    <input id="phone" required type="tel" placeholder="Phone number">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>PINCODE</label>
+
+                    <input id="pincode" required maxlength="10" placeholder="Postal code">
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>ADDRESS LINE 1</label>
+
+                    <input id="addressLine1" required placeholder="House number, building, street">
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>ADDRESS LINE 2</label>
+
+                    <input id="addressLine2" placeholder="Area, landmark (optional)">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>CITY</label>
+
+                    <input id="city" required placeholder="City">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>STATE</label>
+
+                    <input id="state" required placeholder="State">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>COUNTRY</label>
+
+                    <input id="country" required value="India">
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <div class="checkbox-group">
+
+                        <input type="checkbox" id="isDefault">
+
+                        <label for="isDefault">Set as my default delivery address</label>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-buttons">
+
+                <button type="submit" class="save-btn" id="saveButton">
+                    SAVE ADDRESS
+                </button>
+
+                <button type="button" class="cancel-btn" onclick="closeForm()">
+                    CANCEL
+                </button>
+
+            </div>
+
+
+            <div id="formMessage" class="message"></div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<footer>
+
+    <h2>QUEEN NOVA STYLE</h2>
+
+    <p>Luxury is an attitude.</p>
+
+    <p>© 2026 QUEEN NOVA STYLE. All rights reserved.</p>
+
+    <p>
+        <a href="privacy.html">Privacy Policy</a> <br>
+        <br>
+
+        <a href="terms.html">Terms</a> <br>
+
+
+    <br>
+        <a href="contact.html">Contact Us</a><br>
+    </p>
+
+</footer>
+
+
+<!-- SUPABASE -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+
+
+<script>
+
+let customerAddresses = [];
+
+
+/* LOAD ADDRESSES */
+
+async function loadAddresses() {
+
+    const supabase = window.supabaseClient;
+
+    if (!supabase) {
+        showMessage("Database connection failed.", "error");
+        return;
+    }
+
+
+    const { data: authData, error: authError } =
+        await supabase.auth.getUser();
+
+
+    if (authError || !authData.user) {
+
+        window.location.href = "account.html";
+
+        return;
+    }
+
+
+    const user = authData.user;
+
+
+    const { data, error } = await supabase
+        .from("addresses")
+        .select("*")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false });
+
+
+    if (error) {
+
+        console.error(error);
+
+        document.getElementById("addressContainer").innerHTML =
+            '<div class="empty"><h2>Unable to load addresses</h2><p>Please refresh and try again.</p></div>';
+
+        return;
+    }
+
+
+    customerAddresses = data || [];
+
+    displayAddresses();
+
+}
+
+
+/* DISPLAY */
+
+function displayAddresses() {
+
+    const container = document.getElementById("addressContainer");
+
+    if (customerAddresses.length === 0) {
+
+        container.innerHTML = `
+            <div class="empty">
+                <h2>No Saved Addresses</h2>
+                <p>Add your delivery address to make future purchases easier.</p>
+            </div>
+        `;
+
+        return;
+    }
+
+
+    container.innerHTML = "";
+
+
+    customerAddresses.forEach(address => {
+
+        const card = document.createElement("div");
+
+        card.className = "address-card";
+
+        if (address.is_default) {
+            card.classList.add("default");
+        }
+
+
+        card.innerHTML = `
+
+            <div class="address-top">
+
+                <span class="address-label">
+                    ${escapeHTML(address.label || "Address")}
+                </span>
+
+                ${address.is_default ? `
+                    <span class="default-badge">DEFAULT</span>
+                ` : ""}
+
+            </div>
+
+
+            <p class="recipient">
+                ${escapeHTML(address.full_name || "")}
+            </p>
+
+            <p>${escapeHTML(address.phone || "")}</p>
+
+            <p>${escapeHTML(address.address_line1 || "")}</p>
+
+            ${address.address_line2 ? `
+                <p>${escapeHTML(address.address_line2)}</p>
+            ` : ""}
+
+            <p>
+                ${escapeHTML(address.city || "")},
+                ${escapeHTML(address.state || "")}
+            </p>
+
+            <p>
+                ${escapeHTML(address.pincode || "")},
+                ${escapeHTML(address.country || "")}
+            </p>
+
+
+            <div class="address-actions">
+
+                <button onclick="editAddress('${address.id}')">
+                    EDIT
+                </button>
+
+                <button onclick="deleteAddress('${address.id}')">
+                    DELETE
+                </button>
+
+                ${!address.is_default ? `
+                    <button onclick="setDefault('${address.id}')">
+                        SET DEFAULT
+                    </button>
+                ` : ""}
+
+            </div>
+
+        `;
+
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+/* OPEN FORM */
+
+function openForm() {
+
+    document.getElementById("addressForm").reset();
+
+    document.getElementById("addressId").value = "";
+
+    document.getElementById("country").value = "India";
+
+    document.getElementById("formTitle").textContent =
+        "Add New Address";
+
+    document.getElementById("formOverlay").classList.add("show");
+
+}
+
+
+/* CLOSE FORM */
+
+function closeForm() {
+
+    document.getElementById("formOverlay").classList.remove("show");
+
+}
+
+
+/* EDIT ADDRESS */
+
+function editAddress(id) {
+
+    const address = customerAddresses.find(a => String(a.id) === String(id));
+
+    if (!address) return;
+
+
+    document.getElementById("addressId").value = address.id;
+
+    document.getElementById("label").value = address.label || "Home";
+
+    document.getElementById("fullName").value = address.full_name || "";
+
+    document.getElementById("phone").value = address.phone || "";
+
+    document.getElementById("pincode").value = address.pincode || "";
+
+    document.getElementById("addressLine1").value = address.address_line1 || "";
+
+    document.getElementById("addressLine2").value = address.address_line2 || "";
+
+    document.getElementById("city").value = address.city || "";
+
+    document.getElementById("state").value = address.state || "";
+
+    document.getElementById("country").value = address.country || "India";
+
+    document.getElementById("isDefault").checked = address.is_default || false;
+
+
+    document.getElementById("formTitle").textContent =
+        "Edit Address";
+
+    document.getElementById("formOverlay").classList.add("show");
+
+}
+
+
+/* SAVE ADDRESS */
+
+document.getElementById("addressForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+
+    const supabase = window.supabaseClient;
+
+    const { data: authData } =
+        await supabase.auth.getUser();
+
+
+    if (!authData.user) {
+
+        window.location.href = "account.html";
+
+        return;
+    }
+
+
+    const user = authData.user;
+
+    const addressId = document.getElementById("addressId").value;
+
+    const isDefault = document.getElementById("isDefault").checked;
+
+
+    const addressData = {
+
+        user_id: user.id,
+
+        label: document.getElementById("label").value,
+
+        full_name: document.getElementById("fullName").value.trim(),
+
+        phone: document.getElementById("phone").value.trim(),
+
+        pincode: document.getElementById("pincode").value.trim(),
+
+        address_line1: document.getElementById("addressLine1").value.trim(),
+
+        address_line2: document.getElementById("addressLine2").value.trim(),
+
+        city: document.getElementById("city").value.trim(),
+
+        state: document.getElementById("state").value.trim(),
+
+        country: document.getElementById("country").value.trim(),
+
+        is_default: isDefault
+
+    };
+
+
+    const button = document.getElementById("saveButton");
+
+    button.disabled = true;
+
+    button.textContent = "SAVING...";
+
+
+    // IF DEFAULT, REMOVE DEFAULT FROM OTHER ADDRESSES
+
+    if (isDefault) {
+
+        await supabase
+            .from("addresses")
+            .update({ is_default: false })
+            .eq("user_id", user.id);
+
+    }
+
+
+    let result;
+
+
+    if (addressId) {
+
+        result = await supabase
+            .from("addresses")
+            .update(addressData)
+            .eq("id", addressId)
+            .eq("user_id", user.id);
+
+    } else {
+
+        result = await supabase
+            .from("addresses")
+            .insert(addressData);
+
+    }
+
+
+    button.disabled = false;
+
+    button.textContent = "SAVE ADDRESS";
+
+
+    if (result.error) {
+
+        console.error(result.error);
+
+        showMessage("Unable to save address. Please try again.", "error");
+
+        return;
+    }
+
+
+    closeForm();
+
+    await loadAddresses();
+
+});
+
+
+/* DELETE ADDRESS */
+
+async function deleteAddress(id) {
+
+    if (!confirm("Are you sure you want to delete this address?")) {
+        return;
+    }
+
+
+    const supabase = window.supabaseClient;
+
+
+    const { error } = await supabase
+        .from("addresses")
+        .delete()
+        .eq("id", id);
+
+
+    if (error) {
+
+        alert("Unable to delete address.");
+
+        console.error(error);
+
+        return;
+    }
+
+
+    await loadAddresses();
+
+}
+
+
+/* SET DEFAULT */
+
+async function setDefault(id) {
+
+    const supabase = window.supabaseClient;
+
+
+    const { data: authData } =
+        await supabase.auth.getUser();
+
+
+    if (!authData.user) return;
+
+
+    const user = authData.user;
+
+
+    // REMOVE EXISTING DEFAULT
+
+    await supabase
+        .from("addresses")
+        .update({ is_default: false })
+        .eq("user_id", user.id);
+
+
+    // SET NEW DEFAULT
+
+    const { error } = await supabase
+        .from("addresses")
+        .update({ is_default: true })
+        .eq("id", id)
+        .eq("user_id", user.id);
+
+
+    if (error) {
+
+        alert("Unable to update default address.");
+
+        console.error(error);
+
+        return;
+    }
+
+
+    await loadAddresses();
+
+}
+
+
+/* MESSAGE */
+
+function showMessage(text, type) {
+
+    const message = document.getElementById("formMessage");
+
+    message.textContent = text;
+
+    message.className = "message " + type;
+
+}
+
+
+/* ESCAPE HTML */
+
+function escapeHTML(value) {
+
+    return String(value || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+
+}
+
+
+/* START */
+
+loadAddresses();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Shopping Bag | QUEEN NOVA STYLE</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #faf8f5;
+    color: #35121f;
+    font-family: Georgia, serif;
+}
+
+header {
+    background: #35121f;
+    color: white;
+    padding: 20px 6%;
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #c5a267;
+    font-size: 25px;
+    text-decoration: none;
+    letter-spacing: 4px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: #c5a267;
+}
+
+.page-title {
+    text-align: center;
+    padding: 60px 20px 35px;
+}
+
+.page-title h1 {
+    font-size: 38px;
+    letter-spacing: 5px;
+    font-weight: normal;
+}
+
+.page-title p {
+    margin-top: 12px;
+    color: #8b6b71;
+}
+
+.container {
+    width: 90%;
+    max-width: 1250px;
+    margin: auto;
+    padding-bottom: 80px;
+}
+
+.cart-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 35px;
+}
+
+.cart-items {
+    background: white;
+    padding: 25px;
+}
+
+.cart-item {
+    display: flex;
+    gap: 25px;
+    padding: 25px 0;
+    border-bottom: 1px solid #eadfe2;
+}
+
+.cart-item img {
+    width: 150px;
+    height: 180px;
+    object-fit: cover;
+    background: #f3efec;
+}
+
+.item-details {
+    flex: 1;
+}
+
+.item-details h3 {
+    font-size: 19px;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.item-price {
+    color: #8c5b68;
+    margin-bottom: 18px;
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.quantity-control button {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #641b32;
+    background: white;
+    color: #641b32;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.quantity-control span {
+    min-width: 20px;
+    text-align: center;
+}
+
+.remove-btn {
+    background: none;
+    border: none;
+    color: #9b6877;
+    text-decoration: underline;
+    cursor: pointer;
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+.cart-summary {
+    background: white;
+    padding: 30px;
+    height: fit-content;
+}
+
+.cart-summary h2 {
+    font-size: 22px;
+    font-weight: normal;
+    margin-bottom: 25px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #eadfe2;
+    font-size: 14px;
+}
+
+.summary-total {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.checkout-btn {
+    display: block;
+    width: 100%;
+    padding: 17px;
+    background: #641b32;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    margin-top: 25px;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+.checkout-btn:hover {
+    background: #35121f;
+}
+
+.continue-btn {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #641b32;
+    text-decoration: underline;
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.empty-cart h2 {
+    font-weight: normal;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.empty-cart p {
+    color: #8b6b71;
+    margin-bottom: 30px;
+}
+
+.empty-cart a {
+    display: inline-block;
+    padding: 15px 30px;
+    background: #641b32;
+    color: white;
+    text-decoration: none;
+}
+
+footer {
+    background: #35121f;
+    color: white;
+    padding: 45px 6%;
+    text-align: center;
+}
+
+footer h2 {
+    color: #c5a267;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+    font-weight: normal;
+}
+
+footer p {
+    font-size: 13px;
+    color: #e4d6da;
+    margin-top: 10px;
+}
+
+@media(max-width: 800px) {
+
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+
+    nav a {
+        margin-left: 10px;
+        font-size: 11px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .cart-item img {
+        width: 110px;
+        height: 140px;
+    }
+
+    .cart-item {
+        gap: 15px;
+    }
+
+    .page-title h1 {
+        font-size: 28px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="header-inner">
+
+<a href="index.html" class="logo">
+QUEEN NOVA STYLE
+</a>
+
+<nav>
+<a href="index.html">HOME</a>
+<a href="collection.html">COLLECTION</a>
+<a href="wishlist.html">WISHLIST</a>
+<a href="account.html">ACCOUNT</a>
+</nav>
+
+</div>
+
+</header>
+
+
+<section class="page-title">
+
+<h1>YOUR SHOPPING BAG</h1>
+
+<p>Luxury is waiting for you.</p>
+
+</section>
+
+
+<div class="container">
+
+<div id="cartContent"></div>
+
+</div>
+
+
+<footer>
+
+<h2>QUEEN NOVA STYLE</h2>
+
+<p>Luxury is not just what you wear. It is who you are.</p>
+
+<p>© 2026 QUEEN NOVA STYLE. All Rights Reserved.</p>
+
+</footer>
+
+
+<script>
+
+const CART_KEY = "queen_nova_cart";
+
+const PRODUCT_PRICE = 25000;
+
+function getCart() {
+
+    return JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+
+}
+
+function saveCart(cart) {
+
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+
+}
+
+function renderCart() {
+
+    const cart = getCart();
+
+    const container = document.getElementById("cartContent");
+
+    if(cart.length === 0) {
+
+        container.innerHTML = `
+            <div class="empty-cart">
+
+                <h2>Your shopping bag is empty</h2>
+
+                <p>Discover something beautiful from our luxury collection.</p>
+
+                <a href="collection.html">EXPLORE COLLECTION</a>
+
+            </div>
+        `;
+
+        return;
+
+    }
+
+    let subtotal = 0;
+
+    let cartHTML = "";
+
+    cart.forEach(item => {
+
+        const quantity = Number(item.quantity) || 1;
+
+        const price = Number(item.price) || PRODUCT_PRICE;
+
+        subtotal += price * quantity;
+
+        cartHTML += `
+
+        <div class="cart-item">
+
+            <img
+                src="${item.image || `assets/${item.id}.png`}"
+                onerror="this.onerror=null;this.src='assets/${item.id}.jpg';"
+                alt="QUEEN NOVA STYLE Heel"
+            >
+
+            <div class="item-details">
+
+                <h3>${item.name || "QUEEN Luxury Heels"}</h3>
+
+<div class="item-price">
+    ₹${price.toLocaleString("en-IN")}
+</div>
+
+<div style="margin-top:10px;font-size:13px;color:#777;">
+Colour: ${item.color || "Not selected"}<br>
+Size: ${item.size || "Not selected"}
+</div>
+
+                <div class="quantity-control">
+
+                    <button onclick="changeQuantity(${item.id}, -1)">−</button>
+
+                    <span>${quantity}</span>
+
+                    <button onclick="changeQuantity(${item.id}, 1)">+</button>
+
+                </div>
+
+                <button class="remove-btn" onclick="removeItem(${item.id})">
+                    REMOVE
+                </button>
+
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+    container.innerHTML = `
+
+    <div class="cart-layout">
+
+        <div class="cart-items">
+
+            ${cartHTML}
+
+        </div>
+
+        <div class="cart-summary">
+
+            <h2>ORDER SUMMARY</h2>
+
+            <div class="summary-row">
+
+                <span>Subtotal</span>
+
+                <span>₹${subtotal.toLocaleString("en-IN")}</span>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Shipping</span>
+
+                <span>Calculated at checkout</span>
+
+            </div>
+
+            <div class="summary-row summary-total">
+
+                <span>Total</span>
+
+                <span>₹${subtotal.toLocaleString("en-IN")}</span>
+
+            </div>
+
+            <button class="checkout-btn" onclick="goToCheckout()">
+                PROCEED TO CHECKOUT
+            </button>
+
+            <a href="collection.html" class="continue-btn">
+                Continue Shopping
+            </a>
+
+        </div>
+
+    </div>
+
+    `;
+
+}
+
+
+function changeQuantity(id, amount) {
+
+    let cart = getCart();
+
+    const item = cart.find(item => Number(item.id) === Number(id));
+
+    if(!item) return;
+
+    item.quantity = (Number(item.quantity) || 1) + amount;
+
+    if(item.quantity <= 0) {
+
+        cart = cart.filter(item => Number(item.id) !== Number(id));
+
+    }
+
+    saveCart(cart);
+
+    renderCart();
+
+}
+
+
+function removeItem(id) {
+
+    let cart = getCart();
+
+    cart = cart.filter(item => Number(item.id) !== Number(id));
+
+    saveCart(cart);
+
+    renderCart();
+
+}
+
+
+function goToCheckout() {
+
+    const cart = getCart();
+
+    if(cart.length === 0) {
+
+        alert("Your shopping bag is empty.");
+
+        return;
+
+    }
+
+    window.location.href = "checkout.html";
+
+}
+
+
+renderCart();
+
+</script>
+
+</body>
+
+</html>

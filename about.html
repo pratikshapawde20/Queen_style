@@ -1,0 +1,1931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About QUEEN NOVA STYLE</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f8f5f0;
+    color: #25191b;
+}
+
+/* =========================================
+   HEADER — SAME STYLE AS TERMS PAGE
+========================================= */
+
+header {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.crown {
+    font-size: 35px;
+    color: #8d6b36;
+}
+
+.brand-name {
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.home-button {
+    text-decoration: none;
+    color: #ee5a5a;
+    border: 1px solid #f9f7f7;
+    padding: 10px 22px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.home-button:hover {
+    background: #e94646;
+    color: white;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero {
+    min-height: 730px;
+    background:
+    linear-gradient(
+        90deg,
+        rgba(39, 12, 23, 0.88),
+        rgba(39, 12, 23, 0.25)
+    ),
+    url("assets/about-image.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "♛";
+    position: absolute;
+    right: 5%;
+    bottom: -130px;
+    font-size: 500px;
+    color: rgba(255,255,255,0.035);
+    pointer-events: none;
+}
+
+.hero-content {
+    max-width: 700px;
+    z-index: 2;
+    animation: heroEnter 1.2s ease;
+}
+
+.hero-label {
+    color: #e4c68b;
+    letter-spacing: 7px;
+    font-size: 11px;
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(55px, 8vw, 105px);
+    line-height: 1;
+    font-weight: normal;
+    letter-spacing: 3px;
+}
+
+.hero h1 span {
+    color: #d9b778;
+    font-style: italic;
+}
+
+.hero-line {
+    width: 90px;
+    height: 1px;
+    background: #d9b778;
+    margin: 35px 0;
+}
+
+.hero p {
+    color: #e7dedb;
+    font-size: 17px;
+    line-height: 2;
+    max-width: 550px;
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 17px 35px;
+    background: #d1ad72;
+    color: #28131b;
+    text-decoration: none;
+    letter-spacing: 3px;
+    font-size: 11px;
+    transition: 0.4s;
+}
+
+.hero-button:hover {
+    background: white;
+    transform: translateY(-4px);
+}
+
+@keyframes heroEnter {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   MARQUEE
+========================================= */
+
+.marquee {
+    overflow: hidden;
+    white-space: nowrap;
+    background: #8b263d;
+    color: white;
+    padding: 17px 0;
+}
+
+.marquee-track {
+    display: inline-block;
+    animation: marquee 28s linear infinite;
+}
+
+.marquee span {
+    margin: 0 35px;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    letter-spacing: 5px;
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* =========================================
+   STORY
+========================================= */
+
+.story-section {
+    padding: 120px 9%;
+    background: #f8f5f0;
+}
+
+.story-grid {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 80px;
+}
+
+.story-image {
+    position: relative;
+}
+
+.story-image img {
+    width: 100%;
+    height: 580px;
+    object-fit: cover;
+}
+
+.story-image::after {
+    content: "";
+    position: absolute;
+    inset: 20px -20px -20px 20px;
+    border: 1px solid #c5a36d;
+    z-index: -1;
+}
+
+.story-text small {
+    color: #9a7541;
+    letter-spacing: 5px;
+    font-size: 11px;
+}
+
+.story-text h2 {
+    font-family: Georgia, serif;
+    font-size: 55px;
+    font-weight: normal;
+    margin: 25px 0;
+    line-height: 1.2;
+}
+
+.story-text h2 span {
+    color: #8b263d;
+    font-style: italic;
+}
+
+.story-text p {
+    color: #716765;
+    line-height: 2;
+    margin-bottom: 20px;
+    font-size: 15px;
+}
+
+.story-signature {
+    color: #8b263d;
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-style: italic;
+    margin-top: 30px;
+}
+
+/* =========================================
+   STATEMENT
+========================================= */
+
+.statement {
+    background: #341520;
+    color: white;
+    padding: 110px 8%;
+    text-align: center;
+}
+
+.statement small {
+    color: #d3b075;
+    letter-spacing: 6px;
+}
+
+.statement h2 {
+    max-width: 950px;
+    margin: 35px auto;
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: clamp(35px, 5vw, 65px);
+    line-height: 1.4;
+}
+
+.statement h2 span {
+    color: #d8b679;
+    font-style: italic;
+}
+
+.statement p {
+    color: #d7c6ca;
+    max-width: 650px;
+    margin: auto;
+    line-height: 2;
+}
+
+/* =========================================
+   WHAT WE OFFER
+========================================= */
+
+.offer-section {
+    padding: 110px 8%;
+    background: #fff;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.section-heading small {
+    letter-spacing: 5px;
+    color: #987440;
+    font-size: 11px;
+}
+
+.section-heading h2 {
+    font-family: Georgia, serif;
+    font-size: 50px;
+    font-weight: normal;
+    margin-top: 20px;
+}
+
+.section-heading p {
+    max-width: 650px;
+    margin: 20px auto;
+    color: #777;
+    line-height: 1.9;
+}
+
+.offer-grid {
+    max-width: 1300px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.offer-card {
+    background: #f8f5f0;
+    padding: 40px 35px;
+    position: relative;
+    overflow: hidden;
+    min-height: 290px;
+    transition: 0.4s;
+}
+
+.offer-card:hover {
+    background: #341520;
+    color: white;
+    transform: translateY(-8px);
+}
+
+.offer-card .number {
+    color: #b28b53;
+    letter-spacing: 4px;
+    font-size: 11px;
+}
+
+.offer-card .icon {
+    font-size: 35px;
+    margin: 25px 0;
+}
+
+.offer-card h3 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.offer-card p {
+    color: #777;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.offer-card:hover p {
+    color: #d9c9cb;
+}
+
+.offer-card a {
+    display: inline-block;
+    margin-top: 25px;
+    color: #8b263d;
+    text-decoration: none;
+    letter-spacing: 2px;
+    font-size: 10px;
+    border-bottom: 1px solid #c2a06a;
+    padding-bottom: 6px;
+}
+
+.offer-card:hover a {
+    color: #d6b578;
+}
+
+/* =========================================
+   FASHION FEATURE
+========================================= */
+
+.fashion-section {
+    padding: 100px 8%;
+    background: #eee5df;
+}
+
+.fashion-grid {
+    max-width: 1300px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.fashion-card {
+    position: relative;
+    height: 470px;
+    overflow: hidden;
+    background: #ddd;
+}
+
+.fashion-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.8s;
+}
+
+.fashion-card:hover img {
+    transform: scale(1.08);
+}
+
+.fashion-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        transparent 30%,
+        rgba(30, 10, 20, 0.85)
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 35px;
+    color: white;
+}
+
+.fashion-overlay small {
+    color: #d9b778;
+    letter-spacing: 4px;
+}
+
+.fashion-overlay h3 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: normal;
+    margin-top: 15px;
+}
+
+/* =========================================
+   CREATIVE WORLD
+========================================= */
+
+.creative-section {
+    padding: 110px 8%;
+    background: #251017;
+    color: white;
+}
+
+.creative-grid {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.creative-image {
+    height: 550px;
+    overflow: hidden;
+}
+
+.creative-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.8s;
+}
+
+.creative-image:hover img {
+    transform: scale(1.06);
+}
+
+.creative-text small {
+    color: #d5b273;
+    letter-spacing: 5px;
+}
+
+.creative-text h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 50px;
+    margin: 25px 0;
+}
+
+.creative-text p {
+    color: #c9b9bc;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.creative-list {
+    list-style: none;
+    margin-top: 25px;
+}
+
+.creative-list li {
+    padding: 15px 0;
+    border-bottom: 1px solid #4b3038;
+    color: #e1d5d7;
+}
+
+.creative-list li::before {
+    content: "✦ ";
+    color: #d5b273;
+    margin-right: 12px;
+}
+
+/* =========================================
+   PLATFORMS
+========================================= */
+
+.platform-section {
+    padding: 110px 8%;
+    background: #f8f5f0;
+}
+
+.platform-grid {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.platform-card {
+    background: white;
+    padding: 45px 30px;
+    text-align: center;
+    border-bottom: 2px solid transparent;
+    transition: 0.4s;
+}
+
+.platform-card:hover {
+    border-color: #b28b53;
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(50, 20, 25, 0.07);
+}
+
+.platform-symbol {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #341520;
+    color: #d5b273;
+    font-size: 25px;
+}
+
+.platform-card h3 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: normal;
+}
+
+.platform-card p {
+    color: #777;
+    margin-top: 15px;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.platform-card a {
+    display: inline-block;
+    margin-top: 25px;
+    text-decoration: none;
+    color: #8b263d;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   CREATOR PROGRAM
+========================================= */
+
+.creator-section {
+    background: #8b263d;
+    color: white;
+    padding: 110px 8%;
+    text-align: center;
+}
+
+.creator-section small {
+    color: #e8c995;
+    letter-spacing: 5px;
+}
+
+.creator-section h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 55px;
+    margin: 30px 0;
+}
+
+.creator-section p {
+    max-width: 800px;
+    margin: 20px auto;
+    line-height: 2;
+    color: #f1dfe4;
+}
+
+.creator-highlight {
+    margin: 40px auto;
+    padding: 25px;
+    max-width: 650px;
+    border: 1px solid rgba(255,255,255,0.3);
+    font-family: Georgia, serif;
+    font-size: 25px;
+}
+
+.creator-button {
+    display: inline-block;
+    margin-top: 25px;
+    background: #d5b273;
+    color: #341520;
+    padding: 17px 35px;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 3px;
+    transition: 0.3s;
+}
+
+.creator-button:hover {
+    background: white;
+}
+
+/* =========================================
+   COMMUNITY
+========================================= */
+
+.community-section {
+    padding: 110px 8%;
+    background: white;
+    text-align: center;
+}
+
+.community-inner {
+    max-width: 900px;
+    margin: auto;
+}
+
+.community-section h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 52px;
+    margin: 25px 0;
+}
+
+.community-section p {
+    color: #777;
+    line-height: 2;
+    margin: 20px auto;
+}
+
+.community-symbol {
+    font-size: 60px;
+    color: #b28b53;
+}
+
+/* =========================================
+   VALUES
+========================================= */
+
+.values-section {
+    padding: 100px 8%;
+    background: #eee5df;
+}
+
+.values-grid {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.value {
+    background: white;
+    padding: 35px 25px;
+    text-align: center;
+}
+
+.value h3 {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.value p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   FINAL CTA
+========================================= */
+
+.final-section {
+    background: #1e0b13;
+    color: white;
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.final-section .crown {
+    color: #d5b273;
+    font-size: 50px;
+}
+
+.final-section h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 5vw, 65px);
+    font-weight: normal;
+    margin: 25px 0;
+}
+
+.final-section p {
+    color: #cdbec1;
+}
+
+.final-button {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 16px 35px;
+    background: #d5b273;
+    color: #1e0b13;
+    text-decoration: none;
+    letter-spacing: 3px;
+    font-size: 11px;
+}
+
+/* =========================================
+   FOOTER — LUXURY BLACK
+========================================= */
+
+footer {
+    background: #080808;
+    color: white;
+    padding: 60px 8% 25px;
+}
+
+.footer-top {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+}
+
+.footer-crown {
+    font-size: 35px;
+    color: #b99b65;
+    margin-bottom: 10px;
+}
+
+.footer-brand {
+    font-size: 22px;
+    letter-spacing: 4px;
+}
+
+.footer-description {
+    color: #999;
+    font-size: 13px;
+    margin-top: 15px;
+    max-width: 350px;
+}
+
+.footer-column h4 {
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.footer-column a {
+    display: block;
+    color: #999;
+    text-decoration: none;
+    font-size: 13px;
+    margin-bottom: 12px;
+    transition: 0.3s;
+}
+
+.footer-column a:hover {
+    color: #b99b65;
+}
+
+.footer-promises {
+    max-width: 1200px;
+    margin: 50px auto 30px;
+    border-top: 1px solid #222;
+    border-bottom: 1px solid #222;
+    padding: 25px 0;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.promise {
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.promise span {
+    color: #b99b65;
+    margin-right: 8px;
+}
+
+.footer-social {
+    text-align: center;
+    margin: 35px 0;
+}
+
+.footer-social a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 42px;
+    height: 42px;
+    margin: 0 8px;
+    border: 1px solid #333;
+    border-radius: 50%;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-social a:hover {
+    background: #b99b65;
+    border-color: #b99b65;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: auto;
+    border-top: 1px solid #222;
+    padding-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.footer-bottom .made {
+    color: #b99b65;
+}
+
+/* =========================================
+   ANIMATION ON SCROLL
+========================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 950px) {
+
+    .story-grid,
+    .creative-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .story-image img {
+        height: 450px;
+    }
+
+    .creative-image {
+        height: 420px;
+    }
+
+    .offer-grid,
+    .fashion-grid,
+    .platform-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-top {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 18px 5%;
+    }
+
+    .brand-name {
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
+    .crown {
+        font-size: 27px;
+    }
+
+    .home-button {
+        padding: 8px 12px;
+        font-size: 10px;
+    }
+
+    .hero {
+        min-height: 570px;
+        padding: 60px 7%;
+    }
+
+    .hero h1 {
+        font-size: 55px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .story-section,
+    .offer-section,
+    .fashion-section,
+    .creative-section,
+    .platform-section,
+    .creator-section,
+    .community-section,
+    .values-section {
+        padding: 70px 6%;
+    }
+
+    .story-text h2 {
+        font-size: 40px;
+    }
+
+    .section-heading h2 {
+        font-size: 37px;
+    }
+
+    .statement h2 {
+        font-size: 36px;
+    }
+
+    .offer-grid,
+    .fashion-grid,
+    .platform-grid,
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fashion-card {
+        height: 420px;
+    }
+
+    .creator-section h2,
+    .community-section h2 {
+        font-size: 38px;
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .footer-bottom {
+        text-align: center;
+        flex-direction: column;
+    }
+
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="brand">
+        <div class="crown">♛</div>
+        <div class="brand-name">QUEEN NOVA STYLE</div>
+    </div>
+
+    <a href="index.html" class="home-button">⌂ HOME</a>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-label">A LUXURY • FASHION • CREATIVE WORLD</div>
+
+        <h1>
+            WE ARE<br>
+            <span>QUEEN</span>
+        </h1>
+
+        <div class="hero-line"></div>
+
+        <p>
+            More than fashion. More than a brand.
+            A world created for confidence, creativity,
+            individuality and extraordinary dreams.
+        </p>
+
+        <a href="collection.html" class="hero-button">
+            DISCOVER OUR WORLD
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- MARQUEE -->
+
+<div class="marquee">
+
+    <div class="marquee-track">
+
+        <span>♛ QUEEN NOVA STYLE</span>
+        <span>✦ LUXURY</span>
+        <span>✦ CREATIVITY</span>
+        <span>✦ CONFIDENCE</span>
+        <span>✦ COMMUNITY</span>
+        <span>♛ QUEEN NOVA STYLE</span>
+        <span>✦ LUXURY</span>
+        <span>✦ CREATIVITY</span>
+        <span>✦ CONFIDENCE</span>
+        <span>✦ COMMUNITY</span>
+
+    </div>
+
+</div>
+
+
+<!-- STORY -->
+
+<section class="story-section">
+
+    <div class="story-grid">
+
+        <div class="story-image reveal">
+
+            <img src="assets/logo2.png"
+            alt="QUEEN NOVA STYLE fashion vision">
+
+        </div>
+
+        <div class="story-text reveal">
+
+            <small>OUR STORY</small>
+
+            <h2>
+                A dream.<br>
+                A vision.<br>
+                <span>A new world.</span>
+            </h2>
+
+            <p>
+                QUEEN NOVA STYLE was born from a vision of
+                creating something extraordinary — a brand
+                that represents elegance, confidence,
+                ambition and individuality.
+            </p>
+
+            <p>
+                Our journey begins with luxury footwear
+                and extends into fashion, digital content,
+                creative storytelling, social platforms
+                and collaborations.
+            </p>
+
+            <p>
+                We want to create more than products.
+                We want to create experiences, inspire
+                creativity and build a world where people
+                feel confident expressing themselves.
+            </p>
+
+            <div class="story-signature">
+                Welcome to our world.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STATEMENT -->
+
+<section class="statement">
+
+    <small>OUR PHILOSOPHY</small>
+
+    <h2>
+        Luxury is not just what you wear.
+        It is the <span>confidence</span> you carry.
+    </h2>
+
+    <p>
+        We believe every person deserves the freedom
+        to express their individuality, dream boldly
+        and create their own story.
+    </p>
+
+</section>
+
+
+<!-- WHAT WE OFFER -->
+
+<section class="offer-section">
+
+    <div class="section-heading">
+
+        <small>EXPLORE THE EXPERIENCE</small>
+
+        <h2>Everything In Our World</h2>
+
+        <p>
+            Discover the different experiences, services,
+            platforms and opportunities we are creating.
+        </p>
+
+    </div>
+
+
+    <div class="offer-grid">
+
+
+        <div class="offer-card reveal">
+
+            <div class="number">01 / FASHION</div>
+
+            <div class="icon">♛</div>
+
+            <h3>Luxury Footwear</h3>
+
+            <p>
+                Elegant, statement-making footwear designed
+                to bring confidence, style and individuality
+                to every step.
+            </p>
+
+            <a href="collection.html">EXPLORE COLLECTION →</a>
+
+        </div>
+
+
+        <div class="offer-card reveal">
+
+            <div class="number">02 / SHOPPING</div>
+
+            <div class="icon">◇</div>
+
+            <h3>Online Store</h3>
+
+            <p>
+                Discover products, explore collections,
+                view product details and experience
+                our online shopping platform.
+            </p>
+
+            <a href="collection.html">SHOP QUEEN →</a>
+
+        </div>
+
+
+        <div class="offer-card reveal">
+
+            <div class="number">03 / CONTENT</div>
+
+            <div class="icon">▶</div>
+
+            <h3>Content Creation</h3>
+
+            <p>
+                Fashion photography, cinematic videos,
+                Reels, storytelling, campaigns
+                and creative productions.
+            </p>
+
+            <a href="video/create video for this heel i wan 531883 qq5.mp4">DISCOVER CONTENT →</a>
+
+        </div>
+
+
+        <div class="offer-card reveal">
+
+            <div class="number">04 / CREATORS</div>
+
+            <div class="icon">✧</div>
+
+            <h3>Influencer Collaborations</h3>
+
+            <p>
+                Collaborate with our brand, create content,
+                participate in campaigns and explore
+                creative partnership opportunities.
+            </p>
+
+            <a href="join.html">COLLABORATE →</a>
+
+        </div>
+
+
+        <div class="offer-card reveal">
+
+            <div class="number">05 / COMMUNITY</div>
+
+            <div class="icon">♡</div>
+
+            <h3>Queen Community</h3>
+
+            <p>
+                Join a community of fashion lovers,
+                supporters, creators and people who
+                believe in our vision.
+            </p>
+
+            <a href="join.html">JOIN OUR COMMUNITY →</a>
+
+        </div>
+
+
+        <div class="offer-card reveal">
+
+            <div class="number">06 / DIGITAL</div>
+
+            <div class="icon">✦</div>
+
+            <h3>Social Platforms</h3>
+
+            <p>
+                Follow our journey, watch our videos,
+                discover new content and connect
+                with us across our platforms.
+            </p>
+
+            <a href="social_media.html">FOLLOW OUR JOURNEY →</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FASHION COLLECTION -->
+
+<section class="fashion-section">
+
+    <div class="section-heading">
+
+        <small>MADE TO MAKE A STATEMENT</small>
+
+        <h2>Our Fashion World</h2>
+
+        <p>
+            Inspired by confidence, elegance,
+            modern luxury and unforgettable style.
+        </p>
+
+    </div>
+
+
+    <div class="fashion-grid">
+
+
+        <div class="fashion-card reveal">
+
+            <img src="assets/logo7.png"
+            alt="Luxury heels fashion">
+
+            <div class="fashion-overlay">
+
+                <small>THE ART OF ELEGANCE</small>
+
+                <h3>Luxury Heels</h3>
+
+            </div>
+
+        </div>
+
+
+        <div class="fashion-card reveal">
+
+            <img src="assets/s1.image.png"
+            alt="Luxury fashion editorial">
+
+            <div class="fashion-overlay">
+
+                <small>THE QUEEN EXPERIENCE</small>
+
+                <h3>Fashion & Style</h3>
+
+            </div>
+
+        </div>
+
+
+        <div class="fashion-card reveal">
+
+            <img src="assets/s2.image.png"
+            alt="Fashion campaign">
+
+            <div class="fashion-overlay">
+
+                <small>CREATE YOUR STORY</small>
+
+                <h3>Creative Campaigns</h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CREATIVE WORLD -->
+
+<section class="creative-section">
+
+    <div class="creative-grid">
+
+        <div class="creative-image reveal">
+
+            <img src="assets/logo7.png"
+            alt="Creative content production">
+
+        </div>
+
+
+        <div class="creative-text reveal">
+
+            <small>BEHIND THE SCENES</small>
+
+            <h2>
+                Creativity<br>
+                has no limits.
+            </h2>
+
+            <p>
+                We are building a creative world where
+                fashion meets photography, storytelling,
+                filmmaking, digital media and imagination.
+            </p>
+
+            <p>
+                We believe great content can inspire people,
+                introduce new ideas and make a brand's
+                story unforgettable.
+            </p>
+
+            <ul class="creative-list">
+
+                <li>Fashion & product photography</li>
+
+                <li>Video production & filmmaking</li>
+
+                <li>Social media content</li>
+
+                <li>Creative campaigns</li>
+
+                <li>Behind-the-scenes content</li>
+
+                <li>Influencer collaborations</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PLATFORMS -->
+
+<section class="platform-section">
+
+    <div class="section-heading">
+
+        <small>STAY CONNECTED</small>
+
+        <h2>Our Digital Universe</h2>
+
+        <p>
+            One brand. Different platforms.
+            Endless opportunities to connect.
+        </p>
+
+    </div>
+
+
+    <div class="platform-grid">
+
+
+        <div class="platform-card reveal">
+
+            <div class="platform-symbol">◎</div>
+
+            <h3>Instagram</h3>
+
+            <p>
+                Fashion inspiration, Reels,
+                product photography, campaigns
+                and visual stories.
+            </p>
+
+            <a href="social_media.html">EXPLORE INSTAGRAM →</a>
+
+        </div>
+
+
+        <div class="platform-card reveal">
+
+            <div class="platform-symbol">▶</div>
+
+            <h3>YouTube</h3>
+
+            <p>
+                Videos, fashion stories,
+                brand journeys, creative
+                productions and more.
+            </p>
+
+            <a href="social_media.html">EXPLORE YOUTUBE →</a>
+
+        </div>
+
+
+        <div class="platform-card reveal">
+
+            <div class="platform-symbol">f</div>
+
+            <h3>Facebook</h3>
+
+            <p>
+                Brand announcements, updates,
+                products, campaigns and
+                community experiences.
+            </p>
+
+            <a href="social_media.html">EXPLORE FACEBOOK →</a>
+
+        </div>
+
+
+        <div class="platform-card reveal">
+
+            <div class="platform-symbol">✦</div>
+
+            <h3>Digital Community</h3>
+
+            <p>
+                Connect with our brand,
+                discover opportunities
+                and become part of our journey.
+            </p>
+
+            <a href="join.html">JOIN OUR COMMUNITY →</a>
+
+        </div>
+
+
+        <div class="platform-card reveal">
+
+            <div class="platform-symbol">♛</div>
+
+            <h3>Online Store</h3>
+
+            <p>
+                Explore our collection,
+                discover products and
+                shop our brand online.
+            </p>
+
+            <a href="collection.html">SHOP COLLECTION →</a>
+
+        </div>
+
+
+        <div class="platform-card reveal">
+
+            <div class="platform-symbol">✧</div>
+
+            <h3>Creator Platform</h3>
+
+            <p>
+                A space for content creators
+                and influencers to explore
+                collaboration opportunities.
+            </p>
+
+            <a href="join.html">BECOME A CREATOR →</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INFLUENCER -->
+
+<section class="creator-section">
+
+    <small>YOUR CREATIVITY. OUR VISION.</small>
+
+    <h2>Let's Create Something<br>Unforgettable.</h2>
+
+    <p>
+        We welcome creators, influencers, photographers,
+        models, videographers and creative people who
+        want to explore opportunities with QUEEN NOVA STYLE.
+    </p>
+
+    <p>
+        Our influencer collaboration submissions are
+        open to creators with at least 5,000 followers.
+        Applications are reviewed based on our campaign
+        requirements, content quality and suitability.
+    </p>
+
+    <div class="creator-highlight">
+        For the dreamers. The creators. The storytellers.
+    </div>
+
+    <a href="influencer_platfrom.html" class="creator-button">
+        APPLY FOR COLLABORATION
+    </a>
+
+</section>
+
+
+<!-- COMMUNITY -->
+
+<section class="community-section">
+
+    <div class="community-inner">
+
+        <div class="community-symbol">♛</div>
+
+        <small style="letter-spacing:5px;color:#987440;">
+            MORE THAN CUSTOMERS
+        </small>
+
+        <h2>Become Part Of Our Story.</h2>
+
+        <p>
+            Our community is built around people who love
+            fashion, creativity, ambition, confidence
+            and expressing their individuality.
+        </p>
+
+        <p>
+            Share your inspiration. Discover our world.
+            Support our journey. Create with us.
+        </p>
+
+        <a href="join.html" class="creator-button">
+            JOIN QUEEN COMMUNITY
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- VALUES -->
+
+<section class="values-section">
+
+    <div class="section-heading">
+
+        <small>THE HEART OF OUR BRAND</small>
+
+        <h2>What We Stand For</h2>
+
+    </div>
+
+
+    <div class="values-grid">
+
+
+        <div class="value reveal">
+
+            <h3>Confidence</h3>
+
+            <p>
+                Believe in yourself.
+                Express your identity.
+                Own your story.
+            </p>
+
+        </div>
+
+
+        <div class="value reveal">
+
+            <h3>Elegance</h3>
+
+            <p>
+                Inspired by timeless style,
+                beauty and sophistication.
+            </p>
+
+        </div>
+
+
+        <div class="value reveal">
+
+            <h3>Creativity</h3>
+
+            <p>
+                Celebrate ideas, originality,
+                imagination and expression.
+            </p>
+
+        </div>
+
+
+        <div class="value reveal">
+
+            <h3>Ambition</h3>
+
+            <p>
+                Dream bigger, work harder
+                and build something meaningful.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FUTURE -->
+
+<section class="statement">
+
+    <small>THE FUTURE OF QUEEN NOVA STYLE</small>
+
+    <h2>
+        We are building a world
+        that goes beyond <span>fashion.</span>
+    </h2>
+
+    <p>
+        Our journey is just beginning.
+        We dream of growing into a global
+        luxury fashion, content and creative brand
+        connecting people, ideas and opportunities.
+    </p>
+
+</section>
+
+
+<!-- FINAL CTA -->
+
+<section class="final-section">
+
+    <div class="crown">♛</div>
+
+    <h2>WELCOME TO THE QUEEN WORLD</h2>
+
+    <p>
+        Discover our collections.
+        Follow our journey.
+        Create with us.
+    </p>
+
+    <a href="collection.html" class="final-button">
+        EXPLORE QUEEN NOVA STYLE
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-top">
+
+        <div>
+
+            <div class="footer-crown">♛</div>
+
+            <div class="footer-brand">
+                QUEEN NOVA STYLE
+            </div>
+
+            <p class="footer-description">
+                A luxury footwear and creative lifestyle brand
+                built around elegance, confidence,
+                creativity and individuality.
+            </p>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>EXPLORE</h4>
+
+            <a href="index.html">Home</a>
+
+            <a href="collection.html">Collection</a>
+
+            <!-- <a href="about_us.html">About Us</a> -->
+
+            <a href="social_media.html">Social Media</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>COMMUNITY</h4>
+
+            <a href="join.html">Join Community</a>
+
+            <a href="influencer_platfrom.html">Influencer Program</a>
+
+            <!-- <a href="social_media.html">Follow Us</a> -->
+
+            <a href="contact.html">Contact Us</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>INFORMATION</h4>
+
+            <a href="privacy_policy.html">Privacy Policy</a>
+
+            <a href="return_exchange.html">Return Policy</a>
+
+            <a href="legal.html">Legal Information</a>
+
+            <a href="terms.html">Terms & Services</a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-promises">
+
+        <div class="promise">
+            <span>♧</span> TRACKED DELIVERY
+        </div>
+
+        <div class="promise">
+            <span>♛</span> MADE IN INDIA
+        </div>
+
+        <div class="promise">
+            <span>◇</span> SECURE PAYMENTS
+        </div>
+
+    </div>
+
+
+    <div class="footer-social">
+
+        <a href="https://instagram.com/" target="_blank" aria-label="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24"
+            fill="none" stroke="#E4405F" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="18" cy="6" r="1" fill="#E4405F"/>
+            </svg>
+        </a>
+
+        <a href="https://youtube.com/" target="_blank" aria-label="YouTube">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#FF0000">
+                <path d="M23 7.1a3 3 0 0 0-2.1-2.1
+                C19 4.5 12 4.5 12 4.5s-7 0-8.9.5A3 3
+                0 0 0 1 7.1C.5 9 .5 12 .5 12s0 3 .5
+                4.9a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5
+                8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1
+                C23.5 15 23.5 12 23.5 12s0-3-.5-4.9z"/>
+                <path d="M9.5 8.5v7l6-3.5z" fill="white"/>
+            </svg>
+        </a>
+
+        <a href="https://facebook.com/" target="_blank" aria-label="Facebook">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#1877F2">
+                <path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.2V12h2.9V9.4
+                c0-2.9 1.7-4.5 4.4-4.5 1.3 0 2.6.2 2.6.2v2.8h-1.5
+                c-1.4 0-1.8.9-1.8 1.8V12h3.2l-.5 3.5h-2.7v8.4A12 12
+                0 0 0 24 12"/>
+            </svg>
+        </a>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <div>
+            © 2026 QUEEN NOVA STYLE. ALL RIGHTS RESERVED.
+        </div>
+
+        <div class="made">
+            MADE WITH ♛ FOR QUEENS
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- SCROLL REVEAL -->
+
+<script>
+
+const revealElements = document.querySelectorAll(".reveal");
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+revealElements.forEach(element => {
+    observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>

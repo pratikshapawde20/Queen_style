@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Dashboard | QUEEN NOVA STYLE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #faf8f5;
+    color: #35121f;
+}
+
+:root {
+    --wine: #641b32;
+    --dark: #35121f;
+    --cream: #faf8f5;
+    --gold: #c5a267;
+}
+
+/* HEADER */
+
+header {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+}
+
+.logo {
+    color: var(--wine);
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+/* DASHBOARD */
+
+.dashboard {
+    max-width: 1250px;
+    margin: 50px auto;
+    padding: 0 25px;
+}
+
+.welcome {
+    background: linear-gradient(135deg, #641b32, #35121f);
+    color: white;
+    padding: 45px;
+    border-radius: 8px;
+    margin-bottom: 35px;
+}
+
+.welcome h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: #e8d8d9;
+    line-height: 1.7;
+}
+
+.welcome span {
+    color: var(--gold);
+}
+
+/* STAT CARDS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background: white;
+    padding: 28px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+}
+
+.stat-card h3 {
+    font-size: 12px;
+    color: #777;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+.stat-card p {
+    font-size: 30px;
+    color: var(--wine);
+    font-weight: bold;
+}
+
+/* DASHBOARD CONTENT */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+}
+
+.box {
+    background: white;
+    padding: 30px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.box h2 {
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.order-item {
+    padding: 18px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.order-item:last-child {
+    border-bottom: none;
+}
+
+.order-item h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.order-item p {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 5px;
+}
+
+.status {
+    display: inline-block;
+    background: #f5eee2;
+    color: #8c682c;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+.quick-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.quick-links a {
+    text-decoration: none;
+    background: #faf8f5;
+    padding: 16px;
+    color: var(--wine);
+    border: 1px solid #eee;
+    transition: 0.3s;
+}
+
+.quick-links a:hover {
+    background: var(--wine);
+    color: white;
+}
+
+.empty {
+    color: #888;
+    font-size: 14px;
+    padding: 15px 0;
+}
+
+/* BUTTON */
+
+.logout-btn {
+    border: 1px solid var(--wine);
+    background: transparent;
+    color: var(--wine);
+    padding: 10px 20px;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+.logout-btn:hover {
+    background: var(--wine);
+    color: white;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--dark);
+    color: white;
+    padding: 45px 7%;
+    text-align: center;
+    margin-top: 60px;
+}
+
+footer h2 {
+    letter-spacing: 5px;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #ccc;
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+footer a {
+    color: #ddd;
+    text-decoration: none;
+}
+
+/* MOBILE */
+
+@media (max-width: 850px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 500px) {
+    .welcome {
+        padding: 28px;
+    }
+
+    .welcome h1 {
+        font-size: 25px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+    .stat-card p {
+        font-size: 23px;
+    }
+
+    .box {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <a href="index.html" class="logo">QUEEN</a>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="collection.html">COLLECTION</a>
+        <a href="wishlist.html">WISHLIST</a>
+        <a href="my_orders.html">MY ORDERS</a>
+    </nav>
+
+</header>
+
+
+<!-- DASHBOARD -->
+
+<main class="dashboard">
+
+    <section class="welcome">
+
+        <h1>Welcome Back, <span id="customerName">Queen</span> 👑</h1>
+
+        <p>
+            Welcome to your personal QUEEN NOVA STYLE account.
+            Manage your orders, discover your wishlist and enjoy your luxury shopping experience.
+        </p>
+
+        <p style="margin-top:15px">
+            Email: <span id="customerEmail">Loading...</span>
+        </p>
+
+    </section>
+
+
+    <!-- STATISTICS -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <h3>TOTAL ORDERS</h3>
+            <p id="totalOrders">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>ORDERS IN PROGRESS</h3>
+            <p id="activeOrders">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>TOTAL SPENT</h3>
+            <p id="totalSpent">₹0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>WISHLIST ITEMS</h3>
+            <p id="wishlistCount">0</p>
+        </div>
+
+    </section>
+
+
+    <!-- MAIN CONTENT -->
+
+    <section class="content-grid">
+
+        <div>
+
+            <!-- ORDERS -->
+
+            <div class="box">
+
+                <h2>My Recent Orders</h2>
+
+                <div id="recentOrders">
+                    <p class="empty">Loading your orders...</p>
+                </div>
+
+                <a href="my_orders.html"
+                   style="display:inline-block;margin-top:20px;color:#641b32">
+                    View All Orders →
+                </a>
+
+            </div>
+
+
+            <!-- ACCOUNT -->
+
+            <div class="box">
+
+                <h2>Account Information</h2>
+
+                <div class="order-item">
+                    <h3>Full Name</h3>
+                    <p id="accountName">Loading...</p>
+                </div>
+
+                <div class="order-item">
+                    <h3>Email Address</h3>
+                    <p id="accountEmail">Loading...</p>
+                </div>
+
+                <div class="order-item">
+                    <h3>Phone Number</h3>
+                    <p id="accountPhone">Not added</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUICK LINKS -->
+
+        <aside>
+
+            <div class="box">
+
+                <h2>My Account</h2>
+
+                <div class="quick-links">
+
+                    <a href="my_orders.html">📦 My Orders</a>
+
+                    <a href="wishlist.html">❤️ My Wishlist</a>
+
+                    <a href="my_profile.html">👤 My Profile</a>
+
+                    <a href="my_addresses.html">📍 My Addresses</a>
+
+                    <a href="account_settings.html">⚙ Account Settings</a>
+
+                    <a href="collection.html">🛍 Continue Shopping</a>
+
+                </div>
+
+            </div>
+
+
+            <div class="box">
+
+                <h2>Need Help?</h2>
+
+                <p style="color:#777;line-height:1.8;font-size:14px">
+                    Need assistance with your order or account?
+                    Our team is here to help you.
+                </p>
+
+                <a href="contact.html"
+                   style="display:inline-block;margin-top:15px;color:#641b32">
+                    Contact Us →
+                </a>
+
+            </div>
+
+        </aside>
+
+    </section>
+
+
+    <div style="text-align:right;margin-top:20px">
+
+        <button class="logout-btn" onclick="logoutUser()">
+            LOG OUT
+        </button>
+
+    </div>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>QUEEN NOVA STYLE</h2>
+
+    <p>Luxury is an attitude.</p>
+
+    <p>
+        © 2026 QUEEN NOVA STYLE.
+        All rights reserved.
+    </p>
+
+    <p>
+        <a href="privacy.html">Privacy Policy</a> |
+        <a href="terms.html">Terms & Conditions</a> |
+        <a href="contact.html">Contact</a>
+    </p>
+
+</footer>
+
+
+<!-- SUPABASE -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="js/supabase.js"></script>
+
+
+<script>
+
+async function loadDashboard() {
+
+    const supabase = window.supabaseClient;
+
+    if (!supabase) {
+        alert("Supabase connection failed.");
+        return;
+    }
+
+    // CHECK LOGIN
+
+    const { data: authData, error: authError } =
+        await supabase.auth.getUser();
+
+    if (authError || !authData.user) {
+
+        window.location.href = "account.html";
+
+        return;
+    }
+
+    const user = authData.user;
+
+    document.getElementById("customerEmail").textContent =
+        user.email || "";
+
+    document.getElementById("accountEmail").textContent =
+        user.email || "";
+
+    document.getElementById("customerName").textContent =
+        user.user_metadata?.full_name || "Queen";
+
+    document.getElementById("accountName").textContent =
+        user.user_metadata?.full_name || "Not added";
+
+
+    // GET PROFILE
+
+    const { data: profile } = await supabase
+        .from("profiles")
+        .select("*")
+        .eq("id", user.id)
+        .maybeSingle();
+
+    if (profile) {
+
+        document.getElementById("customerName").textContent =
+            profile.full_name || "Queen";
+
+        document.getElementById("accountName").textContent =
+            profile.full_name || "Not added";
+
+        document.getElementById("accountPhone").textContent =
+            profile.phone || "Not added";
+
+    }
+
+
+    // GET ORDERS
+
+    const { data: orders, error: orderError } = await supabase
+        .from("orders")
+        .select("*")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false });
+
+    if (!orderError && orders) {
+
+        document.getElementById("totalOrders").textContent =
+            orders.length;
+
+        const active = orders.filter(order =>
+            !["delivered", "cancelled"].includes(
+                (order.order_status || "").toLowerCase()
+            )
+        );
+
+        document.getElementById("activeOrders").textContent =
+            active.length;
+
+        const spent = orders
+            .filter(order =>
+                ["paid", "completed"].includes(
+                    (order.payment_status || "").toLowerCase()
+                )
+            )
+            .reduce((sum, order) =>
+                sum + Number(order.total_amount || 0), 0);
+
+        document.getElementById("totalSpent").textContent =
+            "₹" + spent.toLocaleString("en-IN");
+
+        displayOrders(orders);
+
+    } else {
+
+        document.getElementById("recentOrders").innerHTML =
+            '<p class="empty">Your orders will appear here.</p>';
+
+    }
+
+
+    // GET WISHLIST
+
+    const { data: wishlist } = await supabase
+        .from("wishlist")
+        .select("id")
+        .eq("user_id", user.id);
+
+    document.getElementById("wishlistCount").textContent =
+        wishlist ? wishlist.length : 0;
+
+}
+
+
+// DISPLAY ORDERS
+
+function displayOrders(orders) {
+
+    const container = document.getElementById("recentOrders");
+
+    if (!orders || orders.length === 0) {
+
+        container.innerHTML = `
+            <p class="empty">
+                You haven't placed any orders yet.
+            </p>
+        `;
+
+        return;
+    }
+
+    container.innerHTML = "";
+
+    orders.slice(0, 5).forEach(order => {
+
+        const item = document.createElement("div");
+
+        item.className = "order-item";
+
+        item.innerHTML = `
+            <h3>Order #${order.order_number || order.id}</h3>
+
+            <p>
+                Date:
+                ${new Date(order.created_at).toLocaleDateString("en-IN")}
+            </p>
+
+            <p>
+                Amount:
+                ₹${Number(order.total_amount || 0).toLocaleString("en-IN")}
+            </p>
+
+            <span class="status">
+                ${order.order_status || "Processing"}
+            </span>
+        `;
+
+        container.appendChild(item);
+
+    });
+
+}
+
+
+// LOGOUT
+
+async function logoutUser() {
+
+    const supabase = window.supabaseClient;
+
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+
+        alert("Unable to log out. Please try again.");
+
+        return;
+    }
+
+    window.location.href = "account.html";
+
+}
+
+
+// LOAD
+
+loadDashboard();
+
+</script>
+
+</body>
+</html>

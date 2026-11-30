@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Profile | QUEEN NOVA STYLE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --wine: #641b32;
+    --dark: #35121f;
+    --cream: #faf8f5;
+    --gold: #c5a267;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+}
+
+header {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+}
+
+.logo {
+    color: var(--wine);
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.container {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 0 25px;
+}
+
+.page-heading {
+    margin-bottom: 35px;
+}
+
+.page-heading h1 {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.page-heading p {
+    color: #777;
+    line-height: 1.7;
+}
+
+.profile-card {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.card-header {
+    background: var(--dark);
+    color: white;
+    padding: 30px;
+}
+
+.card-header h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.card-header p {
+    color: #ddd;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.profile-form {
+    padding: 35px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    background: #fafafa;
+    outline: none;
+    font-size: 14px;
+    color: var(--dark);
+}
+
+input:focus,
+select:focus {
+    border-color: var(--gold);
+    background: white;
+}
+
+input:disabled {
+    background: #f1f1f1;
+    color: #777;
+    cursor: not-allowed;
+}
+
+.email-note {
+    font-size: 11px;
+    color: #888;
+    margin-top: 8px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.save-btn {
+    padding: 15px 30px;
+    background: var(--wine);
+    color: white;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+.save-btn:hover {
+    background: var(--dark);
+}
+
+.cancel-btn {
+    padding: 15px 30px;
+    background: white;
+    color: var(--wine);
+    border: 1px solid var(--wine);
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+.message {
+    margin-top: 20px;
+    padding: 15px;
+    display: none;
+    font-size: 13px;
+}
+
+.message.success {
+    background: #e8f5e9;
+    color: #28723b;
+    display: block;
+}
+
+.message.error {
+    background: #fce8e8;
+    color: #a12d2d;
+    display: block;
+}
+
+footer {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 45px 7%;
+    margin-top: 70px;
+}
+
+footer h2 {
+    color: var(--gold);
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #ccc;
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+}
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+
+    .profile-form {
+        padding: 22px;
+    }
+
+    .page-heading h1 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <a href="index.html" class="logo">♛QUEEN♛</a>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="collection.html">COLLECTION</a>
+        <a href="wishlist.html">WISHLIST</a>
+        <!-- <a href="my_orders.html">MY ORDERS</a> -->
+        <a href="customer_dashboard.html">MY ACCOUNT</a>
+    </nav>
+
+</header>
+
+
+<main class="container">
+
+    <div class="page-heading">
+
+        <h1>My Profile</h1>
+
+        <p>
+            Manage your personal information and keep your account details updated.
+        </p>
+
+    </div>
+
+
+    <section class="profile-card">
+
+        <div class="card-header">
+
+            <h2>Personal Information</h2>
+
+            <p>
+                Your information is securely associated with your QUEEN NOVA STYLE account.
+            </p>
+
+        </div>
+
+
+        <form class="profile-form" id="profileForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label for="fullName">FULL NAME</label>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="email">EMAIL ADDRESS</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        disabled
+                    >
+
+                    <span class="email-note">
+                        Your registered email cannot be changed here.
+                    </span>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="phone">PHONE NUMBER</label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="Enter phone number"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="dateOfBirth">DATE OF BIRTH</label>
+
+                    <input
+                        type="date"
+                        id="dateOfBirth"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="gender">GENDER</label>
+
+                    <select id="gender">
+
+                        <option value="">Select</option>
+                        <option value="Female">Female</option>
+                        <option value="Male">Male</option>
+                        <option value="Other">Other</option>
+                        <option value="Prefer not to say">Prefer not to say</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="buttons">
+
+                <button type="submit" class="save-btn" id="saveButton">
+                    SAVE CHANGES
+                </button>
+
+                <button type="button" class="cancel-btn" onclick="loadProfile()">
+                    CANCEL
+                </button>
+
+            </div>
+
+
+            <div id="message" class="message"></div>
+
+        </form>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <h2>QUEEN NOVA STYLE</h2>
+
+    <p>Luxury is an attitude.</p>
+
+    <p>© 2026 QUEEN NOVA STYLE. All rights reserved.</p>
+
+    <p>
+        <a href="privacy_policy.html">Privacy Policy</a> |
+
+        <a href="terms.html">Terms & Conditions</a> |
+
+        <a href="contact.html">Contact Us</a><br>
+    </p>
+
+</footer>
+
+
+<!-- SUPABASE -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+
+
+<script>
+
+// LOAD CUSTOMER PROFILE
+
+async function loadProfile() {
+
+    const supabase = window.supabaseClient;
+
+    if (!supabase) {
+        showMessage("Unable to connect to database.", "error");
+        return;
+    }
+
+
+    const { data: authData, error: authError } =
+        await supabase.auth.getUser();
+
+
+    if (authError || !authData.user) {
+
+        window.location.href = "account.html";
+
+        return;
+    }
+
+
+    const user = authData.user;
+
+
+    document.getElementById("email").value =
+        user.email || "";
+
+
+    // FETCH PROFILE
+
+    const { data: profile, error } = await supabase
+        .from("profiles")
+        .select("*")
+        .eq("id", user.id)
+        .maybeSingle();
+
+
+    if (error) {
+
+        console.error(error);
+
+        showMessage("Unable to load your profile.", "error");
+
+        return;
+    }
+
+
+    if (profile) {
+
+        document.getElementById("fullName").value =
+            profile.full_name || "";
+
+        document.getElementById("phone").value =
+            profile.phone || "";
+
+        document.getElementById("dateOfBirth").value =
+            profile.date_of_birth || "";
+
+        document.getElementById("gender").value =
+            profile.gender || "";
+
+    }
+
+}
+
+
+// SAVE PROFILE
+
+document.getElementById("profileForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+
+    const supabase = window.supabaseClient;
+
+    const { data: authData, error: authError } =
+        await supabase.auth.getUser();
+
+
+    if (authError || !authData.user) {
+
+        window.location.href = "account.html";
+
+        return;
+    }
+
+
+    const user = authData.user;
+
+
+    const fullName =
+        document.getElementById("fullName").value.trim();
+
+    const phone =
+        document.getElementById("phone").value.trim();
+
+    const dateOfBirth =
+        document.getElementById("dateOfBirth").value || null;
+
+    const gender =
+        document.getElementById("gender").value || null;
+
+
+    if (!fullName) {
+
+        showMessage("Please enter your full name.", "error");
+
+        return;
+    }
+
+
+    const button = document.getElementById("saveButton");
+
+    button.disabled = true;
+
+    button.textContent = "SAVING...";
+
+
+    // UPDATE PROFILE
+
+    const { error } = await supabase
+        .from("profiles")
+        .upsert({
+
+            id: user.id,
+
+            full_name: fullName,
+
+            phone: phone,
+
+            date_of_birth: dateOfBirth,
+
+            gender: gender,
+
+            updated_at: new Date().toISOString()
+
+        }, {
+            onConflict: "id"
+        });
+
+
+    button.disabled = false;
+
+    button.textContent = "SAVE CHANGES";
+
+
+    if (error) {
+
+        console.error(error);
+
+        showMessage(
+            "Unable to save your profile. Please try again.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    // UPDATE AUTH METADATA TOO
+
+    await supabase.auth.updateUser({
+
+        data: {
+            full_name: fullName,
+            phone: phone
+        }
+
+    });
+
+
+    showMessage("Your profile has been updated successfully! 👑", "success");
+
+});
+
+
+// MESSAGE
+
+function showMessage(text, type) {
+
+    const message = document.getElementById("message");
+
+    message.textContent = text;
+
+    message.className = "message " + type;
+
+}
+
+
+// START
+
+loadProfile();
+
+</script>
+
+</body>
+</html>

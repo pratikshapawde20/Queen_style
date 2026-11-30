@@ -1,0 +1,1229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard | QUEEN NOVA STYLE</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #faf8f5;
+    color: #35121f;
+    font-family: Georgia, serif;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background: #35121f;
+    color: white;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 30px 20px;
+}
+
+.logo {
+    font-size: 22px;
+    letter-spacing: 4px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.logo span {
+    color: #c5a267;
+}
+
+.sidebar-subtitle {
+    color: #c5a267;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 40px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 15px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #6b3548;
+    color: #c5a267;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 260px;
+    padding: 40px;
+}
+
+/* HEADER */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.topbar h1 {
+    font-size: 30px;
+    font-weight: normal;
+    letter-spacing: 3px;
+}
+
+.admin-info {
+    color: #777;
+    font-size: 13px;
+}
+
+/* STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border: 1px solid #eee;
+}
+
+.stat-card h3 {
+    color: #888;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    font-weight: normal;
+}
+
+.stat-card p {
+    font-size: 28px;
+    color: #35121f;
+}
+
+/* PANEL */
+
+.panel {
+    background: white;
+    padding: 30px;
+    border: 1px solid #eee;
+    margin-bottom: 30px;
+}
+
+.panel h2 {
+    font-size: 20px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+/* SEARCH */
+
+.search-box {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    margin-bottom: 25px;
+    outline: none;
+}
+
+/* TABLE */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px;
+}
+
+th {
+    text-align: left;
+    padding: 15px;
+    background: #f7f3ef;
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: normal;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+/* STATUS */
+
+.status {
+    display: inline-block;
+    padding: 8px 12px;
+    background: #eee6d9;
+    color: #7c5c2c;
+    font-size: 11px;
+}
+
+/* SELECT */
+
+.status-select {
+    padding: 9px;
+    border: 1px solid #ddd;
+    background: white;
+    color: #35121f;
+}
+
+/* BUTTON */
+
+.button {
+    border: none;
+    padding: 10px 14px;
+    background: #35121f;
+    color: white;
+    cursor: pointer;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.button:hover {
+    background: #b78b4a;
+    color: #35121f;
+}
+
+/* LOADING */
+
+.loading {
+    padding: 40px;
+    text-align: center;
+    color: #777;
+}
+
+/* MOBILE */
+
+@media(max-width:1100px) {
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media(max-width:700px) {
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        padding: 10px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .topbar h1 {
+        font-size: 23px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        ♛QUEEN <span>NOVA STYLE</span>
+    </div>
+
+    <div class="sidebar-subtitle">
+        ADMIN PANEL
+    </div>
+
+    <a href="admin.html" class="active">
+        👑 Dashboard
+    </a>
+
+    <a href="collection.html">
+        👠 Collection
+    </a>
+
+    <a href="my_orders.html">
+        📦 Customer Orders
+    </a>
+
+    <a href="index.html">
+        🌐 View Website
+    </a>
+
+    <a href="#" onclick="logoutAdmin()">
+        🚪 Logout
+    </a>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+    <div class="topbar">
+
+        <h1>ADMIN DASHBOARD</h1>
+
+        <div class="admin-info" id="adminEmail">
+            Loading admin...
+        </div>
+
+    </div>
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+
+            <h3>TOTAL ORDERS</h3>
+
+            <p id="totalOrders">0</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>TOTAL REVENUE</h3>
+
+            <p id="totalRevenue">₹0</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>PENDING ORDERS</h3>
+
+            <p id="pendingOrders">0</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>DELIVERED ORDERS</h3>
+
+            <p id="deliveredOrders">0</p>
+
+        </div>
+
+    </div>
+
+    <!-- ORDERS -->
+
+    <div class="panel">
+
+        <h2>RECENT CUSTOMER ORDERS</h2>
+
+        <input
+            type="text"
+            class="search-box"
+            id="searchOrders"
+            placeholder="Search order number, customer name, email or phone...">
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ORDER NUMBER</th>
+
+                        <th>CUSTOMER</th>
+
+                        <th>PHONE</th>
+
+                        <th>DATE</th>
+
+                        <th>TOTAL</th>
+
+                        <th>PAYMENT</th>
+
+                       <th>STATUS</th>
+
+<th>UPDATE</th>
+
+<th>DETAILS</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="ordersTable">
+
+                    <tr>
+
+                        <td colspan="9" class="loading">
+    Loading orders...
+</td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- ORDER DETAILS MODAL -->
+
+<div id="orderDetailsModal" style="
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.65);
+    z-index:9999;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+">
+
+    <div style="
+        background:#faf8f5;
+        width:100%;
+        max-width:700px;
+        max-height:90vh;
+        overflow-y:auto;
+        padding:35px;
+        position:relative;
+        border:1px solid #c5a267;
+    ">
+
+        <button onclick="closeOrderDetails()" style="
+            position:absolute;
+            top:15px;
+            right:15px;
+            border:none;
+            background:none;
+            font-size:25px;
+            cursor:pointer;
+            color:#35121f;
+        ">✕</button>
+
+        <h2 style="
+            color:#35121f;
+            font-weight:normal;
+            letter-spacing:3px;
+            margin-bottom:25px;
+        ">ORDER DETAILS</h2>
+
+        <div id="orderDetailsContent">
+            Loading...
+        </div>
+
+    </div>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="js/supabase.js"></script>
+
+<script>
+
+/* =====================================
+   ADMIN DASHBOARD
+===================================== */
+
+let allOrders = [];
+
+/* =====================================
+   LOAD ORDERS
+===================================== */
+
+async function loadAdminDashboard() {
+
+    const supabase = window.supabaseClient;
+
+    if (!supabase) {
+
+        alert("Database connection error.");
+
+        return;
+
+    }
+
+    /* USER */
+
+    const {
+        data: { user },
+        error: userError
+    } = await supabase.auth.getUser();
+
+    if (userError || !user) {
+
+        alert("Please login first.");
+
+        window.location.href = "account.html";
+
+        return;
+
+    }
+
+    document.getElementById("adminEmail").textContent =
+        user.email;
+        // CHECK ADMIN PERMISSION
+const { data: adminRecord, error: adminError } = await supabase
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+if (adminError || !adminRecord) {
+    alert("Access Denied! Admin privileges required.");
+    window.location.href = "account.html";
+    return;
+}
+
+    /* FETCH ORDERS */
+
+    const {
+        data: orders,
+        error
+    } = await supabase
+        .from("orders")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+
+        console.error(error);
+
+        document.getElementById("ordersTable").innerHTML = `
+            <tr>
+                <td colspan="9">
+    ${error.message}
+</td>
+            </tr>
+        `;
+
+        return;
+
+    }
+
+    allOrders = orders || [];
+
+    updateStatistics();
+
+    displayOrders(allOrders);
+
+}
+
+/* =====================================
+   STATISTICS
+===================================== */
+
+function updateStatistics() {
+
+    document.getElementById("totalOrders").textContent =
+        allOrders.length;
+
+    const revenue = allOrders.reduce(function(total, order) {
+
+        return total + (Number(order.total_amount) || 0);
+
+    }, 0);
+
+    document.getElementById("totalRevenue").textContent =
+        "₹" + revenue.toLocaleString("en-IN");
+
+    const pending = allOrders.filter(function(order) {
+
+        return order.order_status === "Order Placed" ||
+               order.order_status === "Pending";
+
+    }).length;
+
+    document.getElementById("pendingOrders").textContent =
+        pending;
+
+    const delivered = allOrders.filter(function(order) {
+
+        return order.order_status === "Delivered";
+
+    }).length;
+
+    document.getElementById("deliveredOrders").textContent =
+        delivered;
+
+}
+
+/* =====================================
+   DISPLAY ORDERS
+===================================== */
+
+function displayOrders(orders) {
+
+    const table = document.getElementById("ordersTable");
+
+    table.innerHTML = "";
+
+    if (orders.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+               <td colspan="9">
+    No orders found.
+</td>
+            </tr>
+        `;
+
+        return;
+
+    }
+
+    orders.forEach(function(order) {
+
+        const date = new Date(
+            order.created_at
+        ).toLocaleDateString("en-IN");
+
+        table.innerHTML += `
+
+            <tr>
+
+                <td>${order.order_number}</td>
+
+                <td>${order.customer_name}</td>
+
+                <td>${order.customer_phone}</td>
+
+                <td>${date}</td>
+
+                <td>
+                    ₹${Number(order.total_amount).toLocaleString("en-IN")}
+                </td>
+
+                <td>
+                    ${order.payment_method}
+                    <br>
+                    <small>${order.payment_status}</small>
+                </td>
+
+                <td>
+
+                    <select
+                        class="status-select"
+                        id="status-${order.id}">
+
+                        <option value="Order Placed"
+                            ${order.order_status === "Order Placed" ? "selected" : ""}>
+                            Order Placed
+                        </option>
+
+                        <option value="Confirmed"
+                            ${order.order_status === "Confirmed" ? "selected" : ""}>
+                            Confirmed
+                        </option>
+
+                        <option value="Processing"
+                            ${order.order_status === "Processing" ? "selected" : ""}>
+                            Processing
+                        </option>
+
+                        <option value="Shipped"
+                            ${order.order_status === "Shipped" ? "selected" : ""}>
+                            Shipped
+                        </option>
+
+                        <option value="Out for Delivery"
+                            ${order.order_status === "Out for Delivery" ? "selected" : ""}>
+                            Out for Delivery
+                        </option>
+
+                        <option value="Delivered"
+                            ${order.order_status === "Delivered" ? "selected" : ""}>
+                            Delivered
+                        </option>
+
+                        <option value="Cancelled"
+                            ${order.order_status === "Cancelled" ? "selected" : ""}>
+                            Cancelled
+                        </option>
+
+                    </select>
+
+                </td>
+
+                <td>
+
+    <button
+        class="button"
+        onclick="updateOrderStatus('${order.id}')">
+
+        SAVE
+
+    </button>
+
+</td>
+
+<td>
+
+    <button
+        class="button"
+        onclick="viewOrderDetails('${order.id}')">
+
+        VIEW
+
+    </button>
+
+</td>
+
+            </tr>
+
+        `;
+
+    });
+
+}
+/* =====================================
+   VIEW ORDER DETAILS
+===================================== */
+
+async function viewOrderDetails(orderId) {
+
+    const order = allOrders.find(function(item) {
+        return String(item.id) === String(orderId);
+    });
+
+    if (!order) {
+        alert("Order not found.");
+        return;
+    }
+
+    const modal = document.getElementById("orderDetailsModal");
+    const content = document.getElementById("orderDetailsContent");
+
+    modal.style.display = "flex";
+
+    content.innerHTML = `
+        <p style="text-align:center;padding:30px;">
+            Loading order details...
+        </p>
+    `;
+
+    const supabase = window.supabaseClient;
+
+    /* FETCH ORDER ITEMS */
+
+    const { data: items, error } = await supabase
+        .from("order_items")
+        .select("*")
+        .eq("order_id", order.id);
+
+    if (error) {
+        console.error(error);
+    }
+
+    /* ADDRESS */
+
+    const address = [
+        order.address,
+        order.area,
+        order.city,
+        order.state,
+        order.pincode
+    ].filter(Boolean).join(", ");
+
+    /* PRODUCTS */
+
+    let productsHTML = "";
+
+    if (items && items.length > 0) {
+
+        productsHTML = items.map(function(item) {
+
+            return `
+                <div style="
+                    padding:15px;
+                    border-bottom:1px solid #e5ddd5;
+                    display:flex;
+                    justify-content:space-between;
+                    gap:15px;
+                    flex-wrap:wrap;
+                ">
+
+                    <div>
+                        <strong>${escapeHTML(item.product_name || item.name || "Product")}</strong>
+
+                        <br>
+
+                        <small>
+                            Size: ${escapeHTML(item.size || "N/A")}
+                            |
+                            Quantity: ${Number(item.quantity || 1)}
+                        </small>
+                    </div>
+
+                    <div>
+                        ₹${Number(item.price || 0).toLocaleString("en-IN")}
+                    </div>
+
+                </div>
+            `;
+
+        }).join("");
+
+    } else {
+
+        productsHTML = `
+            <p style="padding:15px;color:#777;">
+                No order items found.
+            </p>
+        `;
+
+    }
+
+    /* DISPLAY */
+
+    content.innerHTML = `
+
+        <div style="margin-bottom:25px;line-height:2;">
+
+            <p>
+                <strong>Order Number:</strong>
+                ${escapeHTML(order.order_number || String(order.id))}
+            </p>
+
+            <p>
+                <strong>Order Date:</strong>
+                ${order.created_at
+                    ? new Date(order.created_at).toLocaleString("en-IN")
+                    : "N/A"}
+            </p>
+
+            <p>
+                <strong>Order Status:</strong>
+                ${escapeHTML(order.order_status || "Pending")}
+            </p>
+
+        </div>
+
+        <h3 style="
+            border-bottom:1px solid #c5a267;
+            padding-bottom:10px;
+            margin-bottom:15px;
+        ">CUSTOMER INFORMATION</h3>
+
+        <div style="line-height:2;margin-bottom:25px;">
+
+            <p>
+                <strong>Name:</strong>
+                ${escapeHTML(order.customer_name || "N/A")}
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                ${escapeHTML(order.customer_email || "N/A")}
+            </p>
+
+            <p>
+                <strong>Phone:</strong>
+                ${escapeHTML(order.customer_phone || "N/A")}
+            </p>
+
+        </div>
+
+        <h3 style="
+            border-bottom:1px solid #c5a267;
+            padding-bottom:10px;
+            margin-bottom:15px;
+        ">DELIVERY ADDRESS</h3>
+
+        <p style="line-height:2;margin-bottom:25px;">
+            ${escapeHTML(address || "Address not available")}
+        </p>
+
+        <h3 style="
+            border-bottom:1px solid #c5a267;
+            padding-bottom:10px;
+            margin-bottom:15px;
+        ">PRODUCTS ORDERED</h3>
+
+        ${productsHTML}
+
+        <div style="
+            background:#35121f;
+            color:white;
+            padding:20px;
+            margin-top:20px;
+        ">
+
+            <p>
+                Payment Method:
+                ${escapeHTML(order.payment_method || "N/A")}
+            </p>
+
+            <p style="margin-top:10px;">
+                Payment Status:
+                ${escapeHTML(order.payment_status || "N/A")}
+            </p>
+
+            <h2 style="
+                color:#c5a267;
+                margin-top:15px;
+                font-weight:normal;
+            ">
+                TOTAL: ₹${Number(order.total_amount || 0).toLocaleString("en-IN")}
+            </h2>
+
+            <h3 style="
+    margin-top:30px;
+    margin-bottom:20px;
+    border-bottom:1px solid #c5a267;
+    padding-bottom:10px;
+">
+    SHIPMENT TRACKING
+</h3>
+
+<div style="margin-bottom:15px;">
+
+    <label>Courier Company</label>
+
+    <input
+        type="text"
+        id="courierName"
+        placeholder="e.g. Blue Dart, Delhivery, DTDC"
+        value="${escapeHTML(order.courier_name || "")}"
+        style="
+            width:100%;
+            padding:12px;
+            margin-top:8px;
+            border:1px solid #ddd;
+        ">
+
+</div>
+
+<div style="margin-bottom:15px;">
+
+    <label>Tracking Number</label>
+
+    <input
+        type="text"
+        id="trackingNumber"
+        placeholder="Enter shipment tracking number"
+        value="${escapeHTML(order.tracking_number || "")}"
+        style="
+            width:100%;
+            padding:12px;
+            margin-top:8px;
+            border:1px solid #ddd;
+        ">
+
+</div>
+
+<div style="margin-bottom:20px;">
+
+    <label>Tracking Website URL</label>
+
+    <input
+        type="url"
+        id="trackingUrl"
+        placeholder="https://courier-tracking-website.com"
+        value="${escapeHTML(order.tracking_url || "")}"
+        style="
+            width:100%;
+            padding:12px;
+            margin-top:8px;
+            border:1px solid #ddd;
+        ">
+
+</div>
+
+<button
+    class="button"
+    onclick="saveTrackingDetails('${order.id}')"
+    style="
+        width:100%;
+        padding:15px;
+    ">
+    SAVE TRACKING DETAILS
+</button>
+
+${order.tracking_number ? `
+    <div style="
+        margin-top:20px;
+        padding:15px;
+        background:#eee6d9;
+        line-height:2;
+    ">
+        <strong>Current Tracking:</strong><br>
+        ${escapeHTML(order.courier_name || "Courier not specified")}<br>
+        Tracking Number: ${escapeHTML(order.tracking_number)}<br>
+
+        ${order.tracking_url ? `
+            <a
+                href="${escapeHTML(order.tracking_url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="color:#35121f;">
+                TRACK SHIPMENT →
+            </a>
+        ` : ""}
+    </div>
+` : ""}
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================
+   ESCAPE HTML
+===================================== */
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, function(character) {
+
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        };
+
+        return entities[character];
+
+    });
+
+}
+
+
+/* =====================================
+   CLOSE ORDER DETAILS
+===================================== */
+
+function closeOrderDetails() {
+
+    document.getElementById("orderDetailsModal").style.display = "none";
+
+}
+
+/* =====================================
+   SAVE SHIPMENT TRACKING
+===================================== */
+
+async function saveTrackingDetails(orderId) {
+
+    const supabase = window.supabaseClient;
+
+    const courierName = document.getElementById("courierName").value.trim();
+
+    const trackingNumber = document.getElementById("trackingNumber").value.trim();
+
+    const trackingUrl = document.getElementById("trackingUrl").value.trim();
+
+    if (!courierName || !trackingNumber) {
+
+        alert("Please enter the courier company and tracking number.");
+
+        return;
+
+    }
+
+    if (trackingUrl) {
+
+        try {
+
+            const url = new URL(trackingUrl);
+
+            if (url.protocol !== "https:" && url.protocol !== "http:") {
+                alert("Please enter a valid tracking website URL.");
+                return;
+            }
+
+        } catch {
+
+            alert("Please enter a valid tracking website URL.");
+
+            return;
+
+        }
+
+    }
+
+    const {
+        error
+    } = await supabase
+        .from("orders")
+        .update({
+
+            courier_name: courierName,
+
+            tracking_number: trackingNumber,
+
+            tracking_url: trackingUrl || null,
+
+            shipped_at: new Date().toISOString(),
+
+            order_status: "Shipped",
+
+            updated_at: new Date().toISOString()
+
+        })
+        .eq("id", orderId);
+
+    if (error) {
+
+        console.error(error);
+
+        alert("Unable to save tracking information: " + error.message);
+
+        return;
+
+    }
+
+    alert("Shipment tracking details saved successfully! 🚚");
+
+    await loadAdminDashboard();
+
+    viewOrderDetails(orderId);
+
+}
+/* =====================================
+   UPDATE ORDER STATUS
+===================================== */
+
+async function updateOrderStatus(orderId) {
+
+    const supabase = window.supabaseClient;
+
+    const newStatus = document.getElementById(
+        "status-" + orderId
+    ).value;
+
+    const {
+        error
+    } = await supabase
+        .from("orders")
+        .update({
+            order_status: newStatus,
+            updated_at: new Date().toISOString()
+        })
+        .eq("id", orderId);
+
+    if (error) {
+
+        alert("Unable to update order status: " + error.message);
+
+        console.error(error);
+
+        return;
+
+    }
+
+    alert("Order status updated successfully!");
+
+    loadAdminDashboard();
+
+}
+
+/* =====================================
+   SEARCH
+===================================== */
+
+document.getElementById("searchOrders")
+.addEventListener("input", function() {
+
+    const search = this.value.toLowerCase();
+
+    const filtered = allOrders.filter(function(order) {
+
+        return (
+
+            String(order.order_number || "")
+            .toLowerCase().includes(search) ||
+
+            String(order.customer_name || "")
+            .toLowerCase().includes(search) ||
+
+            String(order.customer_email || "")
+            .toLowerCase().includes(search) ||
+
+            String(order.customer_phone || "")
+            .toLowerCase().includes(search)
+
+        );
+
+    });
+
+    displayOrders(filtered);
+
+});
+
+/* =====================================
+   LOGOUT
+===================================== */
+
+async function logoutAdmin() {
+
+    const supabase = window.supabaseClient;
+
+    await supabase.auth.signOut();
+
+    window.location.href = "account.html";
+
+}
+
+/* =====================================
+   START
+===================================== */
+
+loadAdminDashboard();
+
+</script>
+
+</body>
+</html>
