@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUEEN NOVA STYLE | Product Details</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --wine: #641b32;
+    --dark: #35121f;
+    --gold: #bd9b62;
+    --cream: #fbf8f3;
+    --line: #eadfe1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #352b2e;
+    background: white;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* HEADER */
+
+header {
+    height: 70px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 10;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--wine);
+}
+
+.brand-crown {
+    font-size: 32px;
+    color: var(--gold);
+}
+
+.brand-name {
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 2px;
+    font-size: 18px;
+}
+
+.header-icons {
+    display: flex;
+    gap: 22px;
+    font-size: 22px;
+    color: var(--wine);
+}
+
+.cart-icon {
+    position: relative;
+}
+
+#cartCount {
+    position: absolute;
+    top: -9px;
+    right: -12px;
+    background: var(--wine);
+    color: white;
+    border-radius: 50%;
+    font-size: 10px;
+    padding: 4px 6px;
+}
+
+/* INTRO */
+
+.intro {
+    background: var(--cream);
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.intro small {
+    color: var(--gold);
+    letter-spacing: 3px;
+}
+
+.intro h1 {
+    font: 600 34px 'Playfair Display', serif;
+    color: var(--dark);
+}
+
+/* PRODUCT */
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 50px 30px;
+}
+
+.product-layout {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 55px;
+    align-items: start;
+}
+
+.image-area {
+    position: sticky;
+    top: 100px;
+}
+
+.main-image-box {
+    height: 560px;
+    background: #faf8f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+#productImage {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.thumbnails {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 15px 0;
+}
+
+.thumbnail {
+    flex: 0 0 90px;
+    height: 95px;
+    border: 1px solid var(--line);
+    padding: 4px;
+    background: white;
+}
+
+.thumbnail.active {
+    border: 2px solid var(--wine);
+}
+
+.thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.product-info h2 {
+    font: 600 35px 'Playfair Display', serif;
+    color: var(--dark);
+    margin-bottom: 5px;
+}
+
+.label {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.product-code {
+    color: #999;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.price {
+    color: var(--wine);
+    font: 600 28px 'Cormorant Garamond', serif;
+    margin-top: 22px;
+}
+
+.description {
+    font: 18px/1.7 'Cormorant Garamond', serif;
+    color: #71666a;
+}
+
+/* COLOURS */
+
+.section-title {
+    display: block;
+    margin: 28px 0 14px;
+    color: var(--dark);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.colors,
+.sizes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.color-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    background: white;
+    border: 1px solid var(--line);
+    font-size: 12px;
+}
+
+.color-option.active {
+    border: 1px solid var(--wine);
+    background: #fbf5f6;
+}
+
+.color-dot {
+    height: 18px;
+    width: 18px;
+    border-radius: 50%;
+    border: 1px solid #ccc;
+}
+
+.selection {
+    font-size: 12px;
+    color: #88797d;
+    margin-top: 10px;
+}
+
+.message {
+    color: #88797d;
+    font-size: 13px;
+    padding: 10px 0;
+}
+
+/* SIZES */
+
+.size-option {
+    width: 45px;
+    height: 45px;
+    background: white;
+    border: 1px solid var(--line);
+}
+
+.size-option.active {
+    background: var(--wine);
+    color: white;
+}
+
+/* QUANTITY */
+
+.quantity-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 25px 0;
+}
+
+.quantity-control {
+    display: flex;
+    border: 1px solid var(--line);
+    align-items: center;
+}
+
+.quantity-control button {
+    border: 0;
+    background: white;
+    padding: 10px 15px;
+    color: var(--wine);
+}
+
+.quantity-control span {
+    padding: 0 10px;
+}
+
+/* BUTTONS */
+
+.actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.action-button {
+    min-height: 52px;
+    background: var(--wine);
+    color: white;
+    border: 1px solid var(--wine);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+.action-button:hover {
+    background: var(--dark);
+}
+
+.buy-button {
+    background: white;
+    color: var(--wine);
+}
+
+.wishlist-button {
+    width: 100%;
+    margin-top: 12px;
+    background: white;
+    color: var(--wine);
+    border: 1px solid var(--gold);
+}
+
+/* FOOTER */
+
+footer {
+    background: #211a1d;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+footer .crown {
+    color: var(--gold);
+    font-size: 32px;
+}
+
+footer h3 {
+    font: 20px 'Playfair Display', serif;
+    letter-spacing: 3px;
+}
+
+footer p {
+    color: #c9bdc0;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* MOBILE */
+
+@media(max-width:800px) {
+    .product-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .image-area {
+        position: static;
+    }
+
+    .main-image-box {
+        height: min(110vw, 480px);
+    }
+
+    .container {
+        padding: 30px 18px;
+    }
+
+    .intro h1 {
+        font-size: 27px;
+    }
+}
+
+@media(max-width:450px) {
+    .brand-name {
+        font-size: 12px;
+    }
+
+    .header-icons {
+        gap: 12px;
+        font-size: 18px;
+    }
+
+    .actions {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="brand">
+        <span class="brand-crown">♛</span>
+        <span class="brand-name">QUEEN NOVA STYLE</span>
+    </a>
+
+    <nav class="header-icons">
+        <a href="collection.html">♢</a>
+        <a href="wishlist.html">♡</a>
+        <a href="card.html" class="cart-icon">
+            🛍 <span id="cartCount">0</span>
+        </a>
+        <a href="account.html">♙</a>
+    </nav>
+</header>
+
+<section class="intro">
+    <small>THE ART OF ELEGANCE</small>
+    <h1>DISCOVER YOUR QUEEN</h1>
+</section>
+
+<main class="container">
+
+<div class="product-layout">
+
+    <div class="image-area">
+        <div class="main-image-box">
+            <img id="productImage" src="" alt="QUEEN NOVA STYLE product">
+        </div>
+
+        <div class="thumbnails" id="thumbnails"></div>
+    </div>
+
+    <div class="product-info">
+
+        <span class="label">THE QUEEN SIGNATURE COLLECTION</span>
+
+        <h2 id="productName">QUEEN LUXURY</h2>
+
+        <div class="product-code" id="productCode"></div>
+
+        <div class="price" id="productPrice">₹25,000</div>
+
+        <p class="description">
+            Discover a beautiful addition to your collection.
+            Choose your favourite design to complete your look.
+        </p>
+
+        <div id="colorSection">
+            <span class="section-title">SELECT YOUR COLOUR</span>
+            <div class="colors" id="colorOptions"></div>
+            <div class="selection" id="selectedColor">Loading colours...</div>
+        </div>
+
+        <div id="sizeSection">
+            <span class="section-title">SELECT YOUR SIZE (35–41)</span>
+            <div class="sizes" id="sizeOptions"></div>
+            <div class="selection" id="selectedSize">
+                Please select your size.
+            </div>
+        </div>
+
+        <div class="quantity-row">
+            <strong>QUANTITY</strong>
+
+            <div class="quantity-control">
+                <button onclick="changeQuantity(-1)">−</button>
+                <span id="quantity">1</span>
+                <button onclick="changeQuantity(1)">+</button>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="action-button" onclick="addToBag(false)">
+                ADD TO BAG
+            </button>
+
+            <button class="action-button buy-button" onclick="addToBag(true)">
+                BUY NOW
+            </button>
+        </div>
+
+        <button class="action-button wishlist-button" onclick="addToWishlist()">
+            ♡ ADD TO WISHLIST
+        </button>
+
+    </div>
+
+</div>
+</main>
+
+<footer>
+    <div class="crown">♛</div>
+    <h3>QUEEN NOVA STYLE</h3>
+    <p>A LITTLE LUXURY IN EVERY STEP</p>
+    <p>PROUDLY MADE IN INDIA | SECURE PAYMENTS</p>
+    <p>© 2026 QUEEN NOVA STYLE. ALL RIGHTS RESERVED.</p>
+</footer>
+
+<script>
+(function () {
+
+    /* =====================================
+       1. GET PRODUCT ID
+    ===================================== */
+
+    const params = new URLSearchParams(window.location.search);
+    const productParam = params.get("product") || "";
+
+    const isBag = /^(bag_\d+|\d+_bag)$/i.test(productParam);
+
+    const isGlasses = /^(glass_\d+|\d+_glass)$/i.test(productParam);
+
+    const productId = isBag
+        ? Number(productParam.replace(/^bag_|_bag$/gi, ""))
+        : isGlasses
+            ? Number(productParam.replace(/^glass_|_glass$/gi, ""))
+            : Number(productParam);
+
+    if (
+        !Number.isInteger(productId) ||
+        (isBag && (productId < 1 || productId > 35)) ||
+        (isGlasses && (productId < 1 || productId > 20)) ||
+        (!isBag && !isGlasses && (productId < 1 || productId > 106))
+    ) {
+        document.body.innerHTML = `
+            <div style="text-align:center;padding:100px 20px;">
+                <h2>Product Not Found</h2>
+                <p>Please select a product from our collection.</p>
+                <a href="collection.html">Return to Collection</a>
+            </div>
+        `;
+        return;
+    }
+
+    /* =====================================
+       2. PRODUCT INFORMATION
+    ===================================== */
+
+    const productKey = isBag
+        ? `bag_${productId}`
+        : isGlasses
+            ? `glass_${productId}`
+            : String(productId);
+
+    const productName = isBag
+        ? `QUEEN LUXURY BAG ${String(productId).padStart(3, "0")}`
+        : isGlasses
+            ? `QUEEN LUXURY GLASSES ${String(productId).padStart(3, "0")}`
+            : `QUEEN LUXURY ${String(productId).padStart(3, "0")}`;
+
+    const bagPrices = [
+        35000,36500,38000,39500,40000,
+        41500,43000,44500,46500,47500,
+        48500,49500,51500,52000,53500,
+        54500,55500,57500,58500,59000,
+        60500,61500,62500,63500,64500,
+        65500,66000,67500,68500,69500,
+        70500,56500,47500,62500,39500
+    ];
+
+    const heelPrices = [
+        25000,26500,28000,29500,30000,
+        31500,32500,34000,35000,36500,
+        37500,38500,39500,40500,41500,
+        42500,43500,44500,45500,46500,
+        47500,48500,49500,50000,29000,
+        31000,33000,35000,37000,39000,
+        41000,43000,45000,47000,49000
+    ];
+
+    const glassesPrices = [
+        1999,2199,2499,2299,2799,
+        2999,3199,2499,2699,2899,
+        3299,3499,2999,3199,3699,
+        3899,2799,3099,3399,3999
+    ];
+
+    const productPrice = isBag
+        ? bagPrices[productId - 1]
+        : isGlasses
+            ? glassesPrices[productId - 1]
+            : heelPrices[(productId - 1) % heelPrices.length];
+
+    document.title = productName + " | QUEEN NOVA STYLE";
+
+    document.getElementById("productName").textContent = productName;
+
+    document.getElementById("productCode").textContent =
+        `DESIGN CODE: QNS-${isBag ? "BAG-" : isGlasses ? "GLASS-" : ""}${String(productId).padStart(3, "0")}`;
+
+    document.getElementById("productPrice").textContent =
+        "₹" + productPrice.toLocaleString("en-IN");
+
+    document.querySelector(".label").textContent =
+        isBag
+            ? "THE QUEEN LUXURY BAG COLLECTION"
+            : isGlasses
+                ? "THE QUEEN EYEWEAR COLLECTION"
+                : "THE QUEEN SIGNATURE COLLECTION";
+
+
+    /* =====================================
+       3. HTML ELEMENTS
+    ===================================== */
+
+    const productImage = document.getElementById("productImage");
+    const thumbnails = document.getElementById("thumbnails");
+
+    const colorContainer = document.getElementById("colorOptions");
+    const sizeContainer = document.getElementById("sizeOptions");
+
+    const sizeSection = document.getElementById("sizeSection");
+    const colorSection = document.getElementById("colorSection");
+
+    const selectedColorText = document.getElementById("selectedColor");
+    const selectedSizeText = document.getElementById("selectedSize");
+
+    let selectedColor = "";
+    let selectedColorSlug = "";
+    let selectedSize = "";
+
+    let currentImage = "";
+    let quantity = 1;
+
+
+    /* =====================================
+       4. IMAGE LOADING
+    ===================================== */
+
+    const extensions = [
+        "png.png",
+        "png",
+        "jpg",
+        "jpeg",
+        "webp"
+    ];
+
+    function imageExists(path) {
+
+        return new Promise(resolve => {
+
+            const img = new Image();
+
+            img.onload = () => resolve(true);
+            img.onerror = () => resolve(false);
+
+            img.src = path;
+
+        });
+
+    }
+
+    async function findImage(basePath) {
+
+        for (const extension of extensions) {
+
+            const path = `${basePath}.${extension}`;
+
+            if (await imageExists(path)) {
+                return path;
+            }
+
+        }
+
+        return null;
+
+    }
+
+
+    /* =====================================
+       5. DISPLAY MAIN IMAGE
+    ===================================== */
+
+    function showImage(path) {
+
+        currentImage = path;
+
+        productImage.onerror = () => {
+            console.error("Image failed to load:", path);
+        };
+
+        productImage.src = path;
+
+        thumbnails.querySelectorAll(".thumbnail").forEach(button => {
+
+            button.classList.toggle(
+                "active",
+                button.dataset.image === path
+            );
+
+        });
+
+    }
+
+
+    /* =====================================
+       6. PRODUCT GALLERY
+    ===================================== */
+
+    function renderGallery(images) {
+
+        thumbnails.innerHTML = "";
+
+        if (!images.length) {
+
+            productImage.removeAttribute("src");
+
+            currentImage = "";
+
+            thumbnails.innerHTML = `
+                <p class="message">
+                    Product images could not be found.
+                </p>
+            `;
+
+            return;
+
+        }
+
+        images.forEach((path, index) => {
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+
+            button.className =
+                "thumbnail" + (index === 0 ? " active" : "");
+
+            button.dataset.image = path;
+
+            const img = document.createElement("img");
+
+            img.src = path;
+
+            img.alt = productName + " view " + (index + 1);
+
+            img.onerror = () => {
+                console.error("Thumbnail failed:", path);
+                button.remove();
+            };
+
+            button.appendChild(img);
+
+            button.addEventListener("click", () => {
+                showImage(path);
+            });
+
+            thumbnails.appendChild(button);
+
+        });
+
+        showImage(images[0]);
+
+    }
+
+
+    /* =====================================
+       7. BAGS GALLERY
+       
+       MAIN:
+       bag_products/1-bag.png
+
+       ANGLES:
+       sub_images/sub_bag/1_bag-1.png.png
+    ===================================== */
+
+    async function initialiseBag() {
+
+        sizeSection.style.display = "none";
+        colorSection.style.display = "none";
+
+        document.querySelector(".description").textContent =
+            "Discover a beautiful QUEEN NOVA STYLE handbag, designed with elegance, sophistication and timeless luxury.";
+
+        const images = [];
+
+        // MAIN BAG IMAGE
+
+        const main = await findImage(
+            `bag_products/${productId}-bag`
+        );
+
+        if (main) {
+            images.push(main);
+        }
+
+        // BAG ANGLE IMAGES
+
+        for (let i = 1; i <= 4; i++) {
+
+            const angle = await findImage(
+                `sub_images/sub_bag/${productId}_bag-${i}`
+            );
+
+            if (angle) {
+                images.push(angle);
+            }
+
+        }
+
+        console.log("BAG PRODUCT:", productId);
+        console.log("BAG IMAGES:", images);
+
+        renderGallery(images);
+
+    }
+
+
+    /* =====================================
+       8. HEEL COLOURS
+    ===================================== */
+
+    const colors = [
+
+        {name:"Black",slug:"black",hex:"#171717"},
+        {name:"Blue",slug:"blue",hex:"#2857a4"},
+        {name:"Purple",slug:"purple",hex:"#8051a8"},
+        {name:"Red",slug:"red",hex:"#c62828"},
+        {name:"White",slug:"white",hex:"#f5f2eb"},
+        {name:"Wine Red",slug:"winered",hex:"#722f37"},
+        {name:"Pink",slug:"pink",hex:"#e9a9b8"},
+        {name:"Burgundy",slug:"burgundy",hex:"#800020"},
+        {name:"Lavender",slug:"lavender",hex:"#b7a1d8"},
+        {name:"Grey",slug:"grey",hex:"#929292"},
+        {name:"Gold",slug:"gold",hex:"#d4af37"},
+        {name:"Silver",slug:"silver",hex:"#c0c0c0"},
+        {name:"Green",slug:"green",hex:"#08764b"},
+        {name:"Brown",slug:"brown",hex:"#65350f"},
+        {name:"Orange",slug:"orange",hex:"#e58a32"},
+        {name:"Yellow",slug:"yellow",hex:"#f5df83"}
+
+    ];
+
+
+    /* =====================================
+       9. FIND HEEL COLOUR IMAGES
+
+       Example:
+       sub_images/1_black-1.png.png
+       sub_images/1_red-1.png.png
+       sub_images/1_red-2.png.png
+    ===================================== */
+
+    async function findImagesForColor(color) {
+
+        const found = [];
+
+        for (let i = 1; i <= 30; i++) {
+
+            const path = await findImage(
+                `sub_images/${productId}_${color.slug}-${i}`
+            );
+
+            if (path) {
+                found.push(path);
+            }
+
+        }
+
+        return found;
+
+    }
+
+
+    /* =====================================
+       10. GENERAL HEEL IMAGES
+    ===================================== */
+
+    async function findGeneralHeelImages() {
+
+        const images = [];
+
+        for (let i = 1; i <= 20; i++) {
+
+            let path = await findImage(
+                `sub_images/${productId}-${i}`
+            );
+
+            if (!path) {
+
+                path = await findImage(
+                    `sub_images/${productId}_${i}`
+                );
+
+            }
+
+            if (path) {
+                images.push(path);
+            }
+
+        }
+
+        return images;
+
+    }
+
+
+    /* =====================================
+       11. SELECT HEEL COLOUR
+    ===================================== */
+
+    function selectColor(color, button) {
+
+        colorContainer
+            .querySelectorAll(".color-option")
+            .forEach(item => item.classList.remove("active"));
+
+        button.classList.add("active");
+
+        selectedColor = color.name;
+        selectedColorSlug = color.slug;
+
+        selectedColorText.textContent =
+            "Selected colour: " + color.name;
+
+        renderGallery(color.images);
+
+    }
+
+
+    /* =====================================
+       12. INITIALISE HEELS
+    ===================================== */
+
+    async function initialiseHeels() {
+
+        document.querySelector(".description").textContent =
+            "Discover the QUEEN NOVA STYLE signature heel collection. Choose your favourite colour and size to complete your look.";
+
+        // MAIN HEEL IMAGE
+
+        const main = await findImage(
+            `assets/${productId}`
+        );
+
+        const gallery = [];
+
+        if (main) {
+            gallery.push(main);
+        }
+
+        renderGallery(gallery);
+
+        selectedColorText.textContent =
+            "Checking available colours...";
+
+        // CHECK ALL COLOURS
+
+        const results = await Promise.all(
+
+            colors.map(async color => ({
+
+                ...color,
+
+                images: await findImagesForColor(color)
+
+            }))
+
+        );
+
+        const available = results.filter(color =>
+            color.images.length > 0
+        );
+
+        colorContainer.innerHTML = "";
+
+        if (!available.length) {
+
+            selectedColorText.textContent =
+                "No colour-specific images found.";
+
+            return;
+
+        }
+
+        // CREATE COLOUR BUTTONS
+
+        available.forEach(color => {
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.className = "color-option";
+
+            const dot = document.createElement("span");
+
+            dot.className = "color-dot";
+            dot.style.backgroundColor = color.hex;
+
+            const name = document.createElement("span");
+
+            name.textContent = color.name;
+
+            button.append(dot, name);
+
+            button.addEventListener("click", () => {
+
+                selectColor(color, button);
+
+            });
+
+            colorContainer.appendChild(button);
+
+        });
+
+        // AUTOMATICALLY SELECT FIRST AVAILABLE COLOUR
+
+        selectColor(
+            available[0],
+            colorContainer.querySelector(".color-option")
+        );
+
+    }
+
+
+    /* =====================================
+       13. GLASSES GALLERY
+
+       MAIN:
+       sub_images/glass_products/glass-1.png
+
+       ANGLES:
+       assets/sub_glass/1_glass-1.png.png
+    ===================================== */
+
+    async function initialiseGlasses() {
+
+        sizeSection.style.display = "none";
+        colorSection.style.display = "none";
+
+        document.querySelector(".description").textContent =
+            "Discover QUEEN NOVA STYLE eyewear, designed with refined elegance and distinctive style.";
+
+        const images = [];
+
+        // MAIN GLASSES IMAGE
+
+        const main = await findImage(
+            `sub_images/glass_products/glass-${productId}`
+        );
+
+        if (main) {
+
+            images.push(main);
+
+        } else {
+
+            console.error(
+                "Glasses main image not found:",
+                productId
+            );
+
+        }
+
+        // FOUR GLASSES ANGLE IMAGES
+
+        for (let i = 1; i <= 4; i++) {
+
+            const angle = await findImage(
+                `assets/sub_glass/${productId}_glass-${i}`
+            );
+
+            if (angle) {
+
+                images.push(angle);
+
+            } else {
+
+                console.warn(
+                    "Glasses angle not found:",
+                    productId,
+                    i
+                );
+
+            }
+
+        }
+
+        console.log("GLASSES PRODUCT ID:", productId);
+        console.log("GLASSES IMAGES:", images);
+
+        renderGallery(images);
+
+    }
+
+
+    /* =====================================
+       14. HEEL SIZE SELECTION
+    ===================================== */
+
+    if (!isBag && !isGlasses) {
+
+        [35, 36, 37, 38, 39, 40, 41].forEach(size => {
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.className = "size-option";
+            button.textContent = size;
+
+            button.addEventListener("click", () => {
+
+                sizeContainer
+                    .querySelectorAll(".size-option")
+                    .forEach(item => item.classList.remove("active"));
+
+                button.classList.add("active");
+
+                selectedSize = String(size);
+
+                selectedSizeText.textContent =
+                    "Selected size: " + size;
+
+            });
+
+            sizeContainer.appendChild(button);
+
+        });
+
+    }
+
+
+    /* =====================================
+       15. QUANTITY
+    ===================================== */
+
+    window.changeQuantity = function(amount) {
+
+        quantity = Math.max(
+            1,
+            Math.min(10, quantity + amount)
+        );
+
+        document.getElementById("quantity").textContent = quantity;
+
+    };
+
+
+    /* =====================================
+       16. CART
+    ===================================== */
+
+    function readCart() {
+
+        try {
+
+            const data = JSON.parse(
+                localStorage.getItem("queen_nova_cart") || "[]"
+            );
+
+            return Array.isArray(data) ? data : [];
+
+        } catch {
+
+            return [];
+
+        }
+
+    }
+
+    function updateCartCount() {
+
+        const count = readCart().reduce((sum, item) => {
+
+            return sum + (Number(item.quantity) || 1);
+
+        }, 0);
+
+        document.getElementById("cartCount").textContent = count;
+
+    }
+
+
+    /* =====================================
+       17. ADD TO BAG / BUY NOW
+    ===================================== */
+
+    window.addToBag = function(buyNow) {
+
+        if (!isBag && !isGlasses && !selectedColor) {
+
+            alert("Please select a colour.");
+            return;
+
+        }
+
+        if (!isBag && !isGlasses && !selectedSize) {
+
+            alert("Please select your size.");
+            return;
+
+        }
+
+        if (!currentImage) {
+
+            alert("Product image is not available. Please refresh the page.");
+            return;
+
+        }
+
+        const cart = readCart();
+
+        const item = {
+
+            id: productKey,
+
+            product_type: isBag
+                ? "bag"
+                : isGlasses
+                    ? "glasses"
+                    : "heel",
+
+            name: productName,
+
+            price: productPrice,
+
+            image: currentImage,
+
+            color: (isBag || isGlasses) ? "" : selectedColor,
+
+            colorSlug: (isBag || isGlasses) ? "" : selectedColorSlug,
+
+            size: (isBag || isGlasses) ? "" : selectedSize,
+
+            quantity: quantity
+
+        };
+
+        const existing = cart.find(saved => {
+
+            return String(saved.id) === productKey &&
+                saved.color === item.color &&
+                String(saved.size || "") === item.size;
+
+        });
+
+        if (existing) {
+
+            existing.quantity =
+                (Number(existing.quantity) || 1) + quantity;
+
+            existing.image = currentImage;
+
+        } else {
+
+            cart.push(item);
+
+        }
+
+        localStorage.setItem(
+            "queen_nova_cart",
+            JSON.stringify(cart)
+        );
+
+        updateCartCount();
+
+        if (buyNow) {
+
+            window.location.href = "card.html";
+
+        } else {
+
+            alert("Your QUEEN NOVA STYLE product has been added to your shopping bag!");
+
+        }
+
+    };
+
+
+    /* =====================================
+       18. WISHLIST
+    ===================================== */
+
+    window.addToWishlist = function() {
+
+        if (!isBag && !isGlasses && !selectedColor) {
+
+            alert("Please select a colour.");
+            return;
+
+        }
+
+        if (!isBag && !isGlasses && !selectedSize) {
+
+            alert("Please select your size.");
+            return;
+
+        }
+
+        if (!currentImage) {
+
+            alert("Product image is not available. Please refresh the page.");
+            return;
+
+        }
+
+        let wishlist = [];
+
+        try {
+
+            wishlist = JSON.parse(
+                localStorage.getItem("queen_nova_wishlist") || "[]"
+            );
+
+            if (!Array.isArray(wishlist)) {
+                wishlist = [];
+            }
+
+        } catch {
+
+            wishlist = [];
+
+        }
+
+        const itemColor =
+            (isBag || isGlasses) ? "" : selectedColor;
+
+        const itemSize =
+            (isBag || isGlasses) ? "" : selectedSize;
+
+        const exists = wishlist.some(saved => {
+
+            return String(saved.id) === productKey &&
+                saved.color === itemColor &&
+                String(saved.size || "") === itemSize;
+
+        });
+
+        if (exists) {
+
+            alert("This design is already in your wishlist.");
+            return;
+
+        }
+
+        wishlist.push({
+
+            id: productKey,
+
+            product_type: isBag
+                ? "bag"
+                : isGlasses
+                    ? "glasses"
+                    : "heel",
+
+            name: productName,
+
+            price: productPrice,
+
+            image: currentImage,
+
+            color: itemColor,
+
+            size: itemSize
+
+        });
+
+        localStorage.setItem(
+            "queen_nova_wishlist",
+            JSON.stringify(wishlist)
+        );
+
+        alert("Added to your wishlist!");
+
+    };
+
+
+    /* =====================================
+       19. START PRODUCT PAGE
+    ===================================== */
+
+    updateCartCount();
+
+    if (isBag) {
+
+        initialiseBag().catch(error => {
+            console.error("Bag gallery error:", error);
+        });
+
+    } else if (isGlasses) {
+
+        initialiseGlasses().catch(error => {
+            console.error("Glasses gallery error:", error);
+        });
+
+    } else {
+
+        initialiseHeels().catch(error => {
+
+            console.error("Heel gallery error:", error);
+
+            selectedColorText.textContent =
+                "Unable to load colours. Please refresh the page.";
+
+        });
+
+    }
+
+})();
+</script>
+        
+
+
+</body>
+</html>

@@ -326,20 +326,83 @@ QUEEN NOVA STYLE
 
 <script>
 
+
+
 const CART_KEY = "queen_nova_cart";
 
 const PRODUCT_PRICE = 25000;
 
+const BAG_PRICES = [
+    35000, 36500, 38000, 39500, 40000,
+    41500, 43000, 44500, 46000, 47000,
+    48500, 49500, 51000, 52000, 53500,
+    54500, 55500, 57000, 58000, 59000,
+    60000, 61000, 62500, 63500, 64500,
+    65000, 66000, 67000, 68000, 69000,
+    70000, 56000, 47500, 62500, 39500
+];
+
 function getCart() {
-
-    return JSON.parse(localStorage.getItem(CART_KEY) || "[]");
-
+    try {
+        return JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+    } catch {
+        return [];
+    }
 }
 
 function saveCart(cart) {
-
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
+}
 
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function isBag(item) {
+    return item.product_type === "bag" ||
+           /^bag_\d+$/i.test(String(item.id));
+}
+
+function getProductImage(item) {
+
+    if (item.image) {
+        return item.image;
+    }
+
+    if (isBag(item)) {
+
+        const bagNumber = String(item.id).replace("bag_", "");
+
+        return `bag_products/${bagNumber}-bag.png`;
+    }
+
+    return `assets/${item.id}.png`;
+}
+
+function getProductPrice(item) {
+
+    const savedPrice = Number(item.price);
+
+    if (Number.isFinite(savedPrice) && savedPrice > 0) {
+        return savedPrice;
+    }
+
+    if (isBag(item)) {
+
+        const bagNumber = Number(
+            String(item.id).replace("bag_", "")
+        );
+
+        return BAG_PRICES[bagNumber - 1] || 35000;
+    }
+
+    return PRODUCT_PRICE;
 }
 
 function renderCart() {
@@ -348,22 +411,25 @@ function renderCart() {
 
     const container = document.getElementById("cartContent");
 
-    if(cart.length === 0) {
+    if (cart.length === 0) {
 
         container.innerHTML = `
             <div class="empty-cart">
 
                 <h2>Your shopping bag is empty</h2>
 
-                <p>Discover something beautiful from our luxury collection.</p>
+                <p>
+                    Discover something beautiful from our luxury collection.
+                </p>
 
-                <a href="collection.html">EXPLORE COLLECTION</a>
+                <a href="collection.html">
+                    EXPLORE COLLECTION
+                </a>
 
             </div>
         `;
 
         return;
-
     }
 
     let subtotal = 0;
@@ -372,9 +438,18 @@ function renderCart() {
 
     cart.forEach(item => {
 
-        const quantity = Number(item.quantity) || 1;
+        const id = String(item.id);
 
-        const price = Number(item.price) || PRODUCT_PRICE;
+        const quantity = Math.max(1, Number(item.quantity) || 1);
+
+        const price = getProductPrice(item);
+
+        const bag = isBag(item);
+
+        const image = getProductImage(item);
+
+        const name = item.name ||
+            (bag ? "QUEEN Luxury Bag" : "QUEEN Luxury Heels");
 
         subtotal += price * quantity;
 
@@ -383,35 +458,50 @@ function renderCart() {
         <div class="cart-item">
 
             <img
-                src="${item.image || `assets/${item.id}.png`}"
-                onerror="this.onerror=null;this.src='assets/${item.id}.jpg';"
-                alt="QUEEN NOVA STYLE Heel"
+                src="${escapeHTML(image)}"
+                alt="${escapeHTML(name)}"
             >
 
             <div class="item-details">
 
-                <h3>${item.name || "QUEEN Luxury Heels"}</h3>
+                <h3>${escapeHTML(name)}</h3>
 
-<div class="item-price">
-    ₹${price.toLocaleString("en-IN")}
-</div>
+                <div class="item-price">
+                    ₹${price.toLocaleString("en-IN")}
+                </div>
 
-<div style="margin-top:10px;font-size:13px;color:#777;">
-Colour: ${item.color || "Not selected"}<br>
-Size: ${item.size || "Not selected"}
-</div>
+                <div style="margin-top:10px;font-size:13px;color:#777;">
 
-                <div class="quantity-control">
+                    Colour: ${escapeHTML(item.color || "Not selected")}
 
-                    <button onclick="changeQuantity(${item.id}, -1)">−</button>
-
-                    <span>${quantity}</span>
-
-                    <button onclick="changeQuantity(${item.id}, 1)">+</button>
+                    ${!bag && item.size
+                        ? `<br>Size: ${escapeHTML(item.size)}`
+                        : ""
+                    }
 
                 </div>
 
-                <button class="remove-btn" onclick="removeItem(${item.id})">
+                <div class="quantity-control">
+
+                    <button
+                        data-action="decrease"
+                        data-id="${escapeHTML(id)}"
+                    >−</button>
+
+                    <span>${quantity}</span>
+
+                    <button
+                        data-action="increase"
+                        data-id="${escapeHTML(id)}"
+                    >+</button>
+
+                </div>
+
+                <button
+                    class="remove-btn"
+                    data-action="remove"
+                    data-id="${escapeHTML(id)}"
+                >
                     REMOVE
                 </button>
 
@@ -441,7 +531,9 @@ Size: ${item.size || "Not selected"}
 
                 <span>Subtotal</span>
 
-                <span>₹${subtotal.toLocaleString("en-IN")}</span>
+                <span>
+                    ₹${subtotal.toLocaleString("en-IN")}
+                </span>
 
             </div>
 
@@ -457,11 +549,16 @@ Size: ${item.size || "Not selected"}
 
                 <span>Total</span>
 
-                <span>₹${subtotal.toLocaleString("en-IN")}</span>
+                <span>
+                    ₹${subtotal.toLocaleString("en-IN")}
+                </span>
 
             </div>
 
-            <button class="checkout-btn" onclick="goToCheckout()">
+            <button
+                class="checkout-btn"
+                onclick="goToCheckout()"
+            >
                 PROCEED TO CHECKOUT
             </button>
 
@@ -477,20 +574,23 @@ Size: ${item.size || "Not selected"}
 
 }
 
-
 function changeQuantity(id, amount) {
 
     let cart = getCart();
 
-    const item = cart.find(item => Number(item.id) === Number(id));
+    const item = cart.find(
+        item => String(item.id) === String(id)
+    );
 
-    if(!item) return;
+    if (!item) return;
 
     item.quantity = (Number(item.quantity) || 1) + amount;
 
-    if(item.quantity <= 0) {
+    if (item.quantity <= 0) {
 
-        cart = cart.filter(item => Number(item.id) !== Number(id));
+        cart = cart.filter(
+            item => String(item.id) !== String(id)
+        );
 
     }
 
@@ -500,12 +600,13 @@ function changeQuantity(id, amount) {
 
 }
 
-
 function removeItem(id) {
 
     let cart = getCart();
 
-    cart = cart.filter(item => Number(item.id) !== Number(id));
+    cart = cart.filter(
+        item => String(item.id) !== String(id)
+    );
 
     saveCart(cart);
 
@@ -513,25 +614,47 @@ function removeItem(id) {
 
 }
 
+document.getElementById("cartContent").addEventListener("click", function(event) {
+
+    const button = event.target.closest("button[data-action]");
+
+    if (!button) return;
+
+    const id = button.dataset.id;
+
+    const action = button.dataset.action;
+
+    if (action === "increase") {
+        changeQuantity(id, 1);
+    }
+
+    if (action === "decrease") {
+        changeQuantity(id, -1);
+    }
+
+    if (action === "remove") {
+        removeItem(id);
+    }
+
+});
 
 function goToCheckout() {
 
     const cart = getCart();
 
-    if(cart.length === 0) {
+    if (cart.length === 0) {
 
         alert("Your shopping bag is empty.");
 
         return;
-
     }
 
     window.location.href = "checkout.html";
 
 }
 
-
 renderCart();
+
 
 </script>
 
